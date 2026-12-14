@@ -1,0 +1,4 @@
+build/
+build-*/
+.coinor-deps/
+solution-sum.json

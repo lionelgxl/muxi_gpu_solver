@@ -1,0 +1,155 @@
+"""定位已安装的 plc、pdhcg、cardal，并在沐曦单卡环境中启动它们。"""
+
+from __future__ import annotations
+
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+from cluster_opt.common import AppError, repo_root, write_json
+
+
+def _existing_executable(path: Path | None) -> Path | None:
+    if path is None:
+        return None
+    candidate = Path(os.path.expanduser(str(path)))
+    if candidate.is_file() and os.access(candidate, os.X_OK):
+        return candidate.resolve()
+    return None
+
+
+def locate_solver(name: str) -> Path:
+    root = repo_root()
+    config_path = root / "cluster_opt.json"
+    config = {}
+    if config_path.is_file():
+        import json
+
+        try:
+            config = json.loads(config_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            raise AppError(f"{config_path} 不是合法 JSON：{exc}") from exc
+        if not isinstance(config, dict):
+            raise AppError(f"{config_path} 必须是 JSON 对象")
+
+    install_root = os.environ.get("SOLVER_INSTALL_ROOT", "").strip()
+    relative = {
+        "plc": root / "cuPDLP-C" / "build-mx" / "bin" / "plc",
+        "pdhcg": root / "PDHCG" / "build-mx" / "pdhcg",
+        "cardal": root / "CARDAL" / "build" / "cardal",
+    }[name]
+    candidates = []
+    if install_root:
+        candidates.append(Path(install_root) / "bin" / name)
+    env_name = os.environ.get(f"{name.upper()}_BIN", "").strip()
+    if env_name:
+        candidates.append(Path(env_name))
+    configured = config.get(name)
+    if configured:
+        candidates.append(Path(str(configured)))
+    candidates.append(relative)
+
+    tried = []
+    for candidate in candidates:
+        tried.append(str(candidate))
+        found = _existing_executable(candidate)
+        if found is not None:
+            return found
+    raise AppError(
+        f"找不到可执行的求解器 {name}。已查找：{'; '.join(tried)}。"
+        "请编译对应工程，或设置 SOLVER_INSTALL_ROOT、"
+        f"{name.upper()}_BIN，或在 {config_path} 中写明路径。"
+    )
+
+
+def pick_gpu() -> str:
+    if os.environ.get("CUDA_VISIBLE_DEVICES", "").strip():
+        return os.environ["CUDA_VISIBLE_DEVICES"].strip()
+    ht_smi = shutil.which("ht-smi")
+    if ht_smi is None:
+        return "1"
+    try:
+        text = subprocess.check_output([ht_smi], text=True, stderr=subprocess.DEVNULL, timeout=20)
+    except (OSError, subprocess.SubprocessError):
+        return "1"
+    current = None
+    best = None
+    for line in text.splitlines():
+        header = re.search(r"\|\s*(\d+)\s+Mars\b", line)
+        if header:
+            current = header.group(1)
+            continue
+        memory = re.search(r"(\d+)\s*/\s*(\d+)\s*MiB", line)
+        if current is not None and memory:
+            used = int(memory.group(1))
+            total = int(memory.group(2))
+            free = total - used
+            if best is None or free > best[0]:
+                best = (free, current)
+            current = None
+    return best[1] if best else "1"
+
+
+def solver_env() -> dict[str, str]:
+    env = os.environ.copy()
+    root = repo_root()
+    highs = root / "cuPDLP-C" / ".coinor-deps" / "highs" / "lib"
+    prefix = [
+        path
+        for path in ("/opt/hpcc/lib", "/opt/hpcc/htgpu_llvm/lib", str(highs))
+        if Path(path).is_dir()
+    ]
+    old = env.get("LD_LIBRARY_PATH", "")
+    env["LD_LIBRARY_PATH"] = ":".join(prefix + ([old] if old else []))
+    env["CUDA_VISIBLE_DEVICES"] = pick_gpu()
+    return env
+
+
+def run_solver(cmd: list[str], log_path: Path, cwd: Path | None = None) -> tuple[str, dict]:
+    env = solver_env()
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    with log_path.open("w", encoding="utf-8") as handle:
+        proc = subprocess.run(
+            cmd,
+            stdout=handle,
+            stderr=subprocess.STDOUT,
+            env=env,
+            cwd=str(cwd) if cwd else None,
+        )
+    text = log_path.read_text(encoding="utf-8", errors="replace")
+    meta = {
+        "returncode": proc.returncode,
+        "cuda_visible_devices": env.get("CUDA_VISIBLE_DEVICES", ""),
+        "command": cmd,
+        "log": str(log_path),
+    }
+    device = re.search(r"Cuda device\s+\d+:\s+.*", text)
+    if device:
+        meta["device_line"] = device.group(0).strip()
+    if "Mars" in text and "device_line" not in meta:
+        for line in text.splitlines():
+            if "Mars" in line:
+                meta["device_line"] = line.strip()
+                break
+    if proc.returncode != 0:
+        tail = "\n".join(text.splitlines()[-40:])
+        raise AppError(f"求解器退出码为 {proc.returncode}。日志末尾：\n{tail}", **meta)
+    return text, meta
+
+
+def command_record(meta: dict) -> dict:
+    recorded = {
+        "solver_argv": meta.get("command", []),
+        "cuda_visible_devices": meta.get("cuda_visible_devices", ""),
+        "log": meta.get("log", ""),
+        "returncode": meta.get("returncode", 0),
+    }
+    if meta.get("device_line"):
+        recorded["device_line"] = meta["device_line"]
+    return recorded
+
+
+def dump_failure(out: Path, summary: dict) -> None:
+    write_json(out / "summary.json", summary)

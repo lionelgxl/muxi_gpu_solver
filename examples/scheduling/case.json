@@ -1,0 +1,7 @@
+{
+  "lambda": 1.0,
+  "fields": "nodes.csv 是执行单元和容量，tasks.csv 是任务需求，costs.csv 的行方向与公开 costs[worker][task] 一致。",
+  "source_url": "https://developers.google.com/optimization/assignment/assignment_cp",
+  "source_code": "https://github.com/google/or-tools/blob/stable/ortools/sat/samples/assignment_task_sizes_sat.py",
+  "terms": "原示例是整数指派。本目录只保存同一组 costs、task_sizes 和 total_size_max，求解时改成连续可拆分凸二次规划。"
+}

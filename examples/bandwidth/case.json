@@ -1,0 +1,10 @@
+{
+  "source": 0,
+  "sink": 4,
+  "capacity_unit": "OR-Tools example unit",
+  "published_max_flow": 60,
+  "fields": "links.csv 的 src、dst、capacity 来自 OR-Tools 的 start_nodes、end_nodes、capacities；id 是按行生成的链路编号。相反方向的边保持独立。",
+  "source_url": "https://developers.google.com/optimization/flow/maxflow",
+  "source_code": "https://github.com/google/or-tools/blob/stable/ortools/graph/samples/simple_max_flow_program.py",
+  "terms": "数值来自公开示例，容量单位不是实测带宽。published_max_flow 只用于核对这一份示例。"
+}

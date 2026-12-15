@@ -1,0 +1,10 @@
+{
+  "fields": "原始文件每行是 sender、receiver、timestamp。edges.csv 使用导出子图的 local_id，weight 是双向交互次数。",
+  "transform": "去掉自环；无序节点对累加双向次数；按全图加权度从高到低、编号从小到大选取节点；只保留导出子图里加权度仍为正的 32 个节点。",
+  "source_url": "https://snap.stanford.edu/data/email-Eu-core-temporal.html",
+  "source_file": "email-Eu-core-temporal-Dept1.txt.gz",
+  "source_sha256": "d914eb16d63cf48db86bb197fd939231092013937d04e80c8e0298bd20248fbf",
+  "node_count": 32,
+  "edge_count": 88,
+  "terms": "这是 Stanford SNAP 的公开邮件交互网络，用来代理通信频次。它不是本项目集群的实测流量或字节数。使用时请引用 SNAP 及原始论文。"
+}

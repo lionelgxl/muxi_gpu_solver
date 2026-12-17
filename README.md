@@ -108,6 +108,10 @@ SDPA 文件按 CARDAL 的读入约定书写：目标矩阵在文件里写 `+w/4`
 
 cuPDLP-C 在日志中打印 `Cuda device 0: ...` 时，设备名对应当前 `CUDA_VISIBLE_DEVICES` 映射后的第 0 号设备。PDHCG 和 CARDAL 的命令行不一定打印设备名；本次实际使用的设备编号记录在各自 `summary.json` 的 `cuda_visible_devices`。
 
+## 沐曦实验记录
+
+沐曦三组的测试方案、测试报告和汇总表在 `docs/muxi-experiment/`。表里的 H100 三行仍是待运行。原始求解日志和解文件在本机 `runs/`，已忽略，不进入仓库。
+
 ## 历史记录、许可证和引用
 
 `PDHCG/validation/` 与 `cuPDLP-C/validation/` 里的日志和摘要是求解器移植时留下的上游或平台记录，不是这三个应用的运行结果。打包或交付应用时不要把 `runs/` 里的日志、解文件、截图或性能对比算进去。

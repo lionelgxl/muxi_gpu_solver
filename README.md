@@ -61,7 +61,7 @@ python scripts/prepare_examples.py --module partition --dest examples \
   --snap /path/to/email-Eu-core-temporal-Dept1.txt.gz
 ```
 
-每次运行先清空自己的 `--out` 目录，因此不会读到上一次留下的解。输入不合法、求解器缺失、进程失败、没有可用最优解或约束检查失败时，退出码非零，原因写在标准错误和该目录的 `summary.json`。
+输出目录已有内容时程序拒绝覆盖，因此不会读到上一次留下的解。输入不合法、求解器缺失、进程失败、没有可用最优解或约束检查失败时，退出码非零，原因写在标准错误和该目录的 `summary.json`。
 
 ## 输入和输出
 

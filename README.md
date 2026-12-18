@@ -2,43 +2,53 @@
 
 这个仓库提供三个离线优化入口。输入链路、任务或通信记录后，程序建立对应模型，调用已经适配沐曦 GPU 的求解器，再把本次求解结果恢复成带宽分配、任务比例或节点分组。
 
-当前代码在 [muxi_gpu_solver](https://github.com/lionelgxl/muxi_gpu_solver)。建议的仓库名是 `cluster-resource-communication-opt`。更名后以新的克隆地址为准，并同步修改本页链接。
+当前可访问地址是 [muxi_gpu_solver](https://github.com/lionelgxl/muxi_gpu_solver)。仓库还没有改名。
 
-| 应用 | 命令 | 求解器 | 输出 |
+| 应用 | 命令 | 安装程序 | 输出 |
 |---|---|---|---|
-| 网络带宽分配 | `bandwidth` | cuPDLP-C 的 `plc` | 各链路流量、利用率、总吞吐量 |
-| 节点资源调度与负载均衡 | `scheduling` | PDHCG 的 `pdhcg` | 任务分配比例、节点负载和利用率 |
-| 通信图划分与通信成本优化 | `partition` | CARDAL 的 `cardal` | 两组节点和跨组通信权重 |
+| 集群网络带宽分配与流量优化 | `bandwidth` | `cluster-bandwidth` | 各链路流量、利用率和总吞吐量 |
+| 异构计算资源分配与负载均衡 | `scheduling` | `cluster-scheduling` | 任务分配比例、节点负载和利用率 |
+| 分布式任务划分与通信成本优化 | `partition` | `cluster-partition` | 两组节点和跨组通信权重 |
 
-Python 包名是 `cluster_opt`。cuPDLP-C、PDHCG、CARDAL 和 cu-bridge 仍使用原来的目录、程序名、许可证、版权和引用。
+Python 包名是 `cluster_opt`。上游名称、许可证和本次改造见 `THIRD_PARTY_NOTICES.md`。
 
 ## 从新检出到运行
 
 需要 Python 3.10 或更新版本。应用本身没有第三方 Python 包，`requirements.txt` 只说明这一点。三个求解器使用仓库里已经保留的沐曦单卡编译配置，本应用不改写它们的内核。
 
-1. 准备求解器可执行文件。默认相对路径是：
+1. 在沐曦环境中设置工具链，再从干净构建目录编译三个程序。`CUDA_HOME` 指向厂商的 CUDA 兼容编译器，不要指向另一套 NVIDIA 工具链。`HPCC_PATH` 指向厂商开发包。
 
-   - `cuPDLP-C/build-mx/bin/plc`
-   - `PDHCG/build-mx/pdhcg`
-   - `CARDAL/build/cardal`
+   ```bash
+   export HPCC_PATH=/opt/hpcc
+   export CUDA_HOME="$HPCC_PATH/tools/cu-bridge"
+   export CUDA_PATH="$CUDA_HOME"
+   export LD_LIBRARY_PATH="$HPCC_PATH/lib:$HPCC_PATH/htgpu_llvm/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+   cmake -S engines/bandwidth -B engines/bandwidth/build-mx -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_COMPILER="$HOME/mxtoolkit/bin/nvcc" -DCMAKE_CUDA_ARCHITECTURES=80
+   cmake --build engines/bandwidth/build-mx -j
+   cmake -S engines/scheduling -B engines/scheduling/build-mx -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_COMPILER="$HOME/mxtoolkit/bin/nvcc" -DCMAKE_CUDA_ARCHITECTURES=80 -DPDHCG_BUILD_SHARED_LIB=OFF -DPDHCG_BUILD_PYTHON=OFF -DPDHCG_BUILD_TESTS=OFF
+   cmake --build engines/scheduling/build-mx -j
+   cmake -S engines/partition -B engines/partition/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_COMPILER="$HOME/mxtoolkit/bin/nvcc" -DCMAKE_CUDA_ARCHITECTURES=80
+   cmake --build engines/partition/build -j
+   ```
 
-   `plc` 还需要能加载 `libhighs.so.1.6`。本机构建产物在 `cuPDLP-C/.coinor-deps/highs/lib`，程序会把该目录和 `/opt/hpcc/lib`、`/opt/hpcc/htgpu_llvm/lib` 加进 `LD_LIBRARY_PATH`。
+   带宽程序还要能加载 `libhighs.so.1`。HiGHS 放在 `engines/bandwidth/.coinor-deps/highs/lib` 时，运行器会把它和 `$HPCC_PATH/lib`、`$HPCC_PATH/htgpu_llvm/lib` 加入 `LD_LIBRARY_PATH`。
 
-2. 如果可执行文件不在默认位置，任选一种方式：
+2. 程序不在默认相对路径时：
 
-   - `export SOLVER_INSTALL_ROOT=/path/to/prefix`，并保证其 `bin` 下有 `plc`、`pdhcg`、`cardal`
-   - `export PLC_BIN=...`、`PDHCG_BIN=...`、`CARDAL_BIN=...`
-   - 在仓库根目录写 `cluster_opt.json`，内容为 `{"plc": "...", "pdhcg": "...", "cardal": "..."}`
+   - `SOLVER_INSTALL_ROOT` 的 `bin` 下要有 `cluster-bandwidth`、`cluster-scheduling`、`cluster-partition`
+   - 或分别设置 `BANDWIDTH_BIN`、`SCHEDULING_BIN`、`PARTITION_BIN`
+   - 或在仓库根目录写 `cluster_opt.json`，键为 `bandwidth`、`scheduling`、`partition`
 
-   找不到时，程序会列出试过的路径并返回非零退出码。
+   正式运行不回退到旧程序名。只有显式设置 `CLUSTER_OPT_ALLOW_LEGACY=1` 才会再查找迁移前的路径。
 
-3. 在仓库根目录准备示例并求解。未设置 `CUDA_VISIBLE_DEVICES` 时，程序用 `ht-smi` 选择空闲显存最多的一张卡。GPU 0 上若已有较大占用，不要依赖默认的 0 号设备。
+3. 在仓库根目录准备示例并求解。未设置 `CUDA_VISIBLE_DEVICES` 时，程序用 `ht-smi` 选择空闲显存最多的一张卡。输出目录必须是空的。
 
 ```bash
 python scripts/prepare_examples.py --all --dest examples
-python -m cluster_opt bandwidth --input examples/bandwidth --out runs/bandwidth
-python -m cluster_opt scheduling --input examples/scheduling --out runs/scheduling
-python -m cluster_opt partition --input examples/partition --out runs/partition
+run_id=$(date +%Y%m%d-%H%M%S)
+for app in bandwidth scheduling partition; do
+  python -m cluster_opt "$app" --input "examples/$app" --out "runs/muxi/$run_id/$app" || exit 1
+done
 ```
 
 可以只准备一个模块，例如 `--module bandwidth`。SNAP 下载失败时，另外两个示例仍然会写完。离线导入通信数据：
@@ -58,7 +68,7 @@ python scripts/prepare_examples.py --module partition --dest examples \
 
 模型是单源单汇、流量可拆分的最大流：最大化吞吐量 `F`，`0 ≤ f_e ≤ c_e`，源点净流出为 `F`，汇点净流出为 `-F`，其余节点守恒。程序写成最小化 `-F` 的 MPS，调用
 
-`plc -fname ... -ifPre 0 -savesol 1`
+`cluster-bandwidth -fname ... -ifPre 0 -savesol 1`
 
 并检查全部节点。容量为 0 的边不计算利用率。`bandwidth.csv` 的 `raw_flow` 是求解器原始流量，检查用它；`flow` 是消去环流后的源汇分配，`utilization` 对应该列。
 
@@ -88,7 +98,7 @@ python scripts/prepare_examples.py --module partition --dest examples \
 
 SDPA 文件按 CARDAL 的读入约定书写：目标矩阵在文件里写 `+w/4`，因为 `mat_idx == 0` 时解析器会取负；每条边只写上三角。对角约束写 `1`，行和约束的对角写 `1`、每个非对角写 `1/2`。程序会用标签为 1 到 4、边为 `(1,2)` 和 `(3,4)` 的四点图检查割成本 0 和 2，并在同一求解器上确认目标方向。这个四点问题只存在运行目录的 `model_check/`，不是应用结果。
 
-求解命令是 `cardal -f partition.dat-s -O <目录> -T 180 -e 1e-4`。恢复时按列主序读取 `partition_primal_factor.txt`，用 `X = V V^T`。先检查对角和行和残差，再做取整。32 个投影方向里，第一个是因子的主方向，其余由种子 `20260315` 的标准正态随机数生成。按 `Vr` 排序后前后各半，保留跨组权重最小的分组。
+求解命令是 `cluster-partition -f partition.dat-s -O <目录> -T 180 -e 1e-4`。恢复时按列主序读取 `partition_primal_factor.txt`，用 `X = V V^T`。先检查对角和行和残差，再做取整。32 个投影方向里，第一个是因子的主方向，其余由种子 `20260315` 的标准正态随机数生成。按 `Vr` 排序后前后各半，保留跨组权重最小的分组。
 
 `groups.csv` 的字段是 `original_id,local_id,group`。`id_map.csv` 保存局部编号和原始编号。`summary.json` 的 `relaxation_objective` 是松弛目标，`discrete_cross_weight` 是取整后按原始边权直接复算的跨组权重。二者都不表示离散问题的全局最优。
 
@@ -104,9 +114,9 @@ SDPA 文件按 CARDAL 的读入约定书写：目标矩阵在文件里写 `+w/4`
 
 ## 底层算法和沐曦单卡适配
 
-带宽问题交给 cuPDLP-C，调度问题交给 PDHCG，通信图划分交给 CARDAL。这三份代码里的沐曦编译选项、链接方式和平台兼容修改保持原样，包括单卡可执行文件、`htcore1000` 目标和已有的 CUDA 接口适配。应用层只负责建模、调用命令行和读回结果，不开启求解器自带的 Python 绑定，也不做多卡性能测试或在线调度。
+三个应用分别调用 `engines/bandwidth`、`engines/scheduling`、`engines/partition` 里的改造版求解器。沐曦编译选项和平台兼容修改留在这些目录中。应用层只负责建模、调用命令行和读回结果，不开启求解器自带的 Python 绑定，也不做多卡性能测试或在线调度。
 
-cuPDLP-C 在日志中打印 `Cuda device 0: ...` 时，设备名对应当前 `CUDA_VISIBLE_DEVICES` 映射后的第 0 号设备。PDHCG 和 CARDAL 的命令行不一定打印设备名；本次实际使用的设备编号记录在各自 `summary.json` 的 `cuda_visible_devices`。
+带宽求解器日志中的 `Cuda device 0` 是 `CUDA_VISIBLE_DEVICES` 映射后的第 0 号设备。每次运行还会在求解日志开头写入当时 `ht-smi` 看到的设备编号和型号。
 
 ## 沐曦实验记录
 
@@ -114,6 +124,6 @@ cuPDLP-C 在日志中打印 `Cuda device 0: ...` 时，设备名对应当前 `CU
 
 ## 历史记录、许可证和引用
 
-`PDHCG/validation/` 与 `cuPDLP-C/validation/` 里的日志和摘要是求解器移植时留下的上游或平台记录，不是这三个应用的运行结果。打包或交付应用时不要把 `runs/` 里的日志、解文件、截图或性能对比算进去。
+`engines/scheduling/validation/` 与 `engines/bandwidth/validation/` 里的日志和摘要是求解器移植时留下的上游或平台记录，不是这三个应用的运行结果。打包时不要把 `runs/` 里的日志、解文件或构建目录算进去。
 
-许可证、版权和第三方声明分别见 `cuPDLP-C/LICENSE`、`PDHCG/LICENSE`、`CARDAL/LICENSE`。数据来源是 Google OR-Tools 的公开示例和 Stanford SNAP 的 email-Eu-core temporal 数据集。
+许可证、版权和第三方声明见 `THIRD_PARTY_NOTICES.md`。数据来源是 Google OR-Tools 的公开示例和 Stanford SNAP 的 email-Eu-core temporal 数据集。

@@ -306,8 +306,9 @@ def run(source: Path, out: Path) -> dict:
     out = fresh_output(out, source)
     summary = {
         "application": "bandwidth",
-        "solver": "cuPDLP-C",
-        "solver_executable_name": "plc",
+        "solver": "cluster-bandwidth",
+        "upstream_solver": "cuPDLP-C",
+        "solver_executable_name": "cluster-bandwidth",
         "check": "fail",
         "objective_meaning": "最大化单源单汇可拆分吞吐量 F。求解器最小化 -F。flow 是消去环流后的有效分配，raw_flow 是校验用的原始解。",
     }
@@ -329,7 +330,7 @@ def run(source: Path, out: Path) -> dict:
                 "dropped_conservation_node": case["sink"],
             },
         )
-        plc = locate_solver("plc")
+        plc = locate_solver("bandwidth")
         summary_path = solver_dir / "summary.json"
         solution_path = solver_dir / "solution.json"
         log_path = solver_dir / "solver.log"

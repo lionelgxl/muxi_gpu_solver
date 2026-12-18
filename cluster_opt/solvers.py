@@ -20,7 +20,29 @@ def _existing_executable(path: Path | None) -> Path | None:
     return None
 
 
+_SOLVERS = {
+    "bandwidth": {
+        "binary": "cluster-bandwidth",
+        "env": "BANDWIDTH_BIN",
+        "relative": ("engines", "bandwidth", "build-mx", "bin", "cluster-bandwidth"),
+    },
+    "scheduling": {
+        "binary": "cluster-scheduling",
+        "env": "SCHEDULING_BIN",
+        "relative": ("engines", "scheduling", "build-mx", "cluster-scheduling"),
+    },
+    "partition": {
+        "binary": "cluster-partition",
+        "env": "PARTITION_BIN",
+        "relative": ("engines", "partition", "build", "cluster-partition"),
+    },
+}
+
+
 def locate_solver(name: str) -> Path:
+    spec = _SOLVERS.get(name)
+    if spec is None:
+        raise AppError(f"未知应用：{name}")
     root = repo_root()
     config_path = root / "cluster_opt.json"
     config = {}
@@ -35,21 +57,24 @@ def locate_solver(name: str) -> Path:
             raise AppError(f"{config_path} 必须是 JSON 对象")
 
     install_root = os.environ.get("SOLVER_INSTALL_ROOT", "").strip()
-    relative = {
-        "plc": root / "cuPDLP-C" / "build-mx" / "bin" / "plc",
-        "pdhcg": root / "PDHCG" / "build-mx" / "pdhcg",
-        "cardal": root / "CARDAL" / "build" / "cardal",
-    }[name]
+    relative = root.joinpath(*spec["relative"])
     candidates = []
     if install_root:
-        candidates.append(Path(install_root) / "bin" / name)
-    env_name = os.environ.get(f"{name.upper()}_BIN", "").strip()
+        candidates.append(Path(install_root) / "bin" / spec["binary"])
+    env_name = os.environ.get(spec["env"], "").strip()
     if env_name:
         candidates.append(Path(env_name))
-    configured = config.get(name)
+    configured = config.get(name) or config.get(spec["binary"])
     if configured:
         candidates.append(Path(str(configured)))
     candidates.append(relative)
+    if os.environ.get("CLUSTER_OPT_ALLOW_LEGACY", "").strip() == "1":
+        legacy = {
+            "bandwidth": root / "cuPDLP-C" / "build-mx" / "bin" / "plc",
+            "scheduling": root / "PDHCG" / "build-mx" / "pdhcg",
+            "partition": root / "CARDAL" / "build" / "cardal",
+        }[name]
+        candidates.append(legacy)
 
     tried = []
     for candidate in candidates:
@@ -58,9 +83,10 @@ def locate_solver(name: str) -> Path:
         if found is not None:
             return found
     raise AppError(
-        f"找不到可执行的求解器 {name}。已查找：{'; '.join(tried)}。"
-        "请编译对应工程，或设置 SOLVER_INSTALL_ROOT、"
-        f"{name.upper()}_BIN，或在 {config_path} 中写明路径。"
+        f"找不到可执行的 {spec['binary']}。已查找：{'; '.join(tried)}。"
+        "请按 README 编译对应工程，或设置 SOLVER_INSTALL_ROOT、"
+        f"{spec['env']}，或在 {config_path} 中写明路径。"
+        "正式验证不回退到旧的 plc、pdhcg、cardal 路径。"
     )
 
 
@@ -95,7 +121,7 @@ def pick_gpu() -> str:
 def solver_env() -> dict[str, str]:
     env = os.environ.copy()
     root = repo_root()
-    highs = root / "cuPDLP-C" / ".coinor-deps" / "highs" / "lib"
+    highs = root / "engines" / "bandwidth" / ".coinor-deps" / "highs" / "lib"
     prefix = [
         path
         for path in ("/opt/hpcc/lib", "/opt/hpcc/htgpu_llvm/lib", str(highs))

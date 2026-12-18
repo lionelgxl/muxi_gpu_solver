@@ -65,6 +65,7 @@ target_link_libraries(
         wrapper_highs
         ${HiGHS_LIBRARY}
 )
+set_target_properties(plc PROPERTIES OUTPUT_NAME "cluster-bandwidth")
 if(CUPDLP_METAX)
     target_link_options(plc PRIVATE -no-pie)
 endif()

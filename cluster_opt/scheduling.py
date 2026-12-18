@@ -321,8 +321,9 @@ def run(source: Path, out: Path) -> dict:
     out = fresh_output(out, source)
     summary = {
         "application": "scheduling",
-        "solver": "PDHCG",
-        "solver_executable_name": "pdhcg",
+        "solver": "cluster-scheduling",
+        "upstream_solver": "PDHCG",
+        "solver_executable_name": "cluster-scheduling",
         "check": "fail",
         "objective_meaning": (
             "连续可拆分调度的凸二次目标。solver 目标省略了常数 λū²；"
@@ -345,7 +346,7 @@ def run(source: Path, out: Path) -> dict:
                 ]
             },
         )
-        binary = locate_solver("pdhcg")
+        binary = locate_solver("scheduling")
         log_path = solver_dir / "solver.log"
         _text, meta = run_solver(
             [

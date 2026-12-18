@@ -397,8 +397,9 @@ def run(source: Path, out: Path) -> dict:
     out = fresh_output(out, source)
     summary = {
         "application": "partition",
-        "solver": "CARDAL",
-        "solver_executable_name": "cardal",
+        "solver": "cluster-partition",
+        "upstream_solver": "CARDAL",
+        "solver_executable_name": "cluster-partition",
         "check": "fail",
         "objective_meaning": (
             "relaxation_objective 是等分半定松弛的跨组权重，不含全局最优保证；"
@@ -410,7 +411,7 @@ def run(source: Path, out: Path) -> dict:
     try:
         algebraic_self_check()
         nodes, edges = load_graph(source)
-        binary = locate_solver("cardal")
+        binary = locate_solver("partition")
         four_point_solver_check(binary, out / "model_check")
         summary["four_point_check"] = "pass"
         solver_dir = out / "solver"

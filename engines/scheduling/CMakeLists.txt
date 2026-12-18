@@ -316,7 +316,7 @@ if(PDHCG_BUILD_CLI)
 
     # CLI is a final executable, so it must resolve device symbols.
     set_target_properties(PDHCG_cli PROPERTIES
-        OUTPUT_NAME "pdhcg"
+        OUTPUT_NAME "cluster-scheduling"
         RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}"
         CUDA_RESOLVE_DEVICE_SYMBOLS ${_pdhcg_cuda_separable}
     )

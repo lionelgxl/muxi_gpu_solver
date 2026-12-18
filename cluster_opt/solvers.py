@@ -149,6 +149,11 @@ def describe_selected_gpu(index: str) -> str:
         if header:
             current = header.group(1)
             name = header.group(2)
+            if current == index:
+                found = re.search(r"(\d{4}:[0-9a-fA-F]{2}:[0-9a-fA-F]{2}\.\d)", line)
+                if found:
+                    bus = found.group(1)
+                    break
             continue
         if current == index:
             found = re.search(r"(\d{4}:[0-9a-fA-F]{2}:[0-9a-fA-F]{2}\.\d)", line)

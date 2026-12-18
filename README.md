@@ -16,18 +16,21 @@ Python 包名是 `cluster_opt`。上游名称、许可证和本次改造见 `THI
 
 需要 Python 3.10 或更新版本。应用本身没有第三方 Python 包，`requirements.txt` 只说明这一点。三个求解器使用仓库里已经保留的沐曦单卡编译配置，本应用不改写它们的内核。
 
-1. 在沐曦环境中设置工具链，再从干净构建目录编译三个程序。`CUDA_HOME` 指向厂商的 CUDA 兼容编译器，不要指向另一套 NVIDIA 工具链。`HPCC_PATH` 指向厂商开发包。
+1. 在沐曦环境中设置工具链，再从干净构建目录编译三个程序。`HPCC_PATH` 指向厂商开发包。`CUDA_HOME` 指向带有 `nvcc` 包装脚本和 CUDA 兼容库的目录，本机是 `$HOME/mxtoolkit`。包装脚本会把设备编译交给 `$HPCC_PATH/tools/cu-bridge`。
 
    ```bash
    export HPCC_PATH=/opt/hpcc
-   export CUDA_HOME="$HPCC_PATH/tools/cu-bridge"
-   export CUDA_PATH="$CUDA_HOME"
+   export CUCC_TARGETS=htcore1000
+   export CUDA_HOME="$HOME/mxtoolkit"
+   export CUDA_PATH="$HPCC_PATH/tools/cu-bridge"
+   export PATH="$CUDA_HOME/bin:$HPCC_PATH/htgpu_llvm/bin:$PATH"
    export LD_LIBRARY_PATH="$HPCC_PATH/lib:$HPCC_PATH/htgpu_llvm/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-   cmake -S engines/bandwidth -B engines/bandwidth/build-mx -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_COMPILER="$HOME/mxtoolkit/bin/nvcc" -DCMAKE_CUDA_ARCHITECTURES=80
+   export HIGHS_HOME="$PWD/engines/bandwidth/.coinor-deps/highs"
+   cmake -S engines/bandwidth -B engines/bandwidth/build-mx -DCMAKE_BUILD_TYPE=Release -DBUILD_CUDA=ON -DCMAKE_CUDA_COMPILER="$HOME/mxtoolkit/bin/nvcc" -DCMAKE_CUDA_ARCHITECTURES=80 -DCMAKE_EXE_LINKER_FLAGS=-no-pie
    cmake --build engines/bandwidth/build-mx -j
-   cmake -S engines/scheduling -B engines/scheduling/build-mx -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_COMPILER="$HOME/mxtoolkit/bin/nvcc" -DCMAKE_CUDA_ARCHITECTURES=80 -DPDHCG_BUILD_SHARED_LIB=OFF -DPDHCG_BUILD_PYTHON=OFF -DPDHCG_BUILD_TESTS=OFF
+   cmake -S engines/scheduling -B engines/scheduling/build-mx -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_COMPILER="$HOME/mxtoolkit/bin/nvcc" -DCMAKE_CUDA_ARCHITECTURES=80 -DCMAKE_EXE_LINKER_FLAGS=-no-pie -DPDHCG_BUILD_SHARED_LIB=OFF -DPDHCG_BUILD_PYTHON=OFF -DPDHCG_BUILD_TESTS=OFF
    cmake --build engines/scheduling/build-mx -j
-   cmake -S engines/partition -B engines/partition/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_COMPILER="$HOME/mxtoolkit/bin/nvcc" -DCMAKE_CUDA_ARCHITECTURES=80
+   cmake -S engines/partition -B engines/partition/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_COMPILER="$HOME/mxtoolkit/bin/nvcc" -DCMAKE_CUDA_ARCHITECTURES=80 -DCMAKE_EXE_LINKER_FLAGS=-no-pie -DENABLE_MPI=OFF -DCARDAL_BUILD_QUBO=OFF
    cmake --build engines/partition/build -j
    ```
 
@@ -72,7 +75,7 @@ python scripts/prepare_examples.py --module partition --dest examples \
 
 并检查全部节点。容量为 0 的边不计算利用率。`bandwidth.csv` 的 `raw_flow` 是求解器原始流量，检查用它；`flow` 是消去环流后的源汇分配，`utilization` 对应该列。
 
-`summary.json` 记录 `status`、`throughput`、`constraint_error`、`solve_path` 和 `gpu_kernel_executed`。`solve_path` 为 `highs_presolve` 时，问题是由 HiGHS 预处理直接解出的，不能据此认为 GPU 内核已经执行。`gpu_main_loop` 表示日志里出现了 cuPDLP 的主迭代。
+`summary.json` 记录 `status`、`throughput`、`conservation_error`、`capacity_error`、`relative_gap`、`absolute_gap`、`solve_path` 和 `gpu_kernel_executed`。`dGapTol` 比较的是相对对偶间隙。`solve_path` 为 `highs_presolve` 时，问题是由 HiGHS 预处理直接解出的，不能据此认为 GPU 内核已经执行。`gpu_main_loop` 表示日志里出现了 cuPDLP 的主迭代。
 
 ### 节点资源调度与负载均衡
 
@@ -84,7 +87,7 @@ python scripts/prepare_examples.py --module partition --dest examples \
 
 其中 `n` 是任务数，`m` 是节点数，`c_max` 是最大绝对成本与 1 的较大值，`ū` 是需求之和除以容量之和。二次项只加在利用率上。按 `x^T Q x / 2 + c^T x` 写出 QPS 时，利用率对角元是 `2λ/m`，线性项是 `-2λū/m`，常数 `λū^2` 不写入文件。
 
-`allocation.csv` 的字段是 `node_id,task_id,fraction,cost,demand,assigned_demand`。`node_utilization.csv` 的字段是 `node_id,capacity,load,utilization`。比例保持连续值。`summary.json` 里的 `qps_objective` 是求解器目标，`application_objective` 把省略的常数加回去。
+`allocation.csv` 的字段是 `node_id,task_id,fraction,cost,demand,assigned_demand`。`node_utilization.csv` 的字段是 `node_id,capacity,load,utilization`。比例保持连续值。`summary.json` 里的 `qps_objective` 是求解器目标，`application_objective` 把省略的常数加回去。`solver_relative_gap` 是求解器相对目标间隙，`readback_objective_gap` 是回读解与求解器目标之差。任务和、边界、容量和负荷平衡的误差分开记录。
 
 ### 通信图划分
 
@@ -100,7 +103,7 @@ SDPA 文件按 CARDAL 的读入约定书写：目标矩阵在文件里写 `+w/4`
 
 求解命令是 `cluster-partition -f partition.dat-s -O <目录> -T 180 -e 1e-4`。恢复时按列主序读取 `partition_primal_factor.txt`，用 `X = V V^T`。先检查对角和行和残差，再做取整。32 个投影方向里，第一个是因子的主方向，其余由种子 `20260315` 的标准正态随机数生成。按 `Vr` 排序后前后各半，保留跨组权重最小的分组。
 
-`groups.csv` 的字段是 `original_id,local_id,group`。`id_map.csv` 保存局部编号和原始编号。`summary.json` 的 `relaxation_objective` 是松弛目标，`discrete_cross_weight` 是取整后按原始边权直接复算的跨组权重。二者都不表示离散问题的全局最优。
+`groups.csv` 的字段是 `original_id,local_id,group`。`id_map.csv` 保存局部编号和原始编号。因子按列主序存放，长度必须等于节点数乘以 `rank_list` 中的秩；长度不符时程序失败，不用文件长度反推秩。`summary.json` 的 `relaxation_objective` 是松弛目标，并与求解器目标加上边权之和的一半比较。`discrete_cross_weight` 是取整后按原始边权直接复算的跨组权重。二者都不表示离散问题的全局最优。
 
 ## 本次新增的功能
 

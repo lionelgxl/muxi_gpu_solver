@@ -1,4 +1,4 @@
-"""单源单汇、可拆分带宽分配。调用 cuPDLP-C 的 plc。"""
+"""单源单汇、可拆分带宽分配。调用 cluster-bandwidth。"""
 
 from __future__ import annotations
 
@@ -362,7 +362,7 @@ def run(source: Path, out: Path) -> dict:
         )
         summary.update(command_record(meta))
         if not solution_path.is_file() or not summary_path.is_file():
-            raise AppError("plc 没有同时写下 summary.json 和 solution.json")
+            raise AppError("cluster-bandwidth 没有同时写下 summary.json 和 solution.json")
         solver_summary = json.loads(summary_path.read_text(encoding="utf-8"))
         solution = json.loads(solution_path.read_text(encoding="utf-8"))
         status = str(solver_summary.get("terminationCode", ""))
@@ -393,7 +393,7 @@ def run(source: Path, out: Path) -> dict:
         summary["relative_gap"] = solver_summary.get("dRelDualityGap")
         summary["absolute_gap"] = solver_summary.get("dDualityGap")
         if status != "OPTIMAL":
-            raise AppError(f"plc 的终止状态是 {status or '未知'}，没有可用的最优解")
+            raise AppError(f"cluster-bandwidth 的终止状态是 {status or '未知'}，没有可用的最优解")
         log = log_path.read_text(encoding="utf-8", errors="replace")
         recovered = recover(case, edges, model, solution["col_value"], solver_summary, log)
         write_table(
@@ -421,7 +421,7 @@ def run(source: Path, out: Path) -> dict:
             }
         )
         if not recovered["gpu_kernel_executed"]:
-            summary["gpu_note"] = "本次没有进入 cuPDLP 主迭代。不能据此认定 GPU 内核已执行。"
+            summary["gpu_note"] = "本次没有进入 cluster-bandwidth 主迭代。不能据此认定 GPU 内核已执行。"
         write_json(out / "summary.json", summary)
         print(
             f"bandwidth: pass  throughput={recovered['throughput']:.10g}  "

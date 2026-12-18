@@ -2,13 +2,13 @@
 
 这个仓库提供三个离线优化入口。输入链路、任务或通信记录后，程序建立对应模型，调用已经适配沐曦 GPU 的求解器，再把本次求解结果恢复成带宽分配、任务比例或节点分组。
 
-当前可访问地址是 [muxi_gpu_solver](https://github.com/lionelgxl/muxi_gpu_solver)。仓库还没有改名。
+当前可访问地址是 [muxi_gpu_solver](https://github.com/lionelgxl/muxi_gpu_solver)。
 
 | 应用 | 命令 | 安装程序 | 输出 |
 |---|---|---|---|
-| 集群网络带宽分配与流量优化 | `bandwidth` | `cluster-bandwidth` | 各链路流量、利用率和总吞吐量 |
-| 异构计算资源分配与负载均衡 | `scheduling` | `cluster-scheduling` | 任务分配比例、节点负载和利用率 |
-| 分布式任务划分与通信成本优化 | `partition` | `cluster-partition` | 两组节点和跨组通信权重 |
+| 集群网络带宽分配与流量优化工具 | `bandwidth` | `cluster-bandwidth` | 各链路流量、利用率和总吞吐量 |
+| 异构计算资源分配与负载均衡工具 | `scheduling` | `cluster-scheduling` | 任务分配比例、节点负载和利用率 |
+| 分布式任务划分与通信成本优化工具 | `partition` | `cluster-partition` | 两组节点和跨组通信权重 |
 
 Python 包名是 `cluster_opt`。上游名称、许可证和本次改造见 `THIRD_PARTY_NOTICES.md`。
 
@@ -75,7 +75,7 @@ python scripts/prepare_examples.py --module partition --dest examples \
 
 并检查全部节点。容量为 0 的边不计算利用率。`bandwidth.csv` 的 `raw_flow` 是求解器原始流量，检查用它；`flow` 是消去环流后的源汇分配，`utilization` 对应该列。
 
-`summary.json` 记录 `status`、`throughput`、`conservation_error`、`capacity_error`、`relative_gap`、`absolute_gap`、`solve_path` 和 `gpu_kernel_executed`。`dGapTol` 比较的是相对对偶间隙。`solve_path` 为 `highs_presolve` 时，问题是由 HiGHS 预处理直接解出的，不能据此认为 GPU 内核已经执行。`gpu_main_loop` 表示日志里出现了 cuPDLP 的主迭代。
+`summary.json` 记录 `status`、`throughput`、`conservation_error`、`capacity_error`、`relative_gap`、`absolute_gap`、`solve_path` 和 `gpu_kernel_executed`。`dGapTol` 比较的是相对对偶间隙。`solve_path` 为 `highs_presolve` 时，问题是由 HiGHS 预处理直接解出的，不能据此认为 GPU 内核已经执行。`gpu_main_loop` 表示日志里出现了带宽求解器的主迭代。
 
 ### 节点资源调度与负载均衡
 

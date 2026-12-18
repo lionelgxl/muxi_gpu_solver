@@ -1,4 +1,4 @@
-"""可拆分工作量的静态调度。调用 PDHCG。"""
+"""可拆分工作量的静态调度。调用 cluster-scheduling。"""
 
 from __future__ import annotations
 
@@ -374,7 +374,7 @@ def run(source: Path, out: Path) -> dict:
         summary["status"] = status
         summary["solver_summary"] = solver_summary
         if status != "OPTIMAL":
-            raise AppError(f"pdhcg 的终止状态是 {status or '未知'}，没有可用的最优解")
+            raise AppError(f"cluster-scheduling 的终止状态是 {status or '未知'}，没有可用的最优解")
         values = read_number_lines(solution_path)
         recovered = recover(data, model, values, solver_summary)
         write_table(

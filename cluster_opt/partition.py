@@ -1,4 +1,4 @@
-"""通信图二等分。调用 CARDAL，恢复低秩因子后再取整。"""
+"""通信图二等分。调用 cluster-partition，恢复低秩因子后再取整。"""
 
 from __future__ import annotations
 
@@ -279,7 +279,7 @@ def solve_sdpa(binary: Path, dat_path: Path, out_dir: Path, time_limit: int) -> 
     summary_path = out_dir / f"{stem}_summary.txt"
     factor_path = out_dir / f"{stem}_primal_factor.txt"
     if not summary_path.is_file():
-        raise AppError(f"CARDAL 没有写下 {summary_path.name}")
+        raise AppError(f"cluster-partition 没有写下 {summary_path.name}")
     solver_summary = parse_kv_text(summary_path.read_text(encoding="utf-8", errors="replace"))
     values = read_number_lines(factor_path)
     rank_path = out_dir / f"{stem}_rank_list.txt"
@@ -340,7 +340,7 @@ def _evaluate(n: int, edges: list[tuple[int, int, float]], solved: dict) -> dict
     if reported is not None:
         limit = max(limit, min(5e-2, 20.0 * abs(reported)))
     if status != "OPTIMAL":
-        raise AppError(f"cardal 的终止状态是 {status or '未知'}，没有可用的松弛解")
+        raise AppError(f"cluster-partition 的终止状态是 {status or '未知'}，没有可用的松弛解")
     if error > limit:
         raise AppError(f"取整前对角或行和残差是 {error}，超过 {limit}")
     weight_sum = sum(weight for _i, _j, weight in edges)

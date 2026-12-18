@@ -1,4 +1,4 @@
-"""定位已安装的 plc、pdhcg、cardal，并在沐曦单卡环境中启动它们。"""
+"""定位 cluster-bandwidth、cluster-scheduling、cluster-partition，并在沐曦单卡环境中启动它们。"""
 
 from __future__ import annotations
 

@@ -79,13 +79,13 @@ endif ()
 if (${CUDA_LIBRARY-NOTFOUND})
     add_custom_target(
             deploy
-            COMMAND mv "${CMAKE_BINARY_DIR}/bin/plc" "${CMAKE_BINARY_DIR}/bin/plccpu"
+            COMMAND mv "${CMAKE_BINARY_DIR}/bin/cluster-bandwidth" "${CMAKE_BINARY_DIR}/bin/cluster-bandwidth-cpu"
             DEPENDS plc plc
     )
 else()
     add_custom_target(
             deploy
-            COMMAND mv "${CMAKE_BINARY_DIR}/bin/plc" "${CMAKE_BINARY_DIR}/bin/plcgpu"
+            COMMAND mv "${CMAKE_BINARY_DIR}/bin/cluster-bandwidth" "${CMAKE_BINARY_DIR}/bin/cluster-bandwidth-gpu"
             DEPENDS plc plc
     )
 endif ()

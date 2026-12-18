@@ -17,9 +17,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub = parser.add_subparsers(dest="command", required=True)
     commands = {
-        "bandwidth": ("集群网络带宽分配与流量优化", run_bandwidth),
-        "scheduling": ("异构计算资源分配与负载均衡", run_scheduling),
-        "partition": ("分布式任务划分与通信成本优化", run_partition),
+        "bandwidth": ("集群网络带宽分配与流量优化工具", run_bandwidth),
+        "scheduling": ("异构计算资源分配与负载均衡工具", run_scheduling),
+        "partition": ("分布式任务划分与通信成本优化工具", run_partition),
     }
     for name, (help_text, _runner) in commands.items():
         item = sub.add_parser(name, help=help_text)

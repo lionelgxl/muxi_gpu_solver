@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import csv
 import json
-import shutil
 from pathlib import Path
 
 
@@ -90,8 +89,9 @@ def fresh_output(out: Path, source: Path) -> Path:
     if out.exists():
         if out.is_symlink() or not out.is_dir():
             raise AppError(f"输出路径必须是目录：{out}")
-        shutil.rmtree(out)
-    out.mkdir(parents=True)
+        if any(out.iterdir()):
+            raise AppError(f"输出目录已有内容，拒绝覆盖：{out}。请换一个运行目录。")
+    out.mkdir(parents=True, exist_ok=True)
     return out
 
 

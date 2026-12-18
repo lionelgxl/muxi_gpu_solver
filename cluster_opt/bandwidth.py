@@ -222,7 +222,9 @@ def recover(case: dict, edges: list[dict], model: dict, values: list[float], sum
     residual = summary.get("dPrimalFeas")
     tol = check_tol(scale, float(residual) if residual is not None else None)
     violations = []
+    capacity_error = 0.0
     for edge, value in zip(edges, raw):
+        capacity_error = max(capacity_error, max(-value, value - edge["capacity"], 0.0))
         if value < -tol or value > edge["capacity"] + tol:
             violations.append(f"{edge['id']} 的流量 {value} 超出容量 [0, {edge['capacity']}]")
     for node in case["nodes"]:
@@ -289,6 +291,8 @@ def recover(case: dict, edges: list[dict], model: dict, values: list[float], sum
         "rows": rows,
         "throughput": throughput,
         "constraint_error": max_balance,
+        "conservation_error": max_balance,
+        "capacity_error": capacity_error,
         "tolerance": tol,
         "published_gap": published_gap,
         "solve_path": solve_path,
@@ -364,9 +368,29 @@ def run(source: Path, out: Path) -> dict:
         summary["status"] = status
         summary["solver_summary"] = {
             key: solver_summary.get(key)
-            for key in ("terminationCode", "dPrimalFeas", "dDualFeas", "dDualityGap", "dPrimalObj", "dDualObj")
+            for key in (
+                "terminationCode",
+                "terminationIterate",
+                "nIter",
+                "dSolvingTime",
+                "dPrimalFeas",
+                "dDualFeas",
+                "dDualityGap",
+                "dPrimalObj",
+                "dDualObj",
+                "dRelPrimalFeas",
+                "dRelDualFeas",
+                "dRelDualityGap",
+            )
             if key in solver_summary
         }
+        summary["gap_tolerance"] = 1e-8
+        summary["gap_kind"] = "dGapTol 比较的是相对对偶间隙 dRelDualityGap，不是绝对间隙 dDualityGap"
+        summary["termination_iterate"] = solver_summary.get("terminationIterate")
+        summary["relative_primal_feasibility"] = solver_summary.get("dRelPrimalFeas")
+        summary["relative_dual_feasibility"] = solver_summary.get("dRelDualFeas")
+        summary["relative_gap"] = solver_summary.get("dRelDualityGap")
+        summary["absolute_gap"] = solver_summary.get("dDualityGap")
         if status != "OPTIMAL":
             raise AppError(f"plc 的终止状态是 {status or '未知'}，没有可用的最优解")
         log = log_path.read_text(encoding="utf-8", errors="replace")
@@ -385,6 +409,8 @@ def run(source: Path, out: Path) -> dict:
                 "sink": case["sink"],
                 "throughput": recovered["throughput"],
                 "constraint_error": recovered["constraint_error"],
+                "conservation_error": recovered["conservation_error"],
+                "capacity_error": recovered["capacity_error"],
                 "tolerance": recovered["tolerance"],
                 "published_max_flow": case.get("published_max_flow"),
                 "published_gap": recovered["published_gap"],

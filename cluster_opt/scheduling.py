@@ -234,23 +234,33 @@ def recover(data: dict, model: dict, values: list[float], solver_summary: dict) 
     scale = max(model["cmax"], max(node["capacity"] for node in data["nodes"]), 1.0)
     tol = check_tol(scale, float(reported) if reported not in (None, "") else None)
     violations = []
+    task_sum_error = 0.0
     for task in data["tasks"]:
         total = sum(assignment[(node["id"], task["id"])] for node in data["nodes"])
+        task_sum_error = max(task_sum_error, abs(total - 1.0))
         if abs(total - 1.0) > tol:
             violations.append(f"任务 {task['id']} 的分配比例之和是 {total}")
     loads = []
+    capacity_error = 0.0
+    bound_error = 0.0
+    balance_error = 0.0
     for node in data["nodes"]:
         load = sum(task["demand"] * assignment[(node["id"], task["id"])] for task in data["tasks"])
         used = utilization[node["id"]]
+        capacity_error = max(capacity_error, max(-load, load - node["capacity"], 0.0))
         if load < -tol or load > node["capacity"] + tol:
             violations.append(f"节点 {node['id']} 的负载 {load} 超出容量 {node['capacity']}")
+        bound_error = max(bound_error, max(-used, used - 1.0, 0.0))
         if used < -tol or used > 1.0 + tol:
             violations.append(f"节点 {node['id']} 的利用率 {used} 不在 [0, 1]")
-        if abs(node["capacity"] * used - load) > tol:
+        balance = abs(node["capacity"] * used - load)
+        balance_error = max(balance_error, balance)
+        if balance > tol:
             violations.append(f"节点 {node['id']} 的利用率与负载不一致")
         for task in data["tasks"]:
             fraction = assignment[(node["id"], task["id"])]
             upper = 0.0 if data["allowed"] is not None and (node["id"], task["id"]) not in data["allowed"] else 1.0
+            bound_error = max(bound_error, max(-fraction, fraction - upper, 0.0))
             if fraction < -tol or fraction > upper + tol:
                 violations.append(f"节点 {node['id']} 任务 {task['id']} 的比例 {fraction} 超出边界")
         loads.append({"id": node["id"], "capacity": node["capacity"], "load": load, "utilization": used})
@@ -294,9 +304,11 @@ def recover(data: dict, model: dict, values: list[float], solver_summary: dict) 
     return {
         "allocation": allocation,
         "nodes": node_rows,
-        "constraint_error": tol if not loads else max(
-            abs(item["capacity"] * item["utilization"] - item["load"]) for item in loads
-        ),
+        "constraint_error": max(task_sum_error, capacity_error, bound_error, balance_error),
+        "task_sum_error": task_sum_error,
+        "capacity_error": capacity_error,
+        "bound_error": bound_error,
+        "balance_error": balance_error,
         "tolerance": tol,
         "qps_objective": qps_objective,
         "application_objective": qps_objective + model["constant_omitted"],
@@ -386,6 +398,12 @@ def run(source: Path, out: Path) -> dict:
                 "application_objective": recovered["application_objective"],
                 "objective_gap": recovered["objective_gap"],
                 "constraint_error": recovered["constraint_error"],
+                "task_sum_error": recovered["task_sum_error"],
+                "capacity_error": recovered["capacity_error"],
+                "bound_error": recovered["bound_error"],
+                "balance_error": recovered["balance_error"],
+                "readback_objective_gap": recovered["objective_gap"],
+                "solver_relative_gap": solver_summary.get("Relative Objective Gap"),
                 "tolerance": recovered["tolerance"],
                 "schedule_kind": "continuous_splittable",
             }

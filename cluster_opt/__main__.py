@@ -17,14 +17,14 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub = parser.add_subparsers(dest="command", required=True)
     commands = {
-        "bandwidth": ("网络带宽分配，调用 cuPDLP-C / plc", run_bandwidth),
-        "scheduling": ("节点资源调度与负载均衡，调用 PDHCG", run_scheduling),
-        "partition": ("通信图等分，调用 CARDAL", run_partition),
+        "bandwidth": ("集群网络带宽分配与流量优化", run_bandwidth),
+        "scheduling": ("异构计算资源分配与负载均衡", run_scheduling),
+        "partition": ("分布式任务划分与通信成本优化", run_partition),
     }
     for name, (help_text, _runner) in commands.items():
         item = sub.add_parser(name, help=help_text)
         item.add_argument("--input", required=True, help="该应用的数据目录")
-        item.add_argument("--out", required=True, help="本次运行的输出目录；已有内容会先清空")
+        item.add_argument("--out", required=True, help="本次运行的空输出目录；已有内容会被拒绝")
     args = parser.parse_args(argv)
     _help, runner = commands[args.command]
     runner(Path(args.input), Path(args.out))

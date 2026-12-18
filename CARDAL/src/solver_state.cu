@@ -1338,16 +1338,18 @@ void augment_system_rank(cardal_sdp_solver_state_t *state, const int *rank_incs,
                           state->low_rank_solution + state->lp_solution_offset,
                           state->lp_dim * sizeof(double),
                           cudaMemcpyDeviceToDevice));
-
-    state->lp_solution_offset = new_lp_solution_offset;
   }
   if (state->free_dim > 0) {
     CUDA_CHECK(
         cudaMemcpy(new_global_R + new_free_solution_offset,
                    state->low_rank_solution + state->free_solution_offset,
                    state->free_dim * sizeof(double), cudaMemcpyDeviceToDevice));
-    state->free_solution_offset = new_free_solution_offset;
   }
+  /* Pure SDP has lp_dim = free_dim = 0. The export length is still
+     lp_solution_offset, so the offsets must move with the new factor
+     even when there is nothing to copy. */
+  state->lp_solution_offset = new_lp_solution_offset;
+  state->free_solution_offset = new_free_solution_offset;
 
   CUDA_CHECK(cudaFree(state->low_rank_solution));
   CUDA_CHECK(cudaFree(state->low_rank_gradient));

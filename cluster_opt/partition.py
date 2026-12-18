@@ -282,19 +282,52 @@ def solve_sdpa(binary: Path, dat_path: Path, out_dir: Path, time_limit: int) -> 
         raise AppError(f"CARDAL 没有写下 {summary_path.name}")
     solver_summary = parse_kv_text(summary_path.read_text(encoding="utf-8", errors="replace"))
     values = read_number_lines(factor_path)
+    rank_path = out_dir / f"{stem}_rank_list.txt"
     return {
         "summary": solver_summary,
         "values": values,
+        "rank_list": _read_rank_list(rank_path),
         "meta": meta,
         "log": log_path.read_text(encoding="utf-8", errors="replace"),
     }
 
 
+def _read_rank_list(path: Path) -> list[int]:
+    if not path.is_file():
+        raise AppError(f"求解器没有写下秩列表：{path}")
+    ranks = []
+    for line_no, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+        text = line.strip()
+        if not text:
+            continue
+        try:
+            rank = int(text)
+        except ValueError as exc:
+            raise AppError(f"{path}:{line_no} 不是整数秩") from exc
+        if rank <= 0:
+            raise AppError(f"{path}:{line_no} 的秩 {rank} 不是正数")
+        ranks.append(rank)
+    if not ranks:
+        raise AppError(f"秩列表是空的：{path}")
+    return ranks
+
+
+def require_factor_length(n: int, values: list[float], rank_list: list[int]) -> int:
+    """因子长度必须等于各块维数乘秩列表，不能用文件长度反推秩。"""
+    if len(rank_list) != 1:
+        raise AppError(f"通信图划分只建一个 PSD 块，秩列表有 {len(rank_list)} 项")
+    rank = rank_list[0]
+    expected = n * rank
+    if len(values) != expected:
+        raise AppError(
+            f"因子文件有 {len(values)} 个数，秩列表给出 {rank} 列，长度应为 {expected}。"
+            "增秩后的导出长度如果仍停在旧偏移，不能用这份因子恢复分组。"
+        )
+    return rank
+
+
 def _evaluate(n: int, edges: list[tuple[int, int, float]], solved: dict) -> dict:
-    length = len(solved["values"])
-    if length % n != 0:
-        raise AppError(f"因子长度 {length} 不能被节点数 {n} 整除")
-    rank = length // n
+    rank = require_factor_length(n, solved["values"], solved["rank_list"])
     factor = _factor_matrix(solved["values"], n, rank)
     gram = _gram_from_factor(factor)
     error = _constraint_error(gram)
@@ -311,22 +344,32 @@ def _evaluate(n: int, edges: list[tuple[int, int, float]], solved: dict) -> dict
     if error > limit:
         raise AppError(f"取整前对角或行和残差是 {error}，超过 {limit}")
     weight_sum = sum(weight for _i, _j, weight in edges)
-    objective_gap = abs(float(solved["summary"].get("Primal Objective Value", "nan")) - _solver_inner(edges, gram))
-    objective_limit = max(1e-2, weight_sum * max(error, 1e-6))
-    if not math.isfinite(objective_gap) or objective_gap > objective_limit:
+    solver_objective = float(solved["summary"].get("Primal Objective Value", "nan"))
+    relaxation = _relaxation(edges, gram)
+    # 松弛割权 = 求解器目标 + (1/2) * 边权之和。截断因子会让这项差到 O(1) 以上。
+    scale_gap = abs(relaxation - (solver_objective + 0.5 * weight_sum))
+    reported_abs = 0.0 if reported is None else abs(reported)
+    scale_limit = max(1e-2, 100.0 * reported_abs)
+    if not math.isfinite(scale_gap) or scale_gap > scale_limit:
         raise AppError(
-            f"回读矩阵与求解器目标不一致，差距 {objective_gap}。"
-            "这通常表示目标符号、三角计数或因子排列不对。"
+            f"回读松弛割权与求解器目标相差 {scale_gap}，超过 {scale_limit}。"
+            "因子可能被截断，或目标符号、缩放不一致。"
         )
+    objective_gap = abs(solver_objective - _solver_inner(edges, gram))
     cut, groups = best_groups(factor, edges)
     if any(item not in (0, 1) for item in groups) or groups.count(0) != groups.count(1):
         raise AppError("取整后的两组大小不同")
     return {
         "rank": rank,
+        "rank_list": solved["rank_list"],
+        "factor_length": len(solved["values"]),
         "constraint_error": error,
-        "relaxation_objective": _relaxation(edges, gram),
+        "constraint_limit": limit,
+        "relaxation_objective": relaxation,
         "solver_inner": _solver_inner(edges, gram),
         "objective_gap": objective_gap,
+        "scale_gap": scale_gap,
+        "scale_limit": scale_limit,
         "discrete_cross_weight": cut,
         "groups": groups,
         "status": status,
@@ -402,10 +445,15 @@ def run(source: Path, out: Path) -> dict:
                 "node_count": len(nodes),
                 "edge_count": len(edges),
                 "rank": result["rank"],
+                "rank_list": result["rank_list"],
+                "factor_length": result["factor_length"],
                 "constraint_error": result["constraint_error"],
+                "constraint_limit": result["constraint_limit"],
                 "relaxation_objective": result["relaxation_objective"],
                 "solver_objective": float(solved["summary"].get("Primal Objective Value", "nan")),
                 "objective_gap": result["objective_gap"],
+                "scale_gap": result["scale_gap"],
+                "scale_limit": result["scale_limit"],
                 "discrete_cross_weight": result["discrete_cross_weight"],
                 "globally_optimal": False,
             }

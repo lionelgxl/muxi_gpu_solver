@@ -107,10 +107,40 @@ def solver_env() -> dict[str, str]:
     return env
 
 
+def describe_selected_gpu(index: str) -> str:
+    ht_smi = shutil.which("ht-smi")
+    if ht_smi is None:
+        return f"index={index} ht-smi=missing"
+    try:
+        text = subprocess.check_output([ht_smi], text=True, stderr=subprocess.DEVNULL, timeout=20)
+    except (OSError, subprocess.SubprocessError):
+        return f"index={index} ht-smi=failed"
+    current = None
+    name = ""
+    bus = ""
+    for line in text.splitlines():
+        header = re.search(r"\|\s*(\d+)\s+(Mars\s+\S+)", line)
+        if header:
+            current = header.group(1)
+            name = header.group(2)
+            continue
+        if current == index:
+            found = re.search(r"(\d{4}:[0-9a-fA-F]{2}:[0-9a-fA-F]{2}\.\d)", line)
+            if found:
+                bus = found.group(1)
+                break
+    if not name:
+        return f"index={index} name=unknown"
+    return f"index={index} name={name} bus={bus}".strip()
+
+
 def run_solver(cmd: list[str], log_path: Path, cwd: Path | None = None) -> tuple[str, dict]:
     env = solver_env()
     log_path.parent.mkdir(parents=True, exist_ok=True)
+    device_record = describe_selected_gpu(env.get("CUDA_VISIBLE_DEVICES", ""))
     with log_path.open("w", encoding="utf-8") as handle:
+        handle.write(f"cluster_opt device: {device_record}\n")
+        handle.flush()
         proc = subprocess.run(
             cmd,
             stdout=handle,
@@ -122,6 +152,7 @@ def run_solver(cmd: list[str], log_path: Path, cwd: Path | None = None) -> tuple
     meta = {
         "returncode": proc.returncode,
         "cuda_visible_devices": env.get("CUDA_VISIBLE_DEVICES", ""),
+        "device_record": device_record,
         "command": cmd,
         "log": str(log_path),
     }
@@ -143,6 +174,7 @@ def command_record(meta: dict) -> dict:
     recorded = {
         "solver_argv": meta.get("command", []),
         "cuda_visible_devices": meta.get("cuda_visible_devices", ""),
+        "device_record": meta.get("device_record", ""),
         "log": meta.get("log", ""),
         "returncode": meta.get("returncode", 0),
     }

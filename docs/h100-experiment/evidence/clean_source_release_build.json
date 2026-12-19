@@ -1,4 +1,33 @@
 {
-  "status": "PENDING_NEW_INTEGRATED_SOURCE_ARCHIVE_BUILD",
-  "previous_standalone_archive_validation_does_not_apply": true
+  "pass": true,
+  "git_metadata_present": false,
+  "old_build_or_install_present_before_extraction": false,
+  "applications_built_and_installed": [
+    "cluster-bandwidth",
+    "cluster-scheduling",
+    "cluster-partition"
+  ],
+  "gpu_tested_source_commit": "5a39b96e3cc6070589043ff983b886a96c592a37",
+  "extracted_source_archive_commit": "3fee688831f3cf9c4db4b7121c13345d03ceca09",
+  "tested_archive_sha256": "8c3549f7228f61a90fd2be0420ea91297231e4816538e183f3aa25a91fc93914",
+  "source_files_checked_against_tested_branch": 964,
+  "development_fingerprint_only_historical_validation_files_excluded": [
+    "engines/bandwidth/validation/SUMMARY.json",
+    "engines/bandwidth/validation/build-and-tests.log",
+    "engines/bandwidth/validation/environment.txt",
+    "engines/bandwidth/validation/preparation_changes.patch",
+    "engines/bandwidth/validation/source_hash_check.json",
+    "engines/scheduling/validation/2026-10-02/SOURCE_MANIFEST.sha256",
+    "engines/scheduling/validation/2026-10-02/SUMMARY.json",
+    "engines/scheduling/validation/2026-10-02/build-and-tests.log"
+  ],
+  "source_release_manifest_verified": true,
+  "cpu_regressions": {
+    "run": 12,
+    "passed": 12,
+    "skipped": 0
+  },
+  "mainline_public_factor_length_script": "pass",
+  "gpu_runs_in_extracted_directory": false,
+  "note": "Source archive independently compiled without Git; all 964 distributed engine/application/script/test/config sources exactly match the integrated H100 GPU-tested worktree. Eight historical validation files included in the development fingerprint are deliberately omitted from the release and are not build inputs. Final documentation-only updates preserve all distributed source fingerprints."
 }

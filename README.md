@@ -68,4 +68,6 @@ MACA/cu-bridge环境可使用 `python3 scripts/build.py --platform muxi` 准备�
 
 [下载H100源码与交付材料包](releases/cluster-resource-communication-opt-h100-20261219.tar.gz)，校验值见 [RELEASE_SHA256SUMS](releases/RELEASE_SHA256SUMS)。解压后从源码构建；专有SDK、驱动和原始运行证据不在包内。
 
+当前H100技术素材：[带宽分配](docs/h100-experiment/技术文档素材/带宽分配.md)、[资源调度](docs/h100-experiment/技术文档素材/资源调度.md)、[通信划分](docs/h100-experiment/技术文档素材/通信划分.md)，分别给出输入、模型、命令、输出、逐项校验和本次证据链接。
+
 主线沐曦修复已合入本分支；代码合并与实验版本边界见 [集成说明](docs/h100-experiment/主线并行更新说明.md)。不向main强制推送，历史记录保留。

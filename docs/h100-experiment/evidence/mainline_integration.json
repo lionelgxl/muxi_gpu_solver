@@ -1,0 +1,19 @@
+{
+  "mainline_base": "52162d8f17e3eccbf0182c06deca8b6b13f05fad",
+  "previous_h100_branch_head": "153f053fd0ee2a47b310bcb006636495e4e4a77f",
+  "merge_commit": "f706077",
+  "numeric_build_commit": "5a39b96e3cc6070589043ff983b886a96c592a37",
+  "mainline_is_ancestor": true,
+  "mainline_metax_documents_byte_preserved": {
+    "docs/muxi-experiment/\u5b9e\u9a8c\u6c47\u603b.csv": "a6b9687bb956ddc3d31baefc88e86e89fbc8323e1c70309fd375ccef5e1bda5a",
+    "docs/muxi-experiment/\u6280\u672f\u6587\u6863\u7d20\u6750/\u5e26\u5bbd\u5206\u914d.md": "efb146cf1e6fb22342e9fb9defe85b99dc5041f7bff38669fa60276035da7e47",
+    "docs/muxi-experiment/\u6280\u672f\u6587\u6863\u7d20\u6750/\u8d44\u6e90\u8c03\u5ea6.md": "aba1fbd73ed7f62bd1d188109a0d0ebe57eec1d9a33c5a49249149ab9a8915fc",
+    "docs/muxi-experiment/\u6280\u672f\u6587\u6863\u7d20\u6750/\u901a\u4fe1\u5212\u5206.md": "ce4c84df17d03aaf33d17b4dc5b9efb3a65ec4d924129b49ef708a3d7ae9fb04",
+    "docs/muxi-experiment/\u9002\u914d\u6d4b\u8bd5\u62a5\u544a.md": "4fae2a372c5bf317612ad567ca24552f4f6639fc43d17ecc3bdc8b1dd6593b9d",
+    "docs/muxi-experiment/\u9002\u914d\u6d4b\u8bd5\u65b9\u6848.md": "78591cdd5a59eb36796857c7821b905eed537a95e25230cb12808dbe66b5699f"
+  },
+  "metax_historical_numeric_commit": "0ab2e6b6518e227c492b0bbfea4863baca139b91",
+  "metax_retested_on_integrated_commit": false,
+  "h100_raw_run": "runs/h100/unified-main-20261219",
+  "h100_acceptance_passed": true
+}

@@ -1,19 +1,23 @@
 {
-  "recorded_at": "2026-12-19T15:53:47.879415+08:00",
+  "recorded_at": "2026-12-19T16:18:00.888611+08:00",
   "command": "python3 -m unittest discover -s tests -v",
-  "run": 9,
-  "pass": 9,
+  "build_commit": "5a39b96e3cc6070589043ff983b886a96c592a37",
+  "run": 12,
+  "pass": 12,
   "failed": 0,
   "skipped": 0,
   "checks": [
-    "nine frozen input hashes",
-    "full factor/rank consistency",
-    "native help without GPU",
-    "no legacy path fallback",
-    "nonempty output/input/symlink preservation",
-    "QP task error independent of load balance",
-    "whole-column SDP truncation rejection",
-    "nonfinite solution rejection",
-    "relative/absolute gap distinction"
+    "test_mainline_factor_length_api (test_app_repairs.MainlineCompatibilityTests)",
+    "test_metax_bus_parser_preserved (test_app_repairs.MainlineCompatibilityTests)",
+    "test_metax_never_falls_back_to_h100_without_vendor_device (test_app_repairs.MainlineCompatibilityTests)",
+    "test_every_frozen_input_still_matches (test_app_repairs.RepairTests)",
+    "test_full_factor_and_summary_rank_must_agree (test_app_repairs.RepairTests)",
+    "test_installed_help_does_not_initialize_gpu (test_app_repairs.RepairTests)",
+    "test_no_fallback_when_explicit_application_binary_missing (test_app_repairs.RepairTests)",
+    "test_preserves_existing_output_and_input (test_app_repairs.RepairTests)",
+    "test_qp_reports_task_error_even_with_exact_load_balance (test_app_repairs.RepairTests)",
+    "test_rank_list_rejects_whole_column_truncation (test_app_repairs.RepairTests)",
+    "test_rejects_nonfinite_solution (test_app_repairs.RepairTests)",
+    "test_relative_gap_is_independent_of_absolute_gap (test_app_repairs.RepairTests)"
   ]
 }

@@ -1,20 +1,4 @@
 {
-  "pass": true,
-  "git_metadata_present": false,
-  "old_build_or_install_present_before_extraction": false,
-  "applications_built_and_installed": [
-    "cluster-bandwidth",
-    "cluster-scheduling",
-    "cluster-partition"
-  ],
-  "original_source_commit": "c7e0c0ad74ce1df583ea6e046a102e4a7e8f3235",
-  "source_files_checked_against_tested_branch": 962,
-  "source_release_manifest_verified": true,
-  "cpu_regressions": {
-    "run": 9,
-    "passed": 9,
-    "skipped": 0
-  },
-  "gpu_runs_in_extracted_directory": false,
-  "note": "Source archive independently compiled in a new directory without Git; GPU acceptance runs were performed in the independent Git worktree using identical engine/application sources."
+  "status": "PENDING_NEW_INTEGRATED_SOURCE_ARCHIVE_BUILD",
+  "previous_standalone_archive_validation_does_not_apply": true
 }

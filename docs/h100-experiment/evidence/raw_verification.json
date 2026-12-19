@@ -6,8 +6,8 @@
       "pass": true,
       "raw_solution_recomputed": true,
       "raw_gpu_trace_recomputed": true,
-      "binary_sha256": "fb778d214a3e69b3f35816b69ca2b024a6936fc602578fd35814a9fc073859a3",
-      "build_commit": "c7e0c0ad74ce1df583ea6e046a102e4a7e8f3235",
+      "binary_sha256": "1ad10132bfa0f865446b6b2320ce199e171704f24de48a631502def00a467375",
+      "build_commit": "5a39b96e3cc6070589043ff983b886a96c592a37",
       "kernel_count": 2052
     },
     {
@@ -15,8 +15,8 @@
       "pass": true,
       "raw_solution_recomputed": true,
       "raw_gpu_trace_recomputed": true,
-      "binary_sha256": "1a0e9f711f915eb8b2bb3ef40022350eeea18c5c54eef0c2f09a8b9d81ccbbad",
-      "build_commit": "c7e0c0ad74ce1df583ea6e046a102e4a7e8f3235",
+      "binary_sha256": "d5869fe308c991b8efa6d4e8ff19bd136011632895f1c0397177fd198eae7185",
+      "build_commit": "5a39b96e3cc6070589043ff983b886a96c592a37",
       "kernel_count": 7983
     },
     {
@@ -24,8 +24,8 @@
       "pass": true,
       "raw_solution_recomputed": true,
       "raw_gpu_trace_recomputed": true,
-      "binary_sha256": "bb6e41daaaa09a7e5f60dda2409af5345d11f11827565fd64f0bdea8f123644c",
-      "build_commit": "c7e0c0ad74ce1df583ea6e046a102e4a7e8f3235",
+      "binary_sha256": "d3b1e40f2b3c779804c61e7158d889f5286fe9128f05c317295a3f2cc2bbac5c",
+      "build_commit": "5a39b96e3cc6070589043ff983b886a96c592a37",
       "kernel_count": 43770
     }
   ]

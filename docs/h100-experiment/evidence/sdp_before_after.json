@@ -1,0 +1,40 @@
+{
+  "before": {
+    "platform": "H100",
+    "physical_gpu": 3,
+    "version_label": "pre-fix binary; diagnostic only, not new application acceptance",
+    "binary_sha256": "8b83fa889f1e6231c606dfc45a8f14c3a3109edb389fcd0cd7efa313582ff259",
+    "execution_snapshot_id": "6dfa12648ed73d542246a701d9381b0b980144454852bbb2b10e29492a0144a6",
+    "rank_list": [
+      11.0
+    ],
+    "factor_length": 288,
+    "expected_factor_length": 352,
+    "factor_columns_from_length": 9,
+    "rank_length_pass": false,
+    "truncated_factor_constraint_error": 0.028208761766849055,
+    "truncated_factor_relaxation": 54.74284601117203,
+    "truncated_factor_objective_difference": 54.206846011170455,
+    "raw_archive": "runs/h100/pre-fix-20261219-153803/partition"
+  },
+  "after": {
+    "build_commit": "2fa095b37169546581dd431145a5e8f21b74b68e",
+    "binary_sha256": "5bfedbf084f5976c7d0b631aea4c09ed6b4f1f75063e2389b8aa6db142028b11",
+    "rank_list": [
+      11
+    ],
+    "factor_length": 352,
+    "expected_factor_length": 352,
+    "diagonal_error": 9.607710557102411e-05,
+    "row_sum_error": 0.0006456059293831404,
+    "constraint_error": 0.0006456059293831404,
+    "solver_objective": -8061.963518348902,
+    "relaxation_objective": 0.5364816510985768,
+    "objective_gap": 0.0,
+    "discrete_cross_weight": 0,
+    "raw_archive_relative_path": "runs/h100/canonical-final-20261219/partition"
+  },
+  "before_run_is_diagnostic_only": true,
+  "same_canonical_input": true,
+  "note": "Before is an archived H100 binary with snapshot 6dfa1264, not a reconstructed MetaX run. Both original files remain internal."
+}

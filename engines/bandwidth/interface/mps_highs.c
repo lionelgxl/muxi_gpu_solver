@@ -11,6 +11,14 @@
            lb <= x <= ub
 */
 cupdlp_retcode main(int argc, char **argv) {
+  // Help must not allocate solver state or touch a GPU.
+  for (int i = 1; i < argc; ++i) {
+    if (strcmp(argv[i], "-h") == 0 || strcmp(argv[i], "--help") == 0) {
+      print_script_usage();
+      PDHG_PrintUserParamHelper();
+      return RETCODE_OK;
+    }
+  }
   cupdlp_retcode retcode = RETCODE_OK;
 
   char *fname = "./example/afiro.mps";

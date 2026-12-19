@@ -73,5 +73,16 @@ class RepairTests(unittest.TestCase):
         self.assertEqual(len(inputs),9)
         for name,h in inputs.items():self.assertEqual(hashlib.sha256((root/name).read_bytes()).hexdigest(),h)
 
+    def test_installed_help_does_not_initialize_gpu(self):
+        import os, subprocess
+        root=Path(__file__).resolve().parents[1]
+        bins=[root/'install/h100/bin'/('cluster-'+a) for a in ['bandwidth','scheduling','partition']]
+        if not all(p.is_file() for p in bins):self.skipTest('Build/install the H100 applications before checking native help')
+        env=os.environ.copy();env['CUDA_VISIBLE_DEVICES']=''
+        for binary in bins:
+            proc=subprocess.run([str(binary),'-h'],env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=20)
+            self.assertEqual(proc.returncode,0,proc.stdout[-500:])
+            self.assertIn(binary.name,proc.stdout)
+
 
 if __name__ == '__main__': unittest.main(verbosity=2)

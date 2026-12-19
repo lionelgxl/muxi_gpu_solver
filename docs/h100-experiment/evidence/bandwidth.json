@@ -1,0 +1,91 @@
+{
+  "application": "bandwidth",
+  "check": "pass",
+  "status": "OPTIMAL",
+  "input_sha256": {
+    "case.json": "8614e09eca7ecef4696e6203a28bd5f549838a1b014fe825ac068fb040270e62",
+    "links.csv": "861b04dd127d27bf3e103220ed31cb16d745242cd6852b11fa489cd6c5c17d06"
+  },
+  "solver_executable_name": "cluster-bandwidth",
+  "binary_sha256": "d900a6c7d275c0fc4cca024029efc64b47dbab88fd0c8b0296d14c82558c01a9",
+  "binary_unchanged": true,
+  "build_commit": "2fa095b37169546581dd431145a5e8f21b74b68e",
+  "build_source_sha256": "0d529cf9437e8c34b9191b1e9f16fe31e7d68c815396dba757ac83811f5480fb",
+  "platform": "h100",
+  "physical_gpu_index": "3",
+  "device_name": "NVIDIA H100 80GB HBM3",
+  "gpu_kernel_count": 2052,
+  "gpu_kernel_executed": true,
+  "process_wall_seconds": 12.526870250701904,
+  "solver_stopping_metrics": {
+    "dRelPrimalFeas": {
+      "value": 1.524324e-08,
+      "limit": 1e-06,
+      "pass": true
+    },
+    "dRelDualFeas": {
+      "value": 0.0,
+      "limit": 1e-08,
+      "pass": true
+    },
+    "dRelDualityGap": {
+      "value": 3.5597e-10,
+      "limit": 1e-08,
+      "pass": true
+    }
+  },
+  "binary_relative_path": "install/h100/bin/cluster-bandwidth",
+  "solver_argv": [
+    "install/h100/bin/cluster-bandwidth",
+    "-fname",
+    "runs/h100/canonical-final-20261219/bandwidth/solver/bandwidth.mps",
+    "-ifPre",
+    "0",
+    "-savesol",
+    "1",
+    "-out",
+    "runs/h100/canonical-final-20261219/bandwidth/solver/summary.json",
+    "-outSol",
+    "runs/h100/canonical-final-20261219/bandwidth/solver/solution.json",
+    "-dPrimalTol",
+    "1e-6",
+    "-dDualTol",
+    "1e-8",
+    "-dGapTol",
+    "1e-8",
+    "-nIterLim",
+    "10000",
+    "-dTimeLim",
+    "60"
+  ],
+  "device_uuid_sha256": "8a532efc08307409136a30b668982e2ef96e2b1a5b26186a6a271a74c28d8584",
+  "solver_seconds": 0.181822,
+  "raw_archive_relative_path": "runs/h100/canonical-final-20261219/bandwidth",
+  "original_raw_evidence_reverified": true,
+  "evidence_scope": "Audited summary and application plan; raw logs/solutions/device identity/profiler traces retained internally",
+  "throughput": 60.00000001524324,
+  "constraint_error": 1.524323778312464e-08,
+  "capacity_violation": 0.0,
+  "tolerance": 6.0000000015243234e-05,
+  "published_gap": 1.524323778312464e-08,
+  "absolute_duality_gap": 4.30722e-08,
+  "selected_termination_iterate": "LAST_ITERATE",
+  "solve_path": "gpu_main_loop",
+  "application_check": "pass",
+  "raw_solver_metrics": {
+    "terminationCode": "OPTIMAL",
+    "terminationIterate": "LAST_ITERATE",
+    "dSolvingTime": 0.181822,
+    "dPrimalFeas": 1.524324e-08,
+    "dDualFeas": 0.0,
+    "dDualityGap": 4.30722e-08,
+    "dPrimalObj": -60.00000001524324,
+    "dDualObj": -60.00000005831544,
+    "dPrimalObjAverage": -59.93803611710259,
+    "dDualObjAverage": -59.39220425926733,
+    "dDualityGapAverage": -0.54583185783526,
+    "dRelPrimalFeas": 1.524324e-08,
+    "dRelDualFeas": 0.0,
+    "dRelDualityGap": 3.5597e-10
+  }
+}

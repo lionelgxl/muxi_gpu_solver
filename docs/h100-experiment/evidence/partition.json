@@ -1,0 +1,85 @@
+{
+  "application": "partition",
+  "check": "pass",
+  "status": "OPTIMAL",
+  "input_sha256": {
+    "case.json": "e6f280ff1ef11245cecf612ab1c71711e7bd010676cb7e512b6460dbb437d963",
+    "edges.csv": "cd957852012744defbec2bb5c01845a08d4a2acbcbe63bc6f4c8517cba20b5f5",
+    "nodes.csv": "9a1f6f26769b3fdac751a6476627e39fd6940c3285131ae3f3df930d0f61c733"
+  },
+  "solver_executable_name": "cluster-partition",
+  "binary_sha256": "5bfedbf084f5976c7d0b631aea4c09ed6b4f1f75063e2389b8aa6db142028b11",
+  "binary_unchanged": true,
+  "build_commit": "2fa095b37169546581dd431145a5e8f21b74b68e",
+  "build_source_sha256": "0d529cf9437e8c34b9191b1e9f16fe31e7d68c815396dba757ac83811f5480fb",
+  "platform": "h100",
+  "physical_gpu_index": "3",
+  "device_name": "NVIDIA H100 80GB HBM3",
+  "gpu_kernel_count": 43770,
+  "gpu_kernel_executed": true,
+  "process_wall_seconds": 15.31974482536316,
+  "solver_stopping_metrics": {
+    "Relative Primal Residual": {
+      "value": 7.04496121049964e-05,
+      "limit": 0.0001,
+      "pass": true
+    },
+    "Relative Dual Residual": {
+      "value": 0.0,
+      "limit": 0.0001,
+      "pass": true
+    },
+    "Relative Objective Gap": {
+      "value": 6.414079679679747e-05,
+      "limit": 0.0001,
+      "pass": true
+    }
+  },
+  "binary_relative_path": "install/h100/bin/cluster-partition",
+  "solver_argv": [
+    "install/h100/bin/cluster-partition",
+    "-f",
+    "runs/h100/canonical-final-20261219/partition/solver/partition.dat-s",
+    "-O",
+    "runs/h100/canonical-final-20261219/partition/solver",
+    "-T",
+    "180",
+    "-e",
+    "1e-4"
+  ],
+  "device_uuid_sha256": "8a532efc08307409136a30b668982e2ef96e2b1a5b26186a6a271a74c28d8584",
+  "solver_seconds": 2.087001,
+  "raw_archive_relative_path": "runs/h100/canonical-final-20261219/partition",
+  "original_raw_evidence_reverified": true,
+  "evidence_scope": "Audited summary and application plan; raw logs/solutions/device identity/profiler traces retained internally",
+  "constraint_error": 0.0006456059293831404,
+  "objective_gap": 0.0,
+  "rank_list": [
+    11
+  ],
+  "factor_length": 352,
+  "expected_factor_length": 352,
+  "diagonal_error": 9.607710557102411e-05,
+  "row_sum_error": 0.0006456059293831404,
+  "constraint_limit": 0.04649674398929762,
+  "objective_limit": 10.410395611303139,
+  "relaxation_objective": 0.5364816510985768,
+  "solver_objective": -8061.963518348902,
+  "discrete_cross_weight": 0,
+  "factor_columns": 11,
+  "objective_constant": 8062.5,
+  "four_point_check": "pass",
+  "raw_solver_metrics": {
+    "Termination Reason": "OPTIMAL",
+    "Runtime (sec)": "2.0870009999999999",
+    "Primal Objective Value": "-8061.9635183489017",
+    "Dual Objective Value": "-8062.9978503602051",
+    "Absolute Primal Residual": "0.002324837199464881",
+    "Relative Primal Residual": "7.0449612104996398e-05",
+    "Absolute Dual Residual": "0",
+    "Relative Dual Residual": "0",
+    "Absolute Objective Gap": "1.0343320113033769",
+    "Relative Objective Gap": "6.4140796796797466e-05",
+    "Burer-Monteiro Rank": "11"
+  }
+}

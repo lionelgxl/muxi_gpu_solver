@@ -34,6 +34,7 @@ run_id=$(date +%Y%m%d-%H%M%S)
 python3 -m cluster_opt bandwidth --platform h100 --gpu 3 --input examples/bandwidth --out runs/h100/$run_id/bandwidth
 python3 -m cluster_opt scheduling --platform h100 --gpu 3 --input examples/scheduling --out runs/h100/$run_id/scheduling
 python3 -m cluster_opt partition --platform h100 --gpu 3 --input examples/partition --out runs/h100/$run_id/partition
+python3 scripts/index_run.py --run runs/h100/$run_id
 python3 scripts/verify_run.py --run runs/h100/$run_id
 ```
 

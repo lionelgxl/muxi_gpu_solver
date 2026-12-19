@@ -1,0 +1,32 @@
+{
+  "pass": true,
+  "results": [
+    {
+      "application": "bandwidth",
+      "pass": true,
+      "raw_solution_recomputed": true,
+      "raw_gpu_trace_recomputed": true,
+      "binary_sha256": "d900a6c7d275c0fc4cca024029efc64b47dbab88fd0c8b0296d14c82558c01a9",
+      "build_commit": "2fa095b37169546581dd431145a5e8f21b74b68e",
+      "kernel_count": 2052
+    },
+    {
+      "application": "scheduling",
+      "pass": true,
+      "raw_solution_recomputed": true,
+      "raw_gpu_trace_recomputed": true,
+      "binary_sha256": "1a0e9f711f915eb8b2bb3ef40022350eeea18c5c54eef0c2f09a8b9d81ccbbad",
+      "build_commit": "2fa095b37169546581dd431145a5e8f21b74b68e",
+      "kernel_count": 7983
+    },
+    {
+      "application": "partition",
+      "pass": true,
+      "raw_solution_recomputed": true,
+      "raw_gpu_trace_recomputed": true,
+      "binary_sha256": "5bfedbf084f5976c7d0b631aea4c09ed6b4f1f75063e2389b8aa6db142028b11",
+      "build_commit": "2fa095b37169546581dd431145a5e8f21b74b68e",
+      "kernel_count": 43770
+    }
+  ]
+}

@@ -27,11 +27,14 @@ def main(argv: list[str] | None = None) -> int:
         item.add_argument("--input", required=True, help="该应用的数据目录")
         item.add_argument("--out", required=True, help="本次独立输出目录；拒绝覆盖非空目录")
         item.add_argument("--platform", choices=['h100','muxi'], default=os.environ.get('CLUSTER_PLATFORM','h100'))
-        item.add_argument("--gpu", type=int, default=int(os.environ.get('CLUSTER_GPU','0')), help="物理设备编号；H100仅允许0或3")
+        item.add_argument("--gpu", type=int, default=int(os.environ['CLUSTER_GPU']) if 'CLUSTER_GPU' in os.environ else None, help="物理设备编号；H100仅允许0或3")
     args = parser.parse_args(argv)
     _help, runner = commands[args.command]
     os.environ['CLUSTER_PLATFORM'] = args.platform
-    os.environ['CLUSTER_GPU'] = str(args.gpu)
+    if args.gpu is not None:
+        os.environ['CLUSTER_GPU'] = str(args.gpu)
+    elif args.platform == 'h100':
+        os.environ['CLUSTER_GPU'] = '0'
     runner(Path(args.input), Path(args.out))
     return 0
 

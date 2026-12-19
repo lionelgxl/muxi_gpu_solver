@@ -295,14 +295,20 @@ def solve_sdpa(binary: Path, dat_path: Path, out_dir: Path, time_limit: int) -> 
     }
 
 
+def require_factor_length(n: int, values: list[float], rank_list: list[int]) -> int:
+    """Keep the mainline public check and reject whole-column truncation."""
+    if not rank_list or len(rank_list) != 1:
+        raise AppError("通信划分需要单个PSD块的实际因子列数列表")
+    rank = rank_list[0]
+    if type(rank) is not int or rank <= 0 or rank > n or len(values) != n * rank:
+        raise AppError(f"PSD因子截断或秩不一致：实际{len(values)}，秩列表{rank_list}，应为{n * rank}")
+    return rank
+
+
 def _evaluate(n: int, edges: list[tuple[int, int, float]], solved: dict) -> dict:
     length = len(solved["values"])
     ranks = solved.get("rank_list")
-    if not ranks or len(ranks) != 1:
-        raise AppError("通信划分需要单个PSD块的实际因子列数列表")
-    rank = ranks[0]
-    if not isinstance(rank, int) or rank <= 0 or rank > n or length != n * rank:
-        raise AppError(f"PSD因子截断或秩不一致：实际{length}，秩列表{ranks}，应为{n * rank}")
+    rank = require_factor_length(n, solved['values'], ranks)
     reported_rank = solved["summary"].get("Burer-Monteiro Rank")
     if reported_rank is not None and int(reported_rank) != rank:
         raise AppError("摘要因子列数与秩列表不一致")
@@ -326,6 +332,12 @@ def _evaluate(n: int, edges: list[tuple[int, int, float]], solved: dict) -> dict
     weight_sum = sum(weight for _i, _j, weight in edges)
     objective_gap = abs(float(solved["summary"].get("Primal Objective Value", "nan")) - _solver_inner(edges, gram))
     objective_limit = max(1e-2, weight_sum * max(error, 1e-6))
+    # Preserve mainline's tighter scale check in addition to the H100 checks.
+    scale_gap = abs(_relaxation(edges, gram) -
+                    (float(solved['summary'].get('Primal Objective Value', 'nan')) + weight_sum / 2))
+    scale_limit = max(1e-2, 100 * abs(reported or 0.))
+    if not math.isfinite(scale_gap) or scale_gap > scale_limit:
+        raise AppError(f"回读松弛目标与原尺度摘要不一致：{scale_gap}，上限{scale_limit}")
     if not math.isfinite(objective_gap) or objective_gap > objective_limit:
         raise AppError(
             f"回读矩阵与求解器目标不一致，差距 {objective_gap}。"
@@ -343,6 +355,8 @@ def _evaluate(n: int, edges: list[tuple[int, int, float]], solved: dict) -> dict
         "row_sum_error": max(abs(sum(row)) for row in gram),
         "constraint_limit": limit,
         "objective_limit": objective_limit,
+        "scale_gap": scale_gap,
+        "scale_limit": scale_limit,
         "constraint_error": error,
         "relaxation_objective": _relaxation(edges, gram),
         "solver_inner": _solver_inner(edges, gram),
@@ -379,6 +393,7 @@ def run(source: Path, out: Path) -> dict:
         "input_sha256": inputs,
         "application": "partition",
         "solver": "cluster-partition",
+        "upstream_solver": "CARDAL",
         "solver_executable_name": "cluster-partition",
         "check": "fail",
         "objective_meaning": (
@@ -427,7 +442,7 @@ def run(source: Path, out: Path) -> dict:
                 "node_count": len(nodes),
                 "edge_count": len(edges),
                 "rank": result["rank"],
-                **{key:result[key] for key in ["rank_list","factor_length","expected_factor_length","diagonal_error","row_sum_error","constraint_limit","objective_limit"]},
+                **{key:result[key] for key in ["rank_list","factor_length","expected_factor_length","diagonal_error","row_sum_error","constraint_limit","objective_limit","scale_gap","scale_limit"]},
                 "constraint_error": result["constraint_error"],
                 "relaxation_objective": result["relaxation_objective"],
                 "solver_objective": float(solved["summary"].get("Primal Objective Value", "nan")),

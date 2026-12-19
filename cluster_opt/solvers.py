@@ -16,6 +16,9 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 def locate_solver(name: str) -> Path:
+    if os.environ.get('CLUSTER_PLATFORM', 'h100') == 'muxi':
+        from cluster_opt.muxi_runtime import locate_solver as locate_muxi
+        return locate_muxi(name)
     if name not in APPLICATIONS:
         raise AppError(f'未知应用引擎：{name}')
     root = repo_root()
@@ -80,6 +83,9 @@ def trace_summary(db: Path, identity: dict) -> dict:
                 'method':'Nsight CUPTI raw SQLite + same-process CUDA runtime UUID/PID'}
 
 def run_solver(cmd: list[str], log_path: Path, cwd: Path | None = None) -> tuple[str, dict]:
+    if os.environ.get('CLUSTER_PLATFORM', 'h100') == 'muxi':
+        from cluster_opt.muxi_runtime import run_solver as run_muxi
+        return run_muxi(cmd, log_path, cwd)
     env = solver_env()
     binary = Path(cmd[0]).resolve()
     platform = env.get('CLUSTER_PLATFORM', 'h100')

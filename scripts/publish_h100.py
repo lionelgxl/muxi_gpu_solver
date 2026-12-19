@@ -28,7 +28,7 @@ def main():
         public['solver_seconds']=float(raw['dSolvingTime'] if app=='bandwidth' else raw['Runtime (sec)'])
         public['raw_archive_relative_path']=str(out.relative_to(ROOT));public['original_raw_evidence_reverified']=True
         public['evidence_scope']='Audited summary and application plan; raw logs/solutions/device identity/profiler traces retained internally'
-        for k in ['throughput','constraint_error','capacity_violation','tolerance','published_gap','absolute_duality_gap','selected_termination_iterate','solve_path','application_check','application_objective','qps_objective','constant_omitted','objective_gap','task_sum_error','fraction_bound_violation','utilization_bound_violation','load_balance_error','rank_list','factor_length','expected_factor_length','diagonal_error','row_sum_error','constraint_limit','objective_limit','relaxation_objective','solver_objective','discrete_cross_weight','factor_columns','objective_constant','four_point_check']:
+        for k in ['throughput','constraint_error','capacity_violation','tolerance','published_gap','absolute_duality_gap','selected_termination_iterate','solve_path','application_check','application_objective','qps_objective','constant_omitted','objective_gap','task_sum_error','fraction_bound_violation','utilization_bound_violation','load_balance_error','rank_list','factor_length','expected_factor_length','diagonal_error','row_sum_error','constraint_limit','objective_limit','relaxation_objective','solver_objective','discrete_cross_weight','factor_columns','objective_constant','four_point_check','scale_gap','scale_limit','capacity_error','conservation_error','relative_gap','absolute_gap','termination_iterate','readback_objective_gap','solver_relative_gap','bound_error','balance_error']:
             if k in s:public[k]=s[k]
         public['raw_solver_metrics']={k:v for k,v in raw.items() if isinstance(v,(int,float)) or k in ['Termination Reason','Runtime (sec)','Primal Objective Value','Dual Objective Value','Absolute Primal Residual','Relative Primal Residual','Absolute Dual Residual','Relative Dual Residual','Absolute Objective Gap','Relative Objective Gap','Burer-Monteiro Rank','terminationIterate','terminationCode']}
         if app=='scheduling':public['independent_cpu_objective_difference']=abs(s['application_objective']-json.loads((pub/'cpu_reference.json').read_text())['scheduling']['application_objective'])
@@ -73,13 +73,13 @@ def main():
       f"修复前H100归档二进制的实际终秩列表{previous['rank_list']}，导出{previous['factor_length']}个数，期望{previous['expected_factor_length']}个，因子只有9列。按这份截断因子重算，约束误差{previous['truncated_factor_constraint_error']:.12g}、目标差{previous['truncated_factor_objective_difference']:.12g}；本轮严格长度检查判未通过。该记录只是缺陷对照，不是当前程序或新沐曦结果。",'',
       f"修复后仍实际增秩至{sd['factor_columns']}列，完整导出{sd['factor_length']}个数；偏移更新独立于LP/自由变量是否存在，导出前核对所有PSD块长度。CLI摘要改用17位有效数字。两轮独立运行各自保存原始摘要、秩列表和因子，没有混用文件。完整对照见 `evidence/sdp_before_after.json`。",'',
       '## 构建、回归与归档','',
-      '新命名后的三工程编译、安装、路径解析和运行通过。构建期间发现带宽安装需要wrapper_lp，已补齐构建目标，失败日志内部保留。9项回归通过：整列截断拒绝、完整因子/摘要秩一致、非空输出与符号链接保护、非有限解拒绝、相对/绝对间隙区分、任务比例误差汇总、禁用旧路径回退、9份输入哈希冻结、三条安装程序无GPU帮助退出。实际纯SDP从初始9列增至11列的GPU运行同时覆盖增秩导出回归。', '',
+      '新命名后的三工程编译、安装、路径解析和运行通过。构建期间发现带宽安装需要wrapper_lp，已补齐构建目标，失败日志内部保留。12项回归通过：整列截断拒绝、完整因子/摘要秩一致、非空输出与符号链接保护、非有限解拒绝、相对/绝对间隙区分、任务比例误差汇总、禁用旧路径回退、9份输入哈希冻结、三条安装程序无GPU帮助退出；另验主线长度检查接口、沐曦PCI解析和无真实厂商设备时拒绝回退。实际纯SDP从初始9列增至11列的GPU运行同时覆盖增秩导出回归。', '',
       f"原始记录相对位置 `{run.relative_to(ROOT)}`，修复前对照 `{before.relative_to(ROOT)}`。内部原件索引和逐文件哈希见 `evidence/raw_archive_index.json`。完整项目路径只写在内部交接索引，公开报告使用相对位置。用 `python3 scripts/verify_run.py --run 记录根目录` 可重算原始解、目标、分组、输入哈希、二进制与原始GPU设备证据。",'',
       '源码、材料和数据来源随分支交付。仓库远端未改名、main未覆盖，旧实验与上一批材料已归档。本任务H100部分通过；沐曦部分不因H100完成而标成通过。']
     write(docs/'适配测试报告.md','\n'.join(report))
     handoff=f'''# H100任务完成回传
 
-仓库：https://github.com/lionelgxl/muxi_gpu_solver 。分支：`fix/h100-apps-validation-20261219`。H100实际构建提交：`{manifest['commit']}`；最终文档提交以此分支Git历史为准。远端仓库未更名，维护者若决定更名，仍需协调克隆地址和权限；本次不迁移远端、不覆盖main。
+仓库：https://github.com/lionelgxl/muxi_gpu_solver 。分支：`fix/h100-unified-main-20261219`。H100实际构建提交：`{manifest['commit']}`；最终文档提交以此分支Git历史为准。远端仓库未更名，维护者若决定更名，仍需协调克隆地址和权限；本次不迁移远端、不覆盖main。
 
 ## H100验收逐项结论
 
@@ -116,40 +116,8 @@ python3 scripts/verify_run.py --run runs/h100/新运行编号
 
 当前原件：`{run.relative_to(ROOT)}`；修复前对照：`{before.relative_to(ROOT)}`。完整内部路径由本机`H100_修复交付与原件索引.md`给出，不随发行包公开。旧Git bundle和原件压缩备份已校验。公开交付包括三份应用结果、完整流量/任务比例/节点负载/分组表、六行矩阵、测试方案、报告、技术素材、来源和验证脚本；按新任务单无需另制Word。
 
-沐曦未验收：缺少本机目标硬件和真实SDK/厂商原始跟踪样本。下一步由目标机维护者配置CUCC_PATH及MACA_PATH/HPCC_PATH，执行`python3 scripts/build.py --platform muxi --jobs 4`，然后按README三条应用命令改为`--platform muxi --gpu 现场授权编号`、写入新的runs/muxi/运行编号目录。预期回收三个OPTIMAL结果及LP/QP完整指标、SDP完整因子与目标一致性、可关联求解进程的厂商GPU跟踪；厂商证据解析审计完成前仍为待验证。
+主线0ab2e6b的沐曦复验报告已原样保留。本次集成版本尚未在沐曦重新运行；本机缺少目标硬件和真实SDK/厂商跟踪样本。下一步由目标机维护者配置CUCC_PATH及MACA_PATH/HPCC_PATH，执行`python3 scripts/build.py --platform muxi --jobs 4`，然后按README三条应用命令改为`--platform muxi --gpu 现场授权编号`、写入新的runs/muxi/运行编号目录。预期回收三个OPTIMAL结果及LP/QP完整指标、SDP完整因子与目标一致性、可关联求解进程的厂商GPU跟踪；厂商证据解析审计完成前仍为待验证。
 '''
     write(docs/'任务完成回传.md',handoff)
-    # Repair the historical 13-column matrix without inventing missing MetaX metrics.
-    mux=ROOT/'docs/muxi-experiment'
-    with (ROOT/'archives/muxi-experiment-cccc124/实验汇总.csv').open(encoding='utf-8-sig',newline='') as f:historical=list(csv.reader(f))
-    revised=[headers]
-    for app,old in zip(results,[historical[1],historical[3],historical[5]]):
-        old=old[:13];old[0]=app;
-        if app=='bandwidth': old[7]='历史绝对间隙4.307221e-8；相对指标待回收';old[8]='dGapTol=1e-8为相对阈值，不能对照历史绝对值'
-        old[11]='待复验：历史3a39bfd，非本构建';old[12]='https://github.com/lionelgxl/muxi_gpu_solver/blob/cccc12469430dd916431bbbc07b50ba9499fe7cc/docs/muxi-experiment/适配测试报告.md';revised.append(old)
-        fresh=next(row for row in rows if row[0]==app and row[1]=='H100');fresh=list(fresh);fresh[12]='../h100-experiment/evidence/'+app+'.json';revised.append(fresh)
-    with (mux/'实验汇总.csv').open('w',encoding='utf-8-sig',newline='') as f:csv.writer(f,lineterminator="\n").writerows(revised)
-    write(mux/'适配测试报告.md','''# 沐曦历史实验复核状态
-
-本目录保留提交3a39bfdd68e20e684f4ecbd53c4e8ed69f3c5545的历史观察，不能作为本次改名/修复后构建的沐曦验收。原始报告原文保存在archives/muxi-experiment-cccc124，历史设备为Mars X201、HPCC3.8.2.6、驱动3.9.25、ht-smi2.3.4。原始解和运行日志由项目维护者在内部归档，未随公开仓库提供。
-
-| 应用 | 历史结果 | 当前复核结论 |
-|---|---|---|
-| 带宽 | 吞吐量60.00000001524324，绝对间隙约4.307221e-8 | 待补原始摘要中的相对间隙/相对原始及对偶可行性与最终解标识；绝对间隙不能对照相对1e-8阈值 |
-| 调度 | 应用目标0.3438598982931976 | 待补任务比例/边界/容量/负载各项误差及可关联进程的GPU证据；不以环境变量或库链接替代 |
-| 划分 | 摘要因子列数11，原因子仅9列，回读目标差约12.005 | 旧通过结论暂停，待目标机重新编译修复版并复验；不能依据动态目标上限认定因子完整 |
-
-本分支已在H100复现并修复同一截断缺陷，当前H100三项同输入实测见[H100报告](../h100-experiment/适配测试报告.md)。这不替代新版本沐曦实测。13列[实验汇总.csv](实验汇总.csv)已补齐所有字段，H100行引用独立的新运行；历史沐曦行明确待复验。
-
-目标机准备、三个新程序名和命令见[README](../../README.md)；阈值与复核规则见[当前方案](../h100-experiment/适配测试方案.md)。现场应保留物理型号/标识、运行进程、内核阶段记录以及原始解。未验证项在证据补齐前不标通过。
-''')
-    write(mux/'适配测试方案.md','''# 沐曦复验方案与历史方案边界
-
-原基线cccc124的完整测试方案已原文保留在archives/muxi-experiment-cccc124。当前改名与修复版本沿用examples的9份输入，SHA-256固定于configs/acceptance.json；三类应用当前公式、求解停止参数、动态应用容差和严格因子长度要求见[统一应用测试方案](../h100-experiment/适配测试方案.md)。
-
-本次用户指定执行H100部分。沐曦新路径/新二进制和厂商进程设备关联仍待目标机验证；历史报告的旧路径、旧型号和旧SDK版本只用于来源追溯，不作为当前构建已经成功的证据。
-
-现场配置真实CUCC_PATH、MACA_PATH或HPCC_PATH与对应CMake入口，执行[README](../../README.md)中的构建命令并选择--platform muxi；三个应用分别写入新的runs/muxi/运行编号/应用目录。不得覆盖原始结果。补验四点SDP和32点图的实际秩列表、精确因子长度、原尺度目标与Gram一致性；补验LP相对指标和QP分项可行性，记录同进程厂商GPU证据。完整回收原始记录后审核，未补齐前保持待验证。
-''')
     print('Published audited H100 material:',docs)
 if __name__=='__main__':main()

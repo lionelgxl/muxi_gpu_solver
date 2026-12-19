@@ -211,6 +211,7 @@ if(CARDAL_BUILD_CLI AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/cli.c")
         CARDAL_VERSION="${PROJECT_VERSION}"
     )
     target_link_libraries(cardal PRIVATE sdp_core)
+    set_target_properties(cardal PROPERTIES OUTPUT_NAME "cluster-partition")
     if(NOT _cardal_cuda_separable)
         target_link_options(cardal PRIVATE -no-pie)
     endif()

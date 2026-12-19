@@ -13,7 +13,7 @@
 需要Linux、Python≥3.10、GCC/G++、zlib开发包、CMake≥3.24、CUDA和Nsight Systems。H100使用计算架构90。保留的HiGHS源码直接离线构建；关闭MPI、PreFOS、Python绑定和MATIO，不下载可选算法依赖。
 
 ```bash
-git clone --branch fix/h100-apps-validation-20261219 https://github.com/lionelgxl/muxi_gpu_solver.git
+git clone --branch fix/h100-unified-main-20261219 https://github.com/lionelgxl/muxi_gpu_solver.git
 cd muxi_gpu_solver
 unset PLC_BIN PDHCG_BIN CARDAL_BIN SOLVER_INSTALL_ROOT
 unset BANDWIDTH_BIN SCHEDULING_BIN PARTITION_BIN CLUSTER_INSTALL_ROOT LD_PRELOAD
@@ -54,9 +54,11 @@ H100正式运行强制使用Nsight/CUPTI和同一求解进程的UUID/PID核对�
 
 ## 沐曦配置和证据状态
 
-保留单卡平台兼容实现。目标机设置真实 `CUCC_PATH`、`MACA_PATH` 或 `HPCC_PATH`，以及SDK对应CMake入口，再执行 `python3 scripts/build.py --platform muxi`，运行时选择 `--platform muxi --gpu 现场授权编号`。不依赖仓库里的绝对工具链软链接。新路径在沐曦上的编译和厂商跟踪仍待目标机复验，本次只验收H100，不把H100结果填写成沐曦结果。
+本分支合入main提交52162d8及H100修复，保留原设备枚举、PCI记录、SDK库路径、应用新配置和指标字段。原主线实测在0ab2e6b完成，报告与CSV原样保存于 [docs/muxi-experiment](docs/muxi-experiment/适配测试报告.md)。表内H100待运行属于那个历史提交；本集成版本的H100结果见[当前报告](docs/h100-experiment/适配测试报告.md)。不能将历史沐曦实测登记为本集成版本已重跑。
 
-历史沐曦报告保留在 [docs/muxi-experiment](docs/muxi-experiment/适配测试报告.md)，受SDP截断影响的旧结论标记待复验。[H100本轮报告](docs/h100-experiment/适配测试报告.md)记录当前代码的结果和内部归档位置；[逐项回传](docs/h100-experiment/任务完成回传.md)列出完成项及目标机剩余工作。
+沐曦原工具链的已实测配置与命令见[主线保留方案](docs/muxi-experiment/适配测试方案.md)。新入口选择 `--platform muxi`；可继续使用BANDWIDTH_BIN、SCHEDULING_BIN、PARTITION_BIN、cluster_opt.json及指向三条新程序的SOLVER_INSTALL_ROOT。正式入口不接受旧程序名，也不回退H100或CPU。沐曦未显式指定--gpu时沿用ht-smi空闲设备选择，指定时使用现场授权编号。元数据继续保留设备名与PCI总线；完整厂商原始内核/进程关联审计仍需目标机验证。
+
+MACA/cu-bridge环境可使用 `python3 scripts/build.py --platform muxi` 准备入口；HPCC/mxtoolkit环境应沿用主线方案里的实际编译包装器、CUCC_TARGETS和SDK配置，尚未在本机重验该构建。H100工具链和CUDA12可选接口探测不移除原有平台兼容代码。
 
 ## 来源、改造与归档
 
@@ -66,4 +68,4 @@ H100正式运行强制使用Nsight/CUPTI和同一求解进程的UUID/PID核对�
 
 [下载H100源码与交付材料包](releases/cluster-resource-communication-opt-h100-20261219.tar.gz)，校验值见 [RELEASE_SHA256SUMS](releases/RELEASE_SHA256SUMS)。解压后从源码构建；专有SDK、驱动和原始运行证据不在包内。
 
-主线已并行发布另一提交上的沐曦修复复验；本分支H100版本与主线的关系见 [并行更新说明](docs/h100-experiment/主线并行更新说明.md)。本分支未覆盖main，集成时须保留主线最新实验记录。
+主线沐曦修复已合入本分支；代码合并与实验版本边界见 [集成说明](docs/h100-experiment/主线并行更新说明.md)。不向main强制推送，历史记录保留。

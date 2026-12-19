@@ -1,5 +1,5 @@
 {
-  "version": "canonical-apps-h100-v2",
+  "version": "canonical-apps-unified-v3",
   "platforms": [
     "h100",
     "muxi"
@@ -34,5 +34,6 @@
     "examples/partition/case.json": "e6f280ff1ef11245cecf612ab1c71711e7bd010676cb7e512b6460dbb437d963",
     "examples/partition/edges.csv": "cd957852012744defbec2bb5c01845a08d4a2acbcbe63bc6f4c8517cba20b5f5",
     "examples/partition/nodes.csv": "9a1f6f26769b3fdac751a6476627e39fd6940c3285131ae3f3df930d0f61c733"
-  }
+  },
+  "partition_scale_consistency_tolerance": "max(1e-2,100*abs(reported_absolute_primal_residual)); additional mainline criterion"
 }

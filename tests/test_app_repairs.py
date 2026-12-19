@@ -85,4 +85,22 @@ class RepairTests(unittest.TestCase):
             self.assertIn(binary.name,proc.stdout)
 
 
+class MainlineCompatibilityTests(unittest.TestCase):
+    def test_mainline_factor_length_api(self):
+        from cluster_opt.partition import require_factor_length
+        self.assertEqual(require_factor_length(32,[0.]*352,[11]),11)
+        with self.assertRaises(AppError):require_factor_length(32,[0.]*288,[11])
+
+    def test_metax_bus_parser_preserved(self):
+        from cluster_opt.muxi_runtime import describe_selected_gpu
+        sample='| 1 Mars X201 | 0000:09:00.0 |\n| 0 / 65536 MiB |'
+        with patch('cluster_opt.muxi_runtime.shutil.which',return_value='/opt/hpcc/bin/ht-smi'), patch('cluster_opt.muxi_runtime.subprocess.check_output',return_value=sample):
+            self.assertIn('index=1 name=Mars X201 bus=0000:09:00.0',describe_selected_gpu('1'))
+
+    def test_metax_never_falls_back_to_h100_without_vendor_device(self):
+        from cluster_opt.muxi_runtime import run_solver
+        with patch('cluster_opt.muxi_runtime.solver_env',return_value={'CUDA_VISIBLE_DEVICES':'1'}), patch('cluster_opt.muxi_runtime.shutil.which',return_value=None):
+            with self.assertRaisesRegex(AppError,'不回退'):run_solver(['/no/cluster-partition'],Path('/tmp/not-created-metaX.log'))
+
+
 if __name__ == '__main__': unittest.main(verbosity=2)

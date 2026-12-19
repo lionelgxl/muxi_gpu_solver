@@ -18,8 +18,8 @@
     "raw_archive": "runs/h100/pre-fix-20261219-153803/partition"
   },
   "after": {
-    "build_commit": "2fa095b37169546581dd431145a5e8f21b74b68e",
-    "binary_sha256": "5bfedbf084f5976c7d0b631aea4c09ed6b4f1f75063e2389b8aa6db142028b11",
+    "build_commit": "c7e0c0ad74ce1df583ea6e046a102e4a7e8f3235",
+    "binary_sha256": "bb6e41daaaa09a7e5f60dda2409af5345d11f11827565fd64f0bdea8f123644c",
     "rank_list": [
       11
     ],
@@ -32,7 +32,7 @@
     "relaxation_objective": 0.5364816510985768,
     "objective_gap": 0.0,
     "discrete_cross_weight": 0,
-    "raw_archive_relative_path": "runs/h100/canonical-final-20261219/partition"
+    "raw_archive_relative_path": "runs/h100/canonical-release-20261219/partition"
   },
   "before_run_is_diagnostic_only": true,
   "same_canonical_input": true,

@@ -1,0 +1,19 @@
+{
+  "recorded_at": "2026-12-19T15:53:47.879415+08:00",
+  "command": "python3 -m unittest discover -s tests -v",
+  "run": 9,
+  "pass": 9,
+  "failed": 0,
+  "skipped": 0,
+  "checks": [
+    "nine frozen input hashes",
+    "full factor/rank consistency",
+    "native help without GPU",
+    "no legacy path fallback",
+    "nonempty output/input/symlink preservation",
+    "QP task error independent of load balance",
+    "whole-column SDP truncation rejection",
+    "nonfinite solution rejection",
+    "relative/absolute gap distinction"
+  ]
+}

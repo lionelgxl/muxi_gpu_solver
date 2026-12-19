@@ -11,14 +11,14 @@
   "solver_executable_name": "cluster-scheduling",
   "binary_sha256": "1a0e9f711f915eb8b2bb3ef40022350eeea18c5c54eef0c2f09a8b9d81ccbbad",
   "binary_unchanged": true,
-  "build_commit": "2fa095b37169546581dd431145a5e8f21b74b68e",
-  "build_source_sha256": "0d529cf9437e8c34b9191b1e9f16fe31e7d68c815396dba757ac83811f5480fb",
+  "build_commit": "c7e0c0ad74ce1df583ea6e046a102e4a7e8f3235",
+  "build_source_sha256": "365e9ef8fb4eb71761eca67ec1c21f6e9918b077de0f1083b1f90dbcd41fbbe3",
   "platform": "h100",
   "physical_gpu_index": "3",
   "device_name": "NVIDIA H100 80GB HBM3",
   "gpu_kernel_count": 7983,
   "gpu_kernel_executed": true,
-  "process_wall_seconds": 13.451886415481567,
+  "process_wall_seconds": 13.45804738998413,
   "solver_stopping_metrics": {
     "Relative Primal Residual": {
       "value": 9.940897e-07,
@@ -39,8 +39,8 @@
   "binary_relative_path": "install/h100/bin/cluster-scheduling",
   "solver_argv": [
     "install/h100/bin/cluster-scheduling",
-    "runs/h100/canonical-final-20261219/scheduling/solver/schedule.qps",
-    "runs/h100/canonical-final-20261219/scheduling/solver",
+    "runs/h100/canonical-release-20261219/scheduling/solver/schedule.qps",
+    "runs/h100/canonical-release-20261219/scheduling/solver",
     "--presolve",
     "0",
     "--eps_opt",
@@ -53,8 +53,8 @@
     "100000"
   ],
   "device_uuid_sha256": "8a532efc08307409136a30b668982e2ef96e2b1a5b26186a6a271a74c28d8584",
-  "solver_seconds": 0.2748564,
-  "raw_archive_relative_path": "runs/h100/canonical-final-20261219/scheduling",
+  "solver_seconds": 0.1717031,
+  "raw_archive_relative_path": "runs/h100/canonical-release-20261219/scheduling",
   "original_raw_evidence_reverified": true,
   "evidence_scope": "Audited summary and application plan; raw logs/solutions/device identity/profiler traces retained internally",
   "constraint_error": 1.988999999369412e-06,
@@ -70,7 +70,7 @@
   "load_balance_error": 1.988999999369412e-06,
   "raw_solver_metrics": {
     "Termination Reason": "OPTIMAL",
-    "Runtime (sec)": "2.748564e-01",
+    "Runtime (sec)": "1.717031e-01",
     "Primal Objective Value": "1.443488e-01",
     "Dual Objective Value": "1.443487e-01",
     "Absolute Primal Residual": "1.988179e-06",

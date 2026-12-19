@@ -1,0 +1,37 @@
+{
+  "bandwidth": {
+    "help_exit": 0,
+    "new_program_name_in_help": true,
+    "help_checked_without_gpu": true,
+    "binary_relative_path": "install/h100/bin/cluster-bandwidth",
+    "binary_sha256": "fb778d214a3e69b3f35816b69ca2b024a6936fc602578fd35814a9fc073859a3",
+    "project_libraries_resolved_under_new_install": {
+      "install/h100/lib/libwrapper_highs.so": "8ad73eb6004c4c03a4b4c11bea4b1a884f362f8691739825e088ca83493bbea0",
+      "install/h100/lib/libcupdlp.so": "3b2139b4ed61fa4d53bca1a5a79addc1e8e2eb0707b91705c30047705dbb411a",
+      "install/h100/lib/libhighs.so.1.6.0": "f1b7597f4d43876060fcb3cca8a202c56c0d560118ed6e37ae3ea3d58a04d0ee",
+      "install/h100/lib/libcudalin.so": "d22cb10e0de20674616917ff67413c0cdb3772d0cbf0696e9854cefa9b006489"
+    },
+    "legacy_library_paths_detected": false,
+    "dependency_audit_timing": "After build; dependencies resolved under the same install prefix used for runs. Hashes are an audit snapshot, not a claim of execution-time pre/post capture."
+  },
+  "scheduling": {
+    "help_exit": 0,
+    "new_program_name_in_help": true,
+    "help_checked_without_gpu": true,
+    "binary_relative_path": "install/h100/bin/cluster-scheduling",
+    "binary_sha256": "1a0e9f711f915eb8b2bb3ef40022350eeea18c5c54eef0c2f09a8b9d81ccbbad",
+    "project_libraries_resolved_under_new_install": {},
+    "legacy_library_paths_detected": false,
+    "dependency_audit_timing": "After build; dependencies resolved under the same install prefix used for runs. Hashes are an audit snapshot, not a claim of execution-time pre/post capture."
+  },
+  "partition": {
+    "help_exit": 0,
+    "new_program_name_in_help": true,
+    "help_checked_without_gpu": true,
+    "binary_relative_path": "install/h100/bin/cluster-partition",
+    "binary_sha256": "bb6e41daaaa09a7e5f60dda2409af5345d11f11827565fd64f0bdea8f123644c",
+    "project_libraries_resolved_under_new_install": {},
+    "legacy_library_paths_detected": false,
+    "dependency_audit_timing": "After build; dependencies resolved under the same install prefix used for runs. Hashes are an audit snapshot, not a claim of execution-time pre/post capture."
+  }
+}

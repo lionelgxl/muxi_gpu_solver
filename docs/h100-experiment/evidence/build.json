@@ -1,7 +1,7 @@
 {
   "platform": "h100",
-  "commit": "2fa095b37169546581dd431145a5e8f21b74b68e",
-  "source_sha256": "0d529cf9437e8c34b9191b1e9f16fe31e7d68c815396dba757ac83811f5480fb",
+  "commit": "c7e0c0ad74ce1df583ea6e046a102e4a7e8f3235",
+  "source_sha256": "365e9ef8fb4eb71761eca67ec1c21f6e9918b077de0f1083b1f90dbcd41fbbe3",
   "source_files": {
     "cluster_opt/__init__.py": "a76560a81972e05d958a881c1aade2b86343103efca8a82ba1f35e55ddfb01cd",
     "cluster_opt/__main__.py": "4cc48880bf7b695713766096a297def63b192f7e2d42504b82e8f795096426be",
@@ -683,7 +683,7 @@
     "engines/bandwidth/interface/CMakeLists.txt": "6a4b7fd37092c91a6d4632e6c913424f3dd8f6b84da245fa2f480186307ad54a",
     "engines/bandwidth/interface/mps_abip.c": "04c9c8ffb8d3cf0da54badb22840ba3968120b3eb0c5713791a712fc4eae5ba2",
     "engines/bandwidth/interface/mps_clp.c": "9c65dd3484c682c88620ba67a06ce12c11334bc71822d4a6e07843f7e32d705a",
-    "engines/bandwidth/interface/mps_highs.c": "93c2487b110cea0b602a2e6104165ab4114cac0f8ba5bf072b0938f25e7c65cd",
+    "engines/bandwidth/interface/mps_highs.c": "79bc69495046d2b44065fd7f68863fc18212902378f13c9c7355e17a307d9214",
     "engines/bandwidth/interface/mps_lp.c": "6718a5afdbbc54204f1c7d7b7fbddb2f8a6da7ec28b44fe3c3c5f0d6ba81b8fc",
     "engines/bandwidth/interface/mps_lp.h": "49e166cbe27f340af42f1590b60f7b1f71dcb756e64aeb76144e0dc4dc4dc64c",
     "engines/bandwidth/interface/wrapper_clp.cpp": "8691de96dcf1de1463995264016ffa82dbbb3c92becafb194767b18b3b1c2b0d",
@@ -775,7 +775,7 @@
     "engines/partition/qubo/qubo_runner.c": "eec2a83e5e6963b0e3ae19431e4e79e918dc391471de368e7e6f850d67df04b2",
     "engines/partition/src/batched_cone_ops.cu": "07a930e0e4917caba5a813af793b8f8470323d7388be6177ad2e796a88e1c259",
     "engines/partition/src/cardal_c_api.c": "837a68bb4571639356444a60f82e0aca1c7376727849544ff4120d2b92c62a08",
-    "engines/partition/src/cli.c": "a8f8593492ca0de9dfd5d25f520ad978f05f0a1b4dac0c7b64fc8f400ed2a39c",
+    "engines/partition/src/cli.c": "bfec67efd2857362161ad5f8c440d47c17d66c7e2926a9a993943bbe6d5c61dc",
     "engines/partition/src/cli_common.c": "ca6966e6372fd22036dd0e23cd510519eb2e89002b0a59a625e49ab04b47b80f",
     "engines/partition/src/distribution_solver.cu": "7186035e6c8b7a5be467b942461747b891892bd91ea96566855e0b3309273f2d",
     "engines/partition/src/distribution_utils.cu": "42704693ebed54fbedb43998f8ee30995ef50ee5227cb9e3a3a86e0e4ea02bfa",
@@ -964,18 +964,20 @@
     "engines/scheduling/validation/2026-10-02/SOURCE_MANIFEST.sha256": "89bd699fd7be6919deae18a5b39230483acc2364de28cba188b693ea5dd0e1ab",
     "engines/scheduling/validation/2026-10-02/SUMMARY.json": "b22e10502db3eac3181d88af95486476bb49237fc925728dc316851d0b8a740f",
     "engines/scheduling/validation/2026-10-02/build-and-tests.log": "36da5f8fc74ac7458ce4162ececfca93dff5025e37271e30bc8cfcd5ce1de9e7",
-    "scripts/build.py": "d0f33278d83d964ebd111e5d825545bb5c1d9f1245c9dad941e8393cd378b291",
+    "scripts/build.py": "6b7eb1e8a003f578c478709d7899a1b208492e00316c8605c06e3b090ba5946b",
     "scripts/device_identity.cpp": "ef3fea1270a0d09bdaa6684005c4ae9b15b7624474a897ee7773886a657f5704",
-    "scripts/package_release.py": "5402a4f4b4b6b7f6ef026e82722429f51d7d71403983a25a5d3d50e2fe61229d",
+    "scripts/index_run.py": "692d0051d546b8b33c66f1b6015801d3c1ad45f58e2a42c593429d8c9f0b1cc0",
+    "scripts/package_release.py": "b7013a26f5470f54242fd7537a2b32ed2646a02ae5e7751b18186497c3473563",
     "scripts/prepare_examples.py": "fd948dcf589a7108c5c3d299aec37c314bcfb4bc708941eaac43ada0cf06b59d",
+    "scripts/publish_h100.py": "355ee1f55c81d6b81b3e7eb5c978329ba39279760f1dfca358a3354f3195e224",
     "scripts/reference_cases.py": "634b3b287c997fd742cec7027d4f0063ce761336ba14206845e4406c7937d00c",
     "scripts/run_h100.py": "d6c1cb135a9092edd2deeeb704de2ab58cdc7bb89e45f001035e580a4f5be6fe",
     "scripts/verify_run.py": "be8641372c6239f211a1e4104c7ee32e2e8c637076658f61a8891df88b69eefa"
   },
   "binary_sha256": {
-    "bandwidth": "d900a6c7d275c0fc4cca024029efc64b47dbab88fd0c8b0296d14c82558c01a9",
+    "bandwidth": "fb778d214a3e69b3f35816b69ca2b024a6936fc602578fd35814a9fc073859a3",
     "scheduling": "1a0e9f711f915eb8b2bb3ef40022350eeea18c5c54eef0c2f09a8b9d81ccbbad",
-    "partition": "5bfedbf084f5976c7d0b631aea4c09ed6b4f1f75063e2389b8aa6db142028b11"
+    "partition": "bb6e41daaaa09a7e5f60dda2409af5345d11f11827565fd64f0bdea8f123644c"
   },
   "environment": {
     "python": "3.10.12 (main, Mar  3 2026, 11:56:32) [GCC 11.4.0]",

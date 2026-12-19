@@ -51,7 +51,7 @@ def main():
     with (docs/'实验汇总.csv').open('w',newline='',encoding='utf-8-sig') as f:
         w=csv.writer(f,lineterminator="\n");w.writerow(headers);w.writerows(rows)
     lp,qp,sd=[results[x] for x in ['bandwidth','scheduling','partition']]
-    report=['# H100应用改名与缺陷修复测试报告','',f"日期：2026-12-19。H100三项通过，使用原examples的9份输入。实际构建提交 `{manifest['commit']}`；新目录与新程序名均已实测。沐曦新版本仍待目标机复验。",'',
+    report=['# H100应用改名与缺陷修复测试报告','',f"日期：2026-12-19。H100三项通过，使用原examples的9份输入。实际构建提交 `{manifest['commit']}`；新目录与新程序名均已实测，代码合入main的52162d8；主线沐曦历史复验报告原样保留，当前集成版本沐曦尚未重新运行。",'',
       '## 环境与执行范围','',
       f"设备：NVIDIA H100 80GB HBM3，物理GPU3。{manifest['environment']['gcc']}；{manifest['environment']['cmake']}；架构90。CUDA版本和Python/系统版本见 `evidence/build.json`。GPU共享负载，启用Nsight跟踪；时间不作性能或平台优劣结论。",'',
       '从新的独立Git工作目录编译源码并安装，原工作区和旧实验不修改。三次正式求解解析的程序分别为 `install/h100/bin/cluster-bandwidth`、`cluster-scheduling`、`cluster-partition`。清除旧路径覆盖，核对构建清单和SHA-256，实际加载的项目运行库来自新安装前缀。HiGHS也从保留源码重新构建，不依赖原机器遗留求解程序。', '',
@@ -68,7 +68,7 @@ def main():
     report+=['','## 应用可行性与回读一致性','',
       f"带宽最终使用 `{lp['selected_termination_iterate']}`。绝对对偶间隙{lp['absolute_duality_gap']:.12g}；相对间隙单独按1e-8判断。容量违反{lp['capacity_violation']:.12g}，守恒误差{lp['constraint_error']:.12g}，与公开最大流差{lp['published_gap']:.12g}，应用容差{lp['tolerance']:.12g}。启用GPU主循环并观察到真实内核；没有用预处理结束充当GPU验收。",'',
       f"调度任务比例和误差{qp['task_sum_error']:.12g}；比例边界违反{qp['fraction_bound_violation']:g}；容量违反{qp['capacity_violation']:g}；利用率边界违反{qp['utilization_bound_violation']:g}；负载平衡误差{qp['load_balance_error']:.12g}。应用容差{qp['tolerance']:.12g}。QPS目标回读差{qp['objective_gap']:.12g}，与相对目标间隙是不同指标。CPU独立应用参考0.34385986707989924，与GPU应用目标差{qp['independent_cpu_objective_difference']:.12g}。完整80项任务比例和10节点负载/利用率表公开留存。",'',
-      f"划分因子列数列表{sd['rank_list']}，实际/期望长度{sd['factor_length']}/{sd['expected_factor_length']}，元素有限。对角误差{sd['diagonal_error']:.12g}，行和误差{sd['row_sum_error']:.12g}，上限{sd['constraint_limit']:.12g}。求解器原尺度目标{sd['solver_objective']:.15g}，加8062.5后为{sd['solver_objective']+8062.5:.15g}；完整Gram恢复目标{sd['relaxation_objective']:.15g}，目标回读差{sd['objective_gap']:.12g}，动态一致性上限{sd['objective_limit']:.12g}。因子完整性由精确长度检查保证，不能凭动态上限推断。四点图通过，32点分组覆盖完整、各16节点、割权0。松弛值与离散割权分列，不宣称任意图上的离散全局最优。",'',
+      f"划分因子列数列表{sd['rank_list']}，实际/期望长度{sd['factor_length']}/{sd['expected_factor_length']}，元素有限。对角误差{sd['diagonal_error']:.12g}，行和误差{sd['row_sum_error']:.12g}，上限{sd['constraint_limit']:.12g}。求解器原尺度目标{sd['solver_objective']:.15g}，加8062.5后为{sd['solver_objective']+8062.5:.15g}；完整Gram恢复目标{sd['relaxation_objective']:.15g}，目标回读差{sd['objective_gap']:.12g}，内积目标一致性上限{sd['objective_limit']:.12g}。另保留主线更严格的尺度差检查：{sd['scale_gap']:.12g} ≤ {sd['scale_limit']:.12g}。因子完整性由精确长度检查保证，不能凭动态上限推断。四点图通过，32点分组覆盖完整、各16节点、割权0。松弛值与离散割权分列，不宣称任意图上的离散全局最优。",'',
       '## SDP修复前后对照','',
       f"修复前H100归档二进制的实际终秩列表{previous['rank_list']}，导出{previous['factor_length']}个数，期望{previous['expected_factor_length']}个，因子只有9列。按这份截断因子重算，约束误差{previous['truncated_factor_constraint_error']:.12g}、目标差{previous['truncated_factor_objective_difference']:.12g}；本轮严格长度检查判未通过。该记录只是缺陷对照，不是当前程序或新沐曦结果。",'',
       f"修复后仍实际增秩至{sd['factor_columns']}列，完整导出{sd['factor_length']}个数；偏移更新独立于LP/自由变量是否存在，导出前核对所有PSD块长度。CLI摘要改用17位有效数字。两轮独立运行各自保存原始摘要、秩列表和因子，没有混用文件。完整对照见 `evidence/sdp_before_after.json`。",'',
@@ -88,7 +88,7 @@ def main():
 - [x] 安装程序改为cluster-bandwidth、cluster-scheduling、cluster-partition；命令保留bandwidth、scheduling、partition。
 - [x] 同步构建、安装目标输出名、运行库、HiGHS、默认配置、帮助和用户文档；无旧路径回退。
 - [x] 保留上游许可/版权/依赖/回归测试，用THIRD_PARTY_NOTICES.md与改造说明标明来源和新增功能。
-- [x] 修复前H100复现SDP终秩11、288/352长度不一致；偏移与长度修复单独提交c2fbfe5，迁移后重新构建并实测完整352长度。
+- [x] 修复前H100复现SDP终秩11、288/352长度不一致；偏移与长度修复单独提交c2fbfe5，迁移并合入main后重新构建和实测。
 - [x] 四点图及同一32点SNAP图重新验证；因子有限、秩列表、Gram、目标、均衡分组和割权全部通过。
 - [x] LP绝对/相对间隙分列，记录LAST_ITERATE及相对原始/对偶可行性；容量与守恒分列。
 - [x] QP相对间隙与回读目标差分列；比例和、边界、容量、利用率、负载平衡及完整分配表留存。

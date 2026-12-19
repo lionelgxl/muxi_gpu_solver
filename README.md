@@ -2,6 +2,12 @@
 
 提供集群网络带宽分配、异构计算资源分配和分布式通信图划分三个离线应用。读取公开示例或同格式输入，建立LP、凸QP或SDP松弛模型，在目标GPU上求解并恢复应用结果。当前仓库地址为 [lionelgxl/muxi_gpu_solver](https://github.com/lionelgxl/muxi_gpu_solver)。
 
+## 当前交付：统一仓库、分平台实测版本
+
+沐曦保留已实测的 [0ab2e6b](https://github.com/lionelgxl/muxi_gpu_solver/tree/tested/muxi-0ab2e6b)，H100采用已实测的 [5a39b96](https://github.com/lionelgxl/muxi_gpu_solver/tree/tested/h100-5a39b96)。两平台使用同一批九份输入，分别追溯实际提交；不要求为了统一版本额外重跑。版本标签、独立检出、HPCC/HiGHS部署、原件收集、统一离线复核及逐项待确认内容见 [分平台交付入口](docs/platform-delivery/交付入口.md)。
+
+H100原件已核验；沐曦历史报告记载原件位于目标机，当前H100机器尚未取得，完整性与全部原始指标仍待核对。以下H100集成源码构建说明继续保留；复现既有实测版本时，先按上述入口固定源码提交。本轮不新增算例、性能测试或沐曦GPU运行。
+
 | 应用 | 源码 | 安装程序 | Python命令 | 输入 | 应用输出 |
 |---|---|---|---|---|---|
 | 集群网络带宽分配与流量优化 | engines/bandwidth | cluster-bandwidth | bandwidth | links.csv、case.json | bandwidth.csv：链路流量、利用率、总吞吐量 |

@@ -1,0 +1,31 @@
+{
+  "pass": true,
+  "muxi_code_commit": "0ab2e6b6518e227c492b0bbfea4863baca139b91",
+  "h100_code_commit": "5a39b96e3cc6070589043ff983b886a96c592a37",
+  "identical_input_count": 9,
+  "input_sha256": {
+    "examples/bandwidth/case.json": "8614e09eca7ecef4696e6203a28bd5f549838a1b014fe825ac068fb040270e62",
+    "examples/bandwidth/links.csv": "861b04dd127d27bf3e103220ed31cb16d745242cd6852b11fa489cd6c5c17d06",
+    "examples/scheduling/case.json": "d908b5256ef4d4f8443b15eaabec2fd1f3e8dcfffc06bf553e3d7c33cc708318",
+    "examples/scheduling/costs.csv": "8446a07b9555920ce7dde585143ac8740fb61aec38bacbf51184f43813666ae2",
+    "examples/scheduling/nodes.csv": "ec8330c995bf590fea4293aa5528e16f2868b8327ab0680718732112376f5087",
+    "examples/scheduling/tasks.csv": "0cc846663d4220cd5a4153930a71b3a4fa0661fecf2b772d7f1e306bff055be5",
+    "examples/partition/case.json": "e6f280ff1ef11245cecf612ab1c71711e7bd010676cb7e512b6460dbb437d963",
+    "examples/partition/edges.csv": "cd957852012744defbec2bb5c01845a08d4a2acbcbe63bc6f4c8517cba20b5f5",
+    "examples/partition/nodes.csv": "9a1f6f26769b3fdac751a6476627e39fd6940c3285131ae3f3df930d0f61c733"
+  },
+  "highs_common_files_identical": 596,
+  "highs_non_build_metadata_changes": [
+    "engines/bandwidth/ThirdParty/HiGHS/.gitignore"
+  ],
+  "highs_complete_dependency_source_commit": "5a39b96e3cc6070589043ff983b886a96c592a37",
+  "highs_files_restored": {
+    "engines/bandwidth/ThirdParty/HiGHS/src/test/DevKkt.cpp": "4276adc7e692369bcad14fdd897eae5443e9532749630d6cafa9ce2eac45abdc",
+    "engines/bandwidth/ThirdParty/HiGHS/src/test/DevKkt.h": "3e4654e500246f05b9a833548de17a918bdb516b25f5a3c92ff4734cdc8de1f0",
+    "engines/bandwidth/ThirdParty/HiGHS/src/test/KktCh2.cpp": "56ae995bce1424abd3bb4db8fd2be5da3a57a18eca9b16e8a6ba26b611a713bf",
+    "engines/bandwidth/ThirdParty/HiGHS/src/test/KktCh2.h": "031c247e257493f41e11022dc5662f8b9f4cf0f2901d21b324e45318064c1469"
+  },
+  "hpcc_sdk_and_original_wrapper_available_locally": false,
+  "muxi_raw_archive_available_locally": false,
+  "new_solver_runs": 0
+}

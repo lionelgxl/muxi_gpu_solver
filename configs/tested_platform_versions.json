@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "delivery_policy": "One repository with independently pinned GPU-tested source versions; no claim of one-commit cross-platform testing.",
+  "common_numeric_criteria_commit": "5a39b96e3cc6070589043ff983b886a96c592a37",
+  "common_numeric_criteria_files": {
+    "cluster_opt/__init__.py": "a76560a81972e05d958a881c1aade2b86343103efca8a82ba1f35e55ddfb01cd",
+    "cluster_opt/__main__.py": "ec40955407a6d38c269ff3737298bb98739cfacb6e472ed34defba48b5ec796e",
+    "cluster_opt/bandwidth.py": "5f61a62a5f7ddd6624de49c6b15dba527ebc426b0a3f4e3ef46bd5ea540525ed",
+    "cluster_opt/common.py": "a4e55aeac55ffd782caf8e8c8242122540ef86a0e2db96669c412dfede57b245",
+    "cluster_opt/metrics.py": "94c6aacd4c12ff715c080ed0e2ca34ae92a231e2e2cfb4b01392a9c3dc38ce4a",
+    "cluster_opt/muxi_runtime.py": "4701bd7ff5b6090ef489cd71c9248162b9ac929a638fd084d13c5f0493a9d212",
+    "cluster_opt/partition.py": "155fb2ffa19a832acb63ca8d707ed62016e0d01644c1c1476a936eb983d0eae3",
+    "cluster_opt/scheduling.py": "8fe63af3272a11fddea453c25bed45b7fa6efe76d39db8fe88c6b79424a1335d",
+    "cluster_opt/solvers.py": "2d46df25ecbaf226a48abc2634c400d67679c18802a5084a61604b1c410ebdf5",
+    "configs/acceptance.json": "2c9e27b406c3ce4b67d826f68c7443849efefe1a65fa44187a01a22b5ec5b490"
+  },
+  "input_sha256": {
+    "examples/bandwidth/case.json": "8614e09eca7ecef4696e6203a28bd5f549838a1b014fe825ac068fb040270e62",
+    "examples/bandwidth/links.csv": "861b04dd127d27bf3e103220ed31cb16d745242cd6852b11fa489cd6c5c17d06",
+    "examples/scheduling/case.json": "d908b5256ef4d4f8443b15eaabec2fd1f3e8dcfffc06bf553e3d7c33cc708318",
+    "examples/scheduling/costs.csv": "8446a07b9555920ce7dde585143ac8740fb61aec38bacbf51184f43813666ae2",
+    "examples/scheduling/nodes.csv": "ec8330c995bf590fea4293aa5528e16f2868b8327ab0680718732112376f5087",
+    "examples/scheduling/tasks.csv": "0cc846663d4220cd5a4153930a71b3a4fa0661fecf2b772d7f1e306bff055be5",
+    "examples/partition/case.json": "e6f280ff1ef11245cecf612ab1c71711e7bd010676cb7e512b6460dbb437d963",
+    "examples/partition/edges.csv": "cd957852012744defbec2bb5c01845a08d4a2acbcbe63bc6f4c8517cba20b5f5",
+    "examples/partition/nodes.csv": "9a1f6f26769b3fdac751a6476627e39fd6940c3285131ae3f3df930d0f61c733"
+  },
+  "platforms": {
+    "muxi": {
+      "code_commit": "0ab2e6b6518e227c492b0bbfea4863baca139b91",
+      "git_tag": "tested/muxi-0ab2e6b",
+      "device": "Mars X201",
+      "recorded_run": "runs/muxi/20261218-202652",
+      "historical_report_commit": "05d077c",
+      "report_path": "docs/muxi-experiment/适配测试报告.md",
+      "raw_evidence_status": "PENDING_TARGET_ARCHIVE_ACCESS",
+      "numeric_status": "HISTORICAL_REPORT_PASS_NOT_RAW_REAUDITED_HERE",
+      "deployment_status": "DOCUMENTED_RECIPE_ORIGINAL_NVCC_WRAPPER_AND_SDK_FINGERPRINT_PENDING",
+      "binary_sha256": {
+        "bandwidth": "890103c9429a4f4b9e778e16765d86e6fdc41faa4beae73db0ba047f9a3126ef",
+        "scheduling": "7cc88d52361a00579139c6b4dd4d9fab11350833260101069c5eae3612e7ba86",
+        "partition": "b4cf1f8c97ed8c94dfd9ea1eaeedb64dd914211ba259d18a4e91d1ecfbb21e04"
+      }
+    },
+    "h100": {
+      "code_commit": "5a39b96e3cc6070589043ff983b886a96c592a37",
+      "git_tag": "tested/h100-5a39b96",
+      "device": "NVIDIA H100 80GB HBM3",
+      "recorded_run": "runs/h100/unified-main-20261219",
+      "historical_report_commit": "cbb32bb4fdbc9fe585b8114c24336e4b0340686f",
+      "report_path": "docs/h100-experiment/适配测试报告.md",
+      "raw_evidence_status": "VERIFIED_LOCAL_RAW_AND_SAME_PROCESS_CUPTI",
+      "numeric_status": "PASS_RAW_RECOMPUTED",
+      "deployment_status": "CLEAN_SOURCE_RELEASE_BUILT_AND_12_REGRESSIONS_PASSED",
+      "binary_sha256": {
+        "bandwidth": "1ad10132bfa0f865446b6b2320ce199e171704f24de48a631502def00a467375",
+        "scheduling": "d5869fe308c991b8efa6d4e8ff19bd136011632895f1c0397177fd198eae7185",
+        "partition": "d3b1e40f2b3c779804c61e7158d889f5286fe9128f05c317295a3f2cc2bbac5c"
+      }
+    }
+  }
+}

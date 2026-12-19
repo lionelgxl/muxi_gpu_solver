@@ -1,0 +1,16 @@
+{
+  "pass": true,
+  "new_solver_runs": 0,
+  "checks": [
+    "three original H100 applications, raw models, parameters, tables and ledgers pass common numeric criteria",
+    "whole-column SDP factor truncation rejected",
+    "nonfinite SDP factor rejected",
+    "wrong frozen model rejected",
+    "changed stopping tolerance rejected",
+    "modified application allocation table rejected",
+    "missing Muxi raw evidence never marked passed",
+    "collector rejects missing run before environment queries or archive creation",
+    "collector archive/checksum byte-preservation tested using existing H100 files with mocked target environment; no actual Muxi archive claimed"
+  ],
+  "count": 9
+}

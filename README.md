@@ -16,21 +16,22 @@ Python 包名是 `cluster_opt`。上游名称、许可证和本次改造见 `THI
 
 需要 Python 3.10 或更新版本。应用本身没有第三方 Python 包，`requirements.txt` 只说明这一点。三个求解器使用仓库里已经保留的沐曦单卡编译配置，本应用不改写它们的内核。
 
-1. 在沐曦环境中设置工具链，再从干净构建目录编译三个程序。`HPCC_PATH` 指向厂商开发包。`CUDA_HOME` 指向带有 `nvcc` 包装脚本和 CUDA 兼容库的目录，本机是 `$HOME/mxtoolkit`。包装脚本会把设备编译交给 `$HPCC_PATH/tools/cu-bridge`。
+1. 在沐曦环境中设置工具链，再从干净构建目录编译三个程序。`HPCC_PATH` 指向厂商开发包。`tools/muxi/setup_overlay.sh` 生成 `CUDA_HOME`，其中的 `nvcc` 是本仓库补的包装脚本，设备编译交给 `$HPCC_PATH/tools/cu-bridge`。HiGHS 从 `engines/bandwidth/ThirdParty/HiGHS` 安装，步骤见 `docs/muxi-experiment/部署说明.md`。
 
    ```bash
    export HPCC_PATH=/opt/hpcc
    export CUCC_TARGETS=htcore1000
-   export CUDA_HOME="$HOME/mxtoolkit"
+   tools/muxi/setup_overlay.sh "$PWD/.muxi-cuda"
+   export CUDA_HOME="$PWD/.muxi-cuda"
    export CUDA_PATH="$HPCC_PATH/tools/cu-bridge"
    export PATH="$CUDA_HOME/bin:$HPCC_PATH/htgpu_llvm/bin:$PATH"
    export LD_LIBRARY_PATH="$HPCC_PATH/lib:$HPCC_PATH/htgpu_llvm/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
    export HIGHS_HOME="$PWD/engines/bandwidth/.coinor-deps/highs"
-   cmake -S engines/bandwidth -B engines/bandwidth/build-mx -DCMAKE_BUILD_TYPE=Release -DBUILD_CUDA=ON -DCMAKE_CUDA_COMPILER="$HOME/mxtoolkit/bin/nvcc" -DCMAKE_CUDA_ARCHITECTURES=80 -DCMAKE_EXE_LINKER_FLAGS=-no-pie
+   cmake -S engines/bandwidth -B engines/bandwidth/build-mx -DCMAKE_BUILD_TYPE=Release -DBUILD_CUDA=ON -DCMAKE_CUDA_COMPILER="$CUDA_HOME/bin/nvcc" -DCMAKE_CUDA_ARCHITECTURES=80 -DCMAKE_EXE_LINKER_FLAGS=-no-pie
    cmake --build engines/bandwidth/build-mx -j
-   cmake -S engines/scheduling -B engines/scheduling/build-mx -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_COMPILER="$HOME/mxtoolkit/bin/nvcc" -DCMAKE_CUDA_ARCHITECTURES=80 -DCMAKE_EXE_LINKER_FLAGS=-no-pie -DPDHCG_BUILD_SHARED_LIB=OFF -DPDHCG_BUILD_PYTHON=OFF -DPDHCG_BUILD_TESTS=OFF
+   cmake -S engines/scheduling -B engines/scheduling/build-mx -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_COMPILER="$CUDA_HOME/bin/nvcc" -DCMAKE_CUDA_ARCHITECTURES=80 -DCMAKE_EXE_LINKER_FLAGS=-no-pie -DPDHCG_BUILD_SHARED_LIB=OFF -DPDHCG_BUILD_PYTHON=OFF -DPDHCG_BUILD_TESTS=OFF
    cmake --build engines/scheduling/build-mx -j
-   cmake -S engines/partition -B engines/partition/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_COMPILER="$HOME/mxtoolkit/bin/nvcc" -DCMAKE_CUDA_ARCHITECTURES=80 -DCMAKE_EXE_LINKER_FLAGS=-no-pie -DENABLE_MPI=OFF -DCARDAL_BUILD_QUBO=OFF
+   cmake -S engines/partition -B engines/partition/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_COMPILER="$CUDA_HOME/bin/nvcc" -DCMAKE_CUDA_ARCHITECTURES=80 -DCMAKE_EXE_LINKER_FLAGS=-no-pie -DENABLE_MPI=OFF -DCARDAL_BUILD_QUBO=OFF
    cmake --build engines/partition/build -j
    ```
 
@@ -123,7 +124,7 @@ SDPA 文件按 CARDAL 的读入约定书写：目标矩阵在文件里写 `+w/4`
 
 ## 沐曦实验记录
 
-沐曦三组的测试方案、测试报告和汇总表在 `docs/muxi-experiment/`。表里的 H100 三行仍是待运行。原始求解日志和解文件在本机 `runs/`，已忽略，不进入仓库。
+沐曦三组的测试方案、测试报告和汇总表在 `docs/muxi-experiment/`。表里的 H100 三行仍是待运行。原始求解日志和解文件在本机 `runs/`，已忽略，不进入仓库。重新配置 HiGHS、HPCC 和编译入口见 `docs/muxi-experiment/部署说明.md`。两个平台各自的实测提交见 `docs/实测版本入口.md`。
 
 ## 历史记录、许可证和引用
 

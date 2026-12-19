@@ -1,6 +1,7 @@
 build/
 build-*/
 .coinor-deps/
+.muxi-cuda/
 solution-sum.json
 
 # 应用运行产物、解文件和 SNAP 下载缓存

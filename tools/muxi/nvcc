@@ -1,0 +1,62 @@
+#!/bin/bash
+# 本仓库为沐曦编译补的 nvcc 包装脚本，不是 HPCC 自带程序。
+# HPCC 提供的设备编译器是 $HPCC_PATH/tools/cu-bridge/bin/cucc。
+# CMake 通过这个脚本识别 CUDA 编译器，脚本再把编译交给 cucc。
+export CUCC_TARGETS="${CUCC_TARGETS:-htcore1000}"
+export HPCC_PATH="${HPCC_PATH:-/opt/hpcc}"
+export CUCC_PATH="${CUCC_PATH:-$HPCC_PATH/tools/cu-bridge}"
+# cucc 从 CUDA_PATH 查找设备头文件。这里指向 cu-bridge。
+# CMake 只用外面的 CUDA_HOME 查找兼容库。
+export CUDA_PATH="$CUCC_PATH"
+export CUDA_HOME="$CUCC_PATH"
+export PATH="$HPCC_PATH/htgpu_llvm/bin:$HPCC_PATH/bin:/usr/bin:/bin"
+export LD_LIBRARY_PATH="$HPCC_PATH/lib:$HPCC_PATH/htgpu_llvm/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+args=()
+skip_next=0
+verbose=0
+for a in "$@"; do
+  if [[ $skip_next -eq 1 ]]; then
+    skip_next=0
+    continue
+  fi
+  case "$a" in
+    --version)
+      echo "nvcc: NVIDIA (R) Cuda compiler driver"
+      echo "Copyright (c) 2005-2024 NVIDIA Corporation"
+      echo "Built on MetaX cu-bridge"
+      echo "Cuda compilation tools, release 11.6, V11.6.124"
+      echo "Build cuda_11.6.r11.6/compiler.cu-bridge"
+      exit 0
+      ;;
+    --keep)
+      ;;
+    --keep-dir)
+      skip_next=1
+      ;;
+    --keep-dir=*)
+      ;;
+    -v|--verbose)
+      verbose=1
+      args+=("$a")
+      ;;
+    *)
+      args+=("$a")
+      ;;
+  esac
+done
+set +e
+"$CUCC_PATH/bin/cucc" "${args[@]}"
+rc=$?
+set -e
+# CMake 3.22 用这些 nvcc -v 标记找主机链接行。标准输出和标准错误都要有。
+if [[ $verbose -eq 1 ]]; then
+  _mx_libs="-L${ROOT}/lib64 -L${HPCC_PATH}/lib -lruntime_cu -lhpcc_mathlib_host -lcudart"
+  {
+    echo "#\$ PATH=/usr/bin:/bin:${HPCC_PATH}/lib"
+    echo "#\$ LIBRARIES= ${_mx_libs}"
+    echo "#\$ INCLUDES= -I${CUCC_PATH}/include"
+    echo "/usr/bin/g++ ${_mx_libs}"
+  } | tee /dev/stderr >/dev/stdout
+fi
+exit $rc

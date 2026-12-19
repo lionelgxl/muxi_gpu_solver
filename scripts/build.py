@@ -7,7 +7,13 @@ import shutil, subprocess
 ROOT=Path(__file__).resolve().parents[1]
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def source_sha():
-    names=subprocess.check_output(['git','-C',str(ROOT),'ls-files','-z','--','engines','cluster_opt','scripts','configs']).decode().split('\0')
+    if (ROOT/'.git').exists():
+        names=subprocess.check_output(['git','-C',str(ROOT),'ls-files','-z','--','engines','cluster_opt','scripts','configs']).decode().split('\0')
+    else:
+        released=json.loads((ROOT/'SOURCE_RELEASE.json').read_text())
+        for name,h in released['files'].items():
+            if not (ROOT/name).is_file() or sha(ROOT/name)!=h:raise RuntimeError('Extracted source changed: '+name)
+        names=[n for n in released['files'] if n.split('/')[0] in ['engines','cluster_opt','scripts','configs']]
     files={n:sha(ROOT/n) for n in names if n and (ROOT/n).is_file()}
     return hashlib.sha256(json.dumps(files,sort_keys=True).encode()).hexdigest(),files
 
@@ -54,7 +60,8 @@ def main():
         (prefix/'lib').mkdir(parents=True,exist_ok=True)
         run(['g++','-shared','-fPIC',ROOT/'scripts/device_identity.cpp','-I'+cuda+'/include','-L'+cuda+'/lib64','-Wl,-rpath,'+cuda+'/lib64','-lcudart','-o',prefix/'lib/cluster_device_identity.so'])
     digest,files=source_sha()
-    manifest={'platform':a.platform,'commit':subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip(),
+    commit=(subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip() if (ROOT/'.git').exists() else json.loads((ROOT/'SOURCE_RELEASE.json').read_text())['commit'])
+    manifest={'platform':a.platform,'commit':commit,
       'source_sha256':digest,'source_files':files,'binary_sha256':{n:sha(prefix/'bin'/('cluster-'+n)) for n in ['bandwidth','scheduling','partition'] if (prefix/'bin'/('cluster-'+n)).is_file()},
       'build_type':'Release','architecture':arch,'cuda_compiler':env['CUDACXX'],'commands':commands,
       'environment':{'python':sys.version,'system':platform.platform(),

@@ -16,3 +16,5 @@ cuPDLP-C中稀疏组件的LGPL-2.1-or-later声明和来源证明保留在其LICE
 CUDA、cuBLAS、cuSPARSE、cuSOLVER、驱动、Nsight和沐曦专有SDK由目标环境提供，不随源码包分发。标准库应用层不新增第三方运行依赖；CPU独立复算可选使用SciPy，其环境单独配置。
 
 各引擎保留的SOURCE_MANIFEST/SOURCE_PROVENANCE属于原来源记录，不是迁移后整仓的当前校验清单；当前构建来源以build_manifest.json及本轮材料SHA-256为准。保留原作者和许可证不代表新增版权转让或第三方授权承诺。
+
+统一集成还保留main提交52162d8的沐曦运行环境/设备总线记录，平台专用入口位于cluster_opt/muxi_runtime.py；SDP公开长度检查接口和更严格尺度一致性检查合入cluster_opt/partition.py。主线0ab2e6b上的实验报告原样保留，不登记为本次集成代码的沐曦复验。

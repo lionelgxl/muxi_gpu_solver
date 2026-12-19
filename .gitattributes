@@ -3,3 +3,6 @@ archives/** -text whitespace=cr-at-eol
 engines/bandwidth/** -text whitespace=cr-at-eol
 *.docx binary
 *.zip binary
+
+# Preserve mainline MetaX report/CSV bytes, including their original CRLF.
+docs/muxi-experiment/** -text whitespace=cr-at-eol

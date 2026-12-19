@@ -10,7 +10,10 @@
     "modified application allocation table rejected",
     "missing Muxi raw evidence never marked passed",
     "collector rejects missing run before environment queries or archive creation",
-    "collector archive/checksum byte-preservation tested using existing H100 files with mocked target environment; no actual Muxi archive claimed"
+    "collector archive/checksum byte-preservation tested using existing H100 files with mocked target environment; no actual Muxi archive claimed",
+    "missing original four-point model rejected before numeric pass",
+    "modified four-point model rejected against frozen generator",
+    "empty required original ID map rejected"
   ],
-  "count": 9
+  "count": 12
 }

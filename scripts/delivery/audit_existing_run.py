@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT))
 from cluster_opt import bandwidth, partition, scheduling
 from cluster_opt.common import parse_kv_text, read_number_lines
 from cluster_opt.metrics import stopping_metrics
+from scripts.delivery.collect_muxi_evidence import REQUIRED
 
 
 def sha(path):
@@ -49,6 +50,10 @@ def parameters(argv, expected):
 
 def evaluate_app(app, run, source, temporary):
     out = run / app
+    for name in REQUIRED[app]:
+        path = out / name
+        if not path.is_file() or not path.stat().st_size:
+            raise FileNotFoundError('Missing or empty required evidence: ' + app + '/' + name)
     summary = json.loads((out / 'summary.json').read_text())
     require(summary.get('check') == 'pass' and summary.get('status') == 'OPTIMAL',
             'Original application did not report pass/OPTIMAL')
@@ -112,6 +117,9 @@ def evaluate_app(app, run, source, temporary):
         result = partition._evaluate(len(nodes), edges, solved)
         result['groups'] = list(result['groups'])
         four = out / 'model_check'
+        four_model = temporary / 'four.dat-s'
+        partition.write_sdpa(four_model, 4, [(0, 1, 1.), (2, 3, 1.)])
+        require(sha(four_model) == sha(four / 'four.dat-s'), 'Raw four-point model differs')
         four_log = (four / 'solver.log').read_text(errors='replace')
         require(bool(four_log.strip()), 'Empty four-point solver log')
         four_raw = parse_kv_text((four / 'four_summary.txt').read_text())

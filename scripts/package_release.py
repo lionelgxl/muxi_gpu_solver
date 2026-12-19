@@ -4,11 +4,11 @@ import hashlib, json, subprocess, tarfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def main():
-    out=ROOT/'artifacts';out.mkdir(exist_ok=True)
+    out=ROOT/'releases';out.mkdir(exist_ok=True)
     commit=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()
     names=subprocess.check_output(['git','-C',str(ROOT),'ls-files','-z']).decode().split('\0')
-    files=[n for n in names if n and not n.startswith('archives/') and 'validation' not in Path(n).parts and (ROOT/n).is_file() and not (ROOT/n).is_symlink()]
-    target=out/('cluster-resource-communication-opt-'+commit[:12]+'.tar.gz')
+    files=[n for n in names if n and not n.startswith(('archives/','releases/')) and 'validation' not in Path(n).parts and (ROOT/n).is_file() and not (ROOT/n).is_symlink()]
+    target=out/'cluster-resource-communication-opt-h100-20261219.tar.gz'
     with tarfile.open(target,'w:gz') as archive:
         for n in files:archive.add(ROOT/n,arcname='cluster-resource-communication-opt/'+n,recursive=False)
     h=hashlib.sha256(target.read_bytes()).hexdigest()

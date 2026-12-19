@@ -245,7 +245,7 @@ if(PDHCG_BUILD_STATIC_LIB)
     target_compile_definitions(pdhcg_core PUBLIC ${PDHCG_OPTIONAL_DEFINES})
 
     # MetaX cu-bridge cannot relocate device code with NVIDIA nvlink.
-    if(CMAKE_CUDA_COMPILER MATCHES "mxtoolkit|cucc")
+    if(CMAKE_CUDA_COMPILER MATCHES "mxtoolkit|cucc|muxi-cuda")
         set(_pdhcg_cuda_separable OFF)
         if(DEFINED ENV{HPCC_PATH})
             target_include_directories(pdhcg_core PUBLIC

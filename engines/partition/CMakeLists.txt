@@ -148,7 +148,7 @@ target_compile_options(sdp_core PRIVATE
 
 # MetaX cu-bridge emits fatbin objects that NVIDIA nvlink cannot relocate.
 # Host C/C++ files also see the cu-bridge headers, which include HPCC types.
-if(CMAKE_CUDA_COMPILER MATCHES "mxtoolkit|cucc")
+if(CMAKE_CUDA_COMPILER MATCHES "mxtoolkit|cucc|muxi-cuda")
     set(_cardal_cuda_separable OFF)
     if(DEFINED ENV{HPCC_PATH})
         target_include_directories(sdp_core PUBLIC

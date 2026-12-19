@@ -1339,15 +1339,19 @@ void augment_system_rank(cardal_sdp_solver_state_t *state, const int *rank_incs,
                           state->lp_dim * sizeof(double),
                           cudaMemcpyDeviceToDevice));
 
-    state->lp_solution_offset = new_lp_solution_offset;
   }
   if (state->free_dim > 0) {
     CUDA_CHECK(
         cudaMemcpy(new_global_R + new_free_solution_offset,
                    state->low_rank_solution + state->free_solution_offset,
                    state->free_dim * sizeof(double), cudaMemcpyDeviceToDevice));
-    state->free_solution_offset = new_free_solution_offset;
   }
+
+  // These also delimit the PSD factor when there are no LP/free blocks.
+  // A pure SDP can increase rank, so retaining either old offset truncates
+  // the exported factor despite the new solution allocation being complete.
+  state->lp_solution_offset = new_lp_solution_offset;
+  state->free_solution_offset = new_free_solution_offset;
 
   CUDA_CHECK(cudaFree(state->low_rank_solution));
   CUDA_CHECK(cudaFree(state->low_rank_gradient));
@@ -1408,7 +1412,17 @@ create_result_from_state(cardal_sdp_solver_state_t *state,
     result->low_rank_primal_solution[state->lp_solution_offset + i] = v * v;
   }
   result->low_rank_solution_length = state->length_low_rank_solution;
-  result->psd_factor_length = state->lp_solution_offset;
+  int expected_psd_length = 0;
+  for (int b = 0; b < state->n_blks; ++b)
+    expected_psd_length += state->blk_dims[b] * state->rank_list[b];
+  if (state->lp_solution_offset != expected_psd_length ||
+      state->free_solution_offset != expected_psd_length + state->lp_dim ||
+      state->length_low_rank_solution !=
+          expected_psd_length + state->lp_dim + state->free_dim) {
+    fprintf(stderr, "Invalid factor layout after rank augmentation\n");
+    exit(EXIT_FAILURE);
+  }
+  result->psd_factor_length = expected_psd_length;
   result->lp_dim = state->lp_dim;
   result->free_dim = state->free_dim;
   result->lp_solution_offset = state->lp_solution_offset;

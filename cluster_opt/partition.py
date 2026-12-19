@@ -282,9 +282,13 @@ def solve_sdpa(binary: Path, dat_path: Path, out_dir: Path, time_limit: int) -> 
         raise AppError(f"CARDAL 没有写下 {summary_path.name}")
     solver_summary = parse_kv_text(summary_path.read_text(encoding="utf-8", errors="replace"))
     values = read_number_lines(factor_path)
+    ranks = read_number_lines(out_dir / f"{stem}_rank_list.txt")
+    if any(value <= 0 or not value.is_integer() for value in ranks):
+        raise AppError("PSD因子列数列表必须是正整数")
     return {
         "summary": solver_summary,
         "values": values,
+        "rank_list": [int(value) for value in ranks],
         "meta": meta,
         "log": log_path.read_text(encoding="utf-8", errors="replace"),
     }
@@ -292,9 +296,17 @@ def solve_sdpa(binary: Path, dat_path: Path, out_dir: Path, time_limit: int) -> 
 
 def _evaluate(n: int, edges: list[tuple[int, int, float]], solved: dict) -> dict:
     length = len(solved["values"])
-    if length % n != 0:
-        raise AppError(f"因子长度 {length} 不能被节点数 {n} 整除")
-    rank = length // n
+    ranks = solved.get("rank_list")
+    if not ranks or len(ranks) != 1:
+        raise AppError("通信划分需要单个PSD块的实际因子列数列表")
+    rank = ranks[0]
+    if not isinstance(rank, int) or rank <= 0 or rank > n or length != n * rank:
+        raise AppError(f"PSD因子截断或秩不一致：实际{length}，秩列表{ranks}，应为{n * rank}")
+    reported_rank = solved["summary"].get("Burer-Monteiro Rank")
+    if reported_rank is not None and int(reported_rank) != rank:
+        raise AppError("摘要因子列数与秩列表不一致")
+    if not all(math.isfinite(v) for v in solved["values"]):
+        raise AppError("低秩因子含有非有限数值")
     factor = _factor_matrix(solved["values"], n, rank)
     gram = _gram_from_factor(factor)
     error = _constraint_error(gram)
@@ -323,6 +335,13 @@ def _evaluate(n: int, edges: list[tuple[int, int, float]], solved: dict) -> dict
         raise AppError("取整后的两组大小不同")
     return {
         "rank": rank,
+        "factor_length": length,
+        "expected_factor_length": n * rank,
+        "rank_list": ranks,
+        "diagonal_error": max(abs(gram[i][i] - 1) for i in range(n)),
+        "row_sum_error": max(abs(sum(row)) for row in gram),
+        "constraint_limit": limit,
+        "objective_limit": objective_limit,
         "constraint_error": error,
         "relaxation_objective": _relaxation(edges, gram),
         "solver_inner": _solver_inner(edges, gram),

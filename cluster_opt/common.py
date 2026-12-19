@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
-import shutil
+import math
 from pathlib import Path
 
 
@@ -80,18 +80,21 @@ def write_table(path: Path, fieldnames: list[str], rows: list[dict]) -> None:
 
 
 def fresh_output(out: Path, source: Path) -> Path:
+    if out.expanduser().is_symlink():
+        raise AppError(f"输出路径不能是符号链接：{out}")
     out = out.expanduser().resolve()
     source = source.expanduser().resolve()
     home = Path.home().resolve()
     if out == Path("/") or out == home or len(out.parts) < 3:
-        raise AppError(f"拒绝清空输出目录：{out}")
+        raise AppError(f"拒绝使用输出目录：{out}")
     if out == source or out in source.parents:
         raise AppError(f"输出目录 {out} 会覆盖输入 {source}")
     if out.exists():
         if out.is_symlink() or not out.is_dir():
             raise AppError(f"输出路径必须是目录：{out}")
-        shutil.rmtree(out)
-    out.mkdir(parents=True)
+        if any(out.iterdir()):
+            raise AppError(f"输出目录非空，拒绝覆盖：{out}；请使用平台/算例/新运行编号")
+    out.mkdir(parents=True, exist_ok=True)
     return out
 
 
@@ -114,7 +117,10 @@ def read_number_lines(path: Path) -> list[float]:
         if not text:
             continue
         try:
-            values.append(float(text))
+            value = float(text)
+            if not math.isfinite(value):
+                raise AppError(f"{path}:{line_no} 不是有限数值")
+            values.append(value)
         except ValueError as exc:
             raise AppError(f"{path}:{line_no} 不是数值") from exc
     if not values:

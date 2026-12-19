@@ -43,7 +43,7 @@ def main():
         run([cmake,'--build',build/'highs','-j',a.jobs]);run([cmake,'--install',build/'highs'])
         env['HIGHS_HOME']=str(prefix)
         run([cmake,'-S',ROOT/'engines/bandwidth','-B',build/'bandwidth',*common,'-DCMAKE_CUDA_ARCHITECTURES='+arch,'-DBUILD_CUDA=ON','-DBUILD_PYTHON=OFF','-DBUILD_APPS=OFF','-DBUILD_TESTING=OFF'])
-        run([cmake,'--build',build/'bandwidth','--target','plc','-j',a.jobs]);run([cmake,'--install',build/'bandwidth'])
+        run([cmake,'--build',build/'bandwidth','--target','plc','wrapper_lp','-j',a.jobs]);run([cmake,'--install',build/'bandwidth'])
     if a.only in ['all','scheduling']:
         run([cmake,'-S',ROOT/'engines/scheduling','-B',build/'scheduling',*common,'-DCMAKE_CUDA_ARCHITECTURES='+arch,'-DPDHCG_COMPILE_PREFOS=OFF','-DPDHCG_COMPILE_DISTRIBUTED=OFF','-DPDHCG_BUILD_PYTHON=OFF','-DPDHCG_BUILD_SHARED_LIB=OFF','-DPDHCG_BUILD_TESTS=OFF'])
         run([cmake,'--build',build/'scheduling','--target','PDHCG_cli','-j',a.jobs]);run([cmake,'--install',build/'scheduling'])

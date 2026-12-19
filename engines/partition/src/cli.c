@@ -427,6 +427,12 @@ int parse_arguments(int argc, char *argv[], char **filename,
 }
 
 int main(int argc, char *argv[]) {
+  for (int i = 1; i < argc; ++i) {
+    if (strcmp(argv[i], "-h") == 0 || strcmp(argv[i], "--help") == 0) {
+      print_usage(argv[0]);
+      return EXIT_SUCCESS;
+    }
+  }
 #ifdef USE_MPI
   int is_mpi = cli_is_mpi();
   int rank = 0;

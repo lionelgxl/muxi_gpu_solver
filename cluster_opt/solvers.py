@@ -46,6 +46,7 @@ def solver_env() -> dict[str, str]:
     env = os.environ.copy()
     platform = env.get('CLUSTER_PLATFORM', 'h100')
     gpu = env.get('CLUSTER_GPU', '0')
+    env['CLUSTER_GPU'] = gpu
     if platform == 'h100' and gpu not in ('0', '3'):
         raise AppError('H100实验仅授权物理GPU0和GPU3')
     env['CUDA_VISIBLE_DEVICES'] = gpu

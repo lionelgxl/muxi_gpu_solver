@@ -1,8 +1,12 @@
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from cluster_opt.common import AppError, fresh_output, read_number_lines
 from cluster_opt.partition import _evaluate
+from cluster_opt import scheduling, bandwidth
+from cluster_opt.metrics import stopping_metrics
+from cluster_opt.solvers import locate_solver
 
 
 class RepairTests(unittest.TestCase):
@@ -39,6 +43,35 @@ class RepairTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / 'factor'; p.write_text('1\nnan\n')
             with self.assertRaises(AppError): read_number_lines(p)
+
+    def test_relative_gap_is_independent_of_absolute_gap(self):
+        raw={'dRelPrimalFeas':1e-8,'dRelDualFeas':1e-9,'dRelDualityGap':1e-9,'dDualityGap':4e-8}
+        self.assertTrue(stopping_metrics('bandwidth',raw)['dRelDualityGap']['pass'])
+        raw['dRelDualityGap']=2e-8
+        with self.assertRaises(AppError):stopping_metrics('bandwidth',raw)
+
+    def test_qp_reports_task_error_even_with_exact_load_balance(self):
+        # The old summary only exposed load balance and omitted task sum error.
+        data={'lambda':1.,'nodes':[{'id':0,'capacity':10.}],
+              'tasks':[{'id':0,'demand':1.}], 'costs':{(0,0):1.},'allowed':None}
+        model=scheduling.build_model(data)
+        delta=5e-6
+        result=scheduling.recover(data,model,[1.-delta,(1.-delta)/10.],{})
+        self.assertAlmostEqual(result['task_sum_error'],delta)
+        self.assertAlmostEqual(result['load_balance_error'],0.)
+        self.assertAlmostEqual(result['constraint_error'],delta)
+
+    def test_no_fallback_when_explicit_application_binary_missing(self):
+        with patch.dict('os.environ',{'BANDWIDTH_BIN':'/missing/cluster-bandwidth','PLC_BIN':'/bin/true'}):
+            with self.assertRaisesRegex(AppError,'不回退'):
+                locate_solver('bandwidth')
+
+    def test_every_frozen_input_still_matches(self):
+        import hashlib,json
+        root=Path(__file__).resolve().parents[1]
+        inputs=json.loads((root/'configs/acceptance.json').read_text())['input_sha256']
+        self.assertEqual(len(inputs),9)
+        for name,h in inputs.items():self.assertEqual(hashlib.sha256((root/name).read_bytes()).hexdigest(),h)
 
 
 if __name__ == '__main__': unittest.main(verbosity=2)

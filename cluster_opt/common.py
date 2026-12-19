@@ -87,7 +87,7 @@ def fresh_output(out: Path, source: Path) -> Path:
     home = Path.home().resolve()
     if out == Path("/") or out == home or len(out.parts) < 3:
         raise AppError(f"拒绝使用输出目录：{out}")
-    if out == source or out in source.parents:
+    if out == source or out in source.parents or source in out.parents:
         raise AppError(f"输出目录 {out} 会覆盖输入 {source}")
     if out.exists():
         if out.is_symlink() or not out.is_dir():

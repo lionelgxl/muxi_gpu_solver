@@ -31,9 +31,8 @@ void print_cardal_banner(void) {
   if (!LOG_V(1))
     return;
   printf("%s\n", CARDAL_RULE);
-  printf("                                 CARDAL v%s\n", CARDAL_VERSION);
-  printf("     A Low-Rank ALM Solver for Large-Scale SDPs with Multi-GPU "
-         "Acceleration\n");
+  printf("                          cluster-partition v%s\n", CARDAL_VERSION);
+  printf("     Communication Partition SDP Engine; Low-Rank ALM\n");
   printf("\n");
   printf("                     Hongpei Li (ishongpeili@gmail.com)\n");
   printf("%s\n", CARDAL_RULE);

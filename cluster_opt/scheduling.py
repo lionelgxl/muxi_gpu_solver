@@ -1,4 +1,4 @@
-"""可拆分工作量的静态调度。调用 PDHCG。"""
+"""可拆分工作量的静态调度，调用cluster-scheduling。"""
 
 from __future__ import annotations
 

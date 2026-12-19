@@ -1582,7 +1582,8 @@ void writeJson(const char *fout, CUPDLPwork *work) {
   fprintf(fptr, "{");
 
   // solver
-  fprintf(fptr, "\"solver\":\"%s\",", "cuPDLP-C");
+  fprintf(fptr, "\"solver\":\"%s\",", "cluster-bandwidth");
+  fprintf(fptr, "\"upstream_solver\":\"cuPDLP-C\",");
 
   // timers
   fprintf(fptr, "\"nIter\":%d,", work->timers->nIter);

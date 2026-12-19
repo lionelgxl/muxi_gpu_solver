@@ -420,7 +420,7 @@ void print_initial_info(const pdhg_parameters_t *params, const qp_problem_t *pro
         printf("%*s\n", padding, text);
     };
 
-    print_centered("PDHCG");
+    print_centered("cluster-scheduling");
     print_centered("A GPU-Accelerated First-Order Solver for Convex QPs");
     print_centered("(c) Hongpei Li, 2026");
     print_centered("Contact: ishongpeili@gmail.com");

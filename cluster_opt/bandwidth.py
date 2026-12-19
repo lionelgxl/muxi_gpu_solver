@@ -1,4 +1,4 @@
-"""单源单汇、可拆分带宽分配。调用 cuPDLP-C 的 plc。"""
+"""单源单汇、可拆分带宽分配，调用cluster-bandwidth。"""
 
 from __future__ import annotations
 

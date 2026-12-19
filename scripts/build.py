@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build/install the retained application engines without old binary fallbacks."""
-import argparse, datetime, hashlib, json, os
+import argparse, datetime, hashlib, json, os, platform, sys
 from pathlib import Path
 import shutil, subprocess
 
@@ -56,7 +56,11 @@ def main():
     digest,files=source_sha()
     manifest={'platform':a.platform,'commit':subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip(),
       'source_sha256':digest,'source_files':files,'binary_sha256':{n:sha(prefix/'bin'/('cluster-'+n)) for n in ['bandwidth','scheduling','partition'] if (prefix/'bin'/('cluster-'+n)).is_file()},
-      'build_type':'Release','architecture':arch,'cuda_compiler':env['CUDACXX'],'commands':commands}
+      'build_type':'Release','architecture':arch,'cuda_compiler':env['CUDACXX'],'commands':commands,
+      'environment':{'python':sys.version,'system':platform.platform(),
+        'cmake':subprocess.check_output([cmake,'--version'],text=True).splitlines()[0],
+        'gcc':subprocess.check_output(['gcc','--version'],text=True).splitlines()[0],
+        'cuda':subprocess.check_output([env['CUDACXX'],'--version'],text=True)}}
     (prefix/'build_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     (logs/'success.json').write_text(json.dumps(manifest,indent=2)+'\n')
     print('Installed:',prefix)

@@ -65,3 +65,5 @@ H100正式运行强制使用Nsight/CUPTI和同一求解进程的UUID/PID核对�
 `archives/` 保存上一批不同算例交付和历史工具链链接，仅供历史追溯，不能作为当前构建入口。旧版本按原分支/提交检出复核。公开发行包排除archives、旧validation日志、构建缓存、临时解和原始runs；使用 `python3 scripts/package_release.py` 生成当前源码与材料包。
 
 [下载H100源码与交付材料包](releases/cluster-resource-communication-opt-h100-20261219.tar.gz)，校验值见 [RELEASE_SHA256SUMS](releases/RELEASE_SHA256SUMS)。解压后从源码构建；专有SDK、驱动和原始运行证据不在包内。
+
+主线已并行发布另一提交上的沐曦修复复验；本分支H100版本与主线的关系见 [并行更新说明](docs/h100-experiment/主线并行更新说明.md)。本分支未覆盖main，集成时须保留主线最新实验记录。

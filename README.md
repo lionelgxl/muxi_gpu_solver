@@ -16,7 +16,7 @@ Python 包名是 `cluster_opt`。上游名称、许可证和本次改造见 `THI
 
 需要 Python 3.10 或更新版本。应用本身没有第三方 Python 包，`requirements.txt` 只说明这一点。三个求解器使用仓库里已经保留的沐曦单卡编译配置，本应用不改写它们的内核。
 
-1. 在沐曦环境中设置工具链，再从干净构建目录编译三个程序。`HPCC_PATH` 指向厂商开发包。`tools/muxi/setup_overlay.sh` 生成 `CUDA_HOME`，其中的 `nvcc` 是本仓库补的包装脚本，设备编译交给 `$HPCC_PATH/tools/cu-bridge`。HiGHS 从 `engines/bandwidth/ThirdParty/HiGHS` 安装，步骤见 `docs/muxi-experiment/部署说明.md`。
+1. 在沐曦环境中设置工具链，再从干净构建目录编译三个程序。`HPCC_PATH` 指向厂商开发包。`tools/muxi/setup_overlay.sh` 生成 `CUDA_HOME`，其中的 `nvcc` 是本仓库补的包装脚本，设备编译交给 `$HPCC_PATH/tools/cu-bridge`。生成目录还要把 `nvvm` 链到本机的 `nvvm/libdevice`，CMake 3.22 用它判断 CUDA 库根目录。HiGHS 从 `engines/bandwidth/ThirdParty/HiGHS` 安装，步骤见 `docs/muxi-experiment/部署说明.md`。
 
    ```bash
    export HPCC_PATH=/opt/hpcc

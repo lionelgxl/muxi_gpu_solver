@@ -13,8 +13,23 @@ if [[ ! -x "$HPCC_PATH/tools/cu-bridge/bin/cucc" ]]; then
   echo "找不到 $HPCC_PATH/tools/cu-bridge/bin/cucc" >&2
   exit 1
 fi
+# CMake 3.22 用 nvvm/libdevice 判断 CUDA 库根目录。HPCC 3.8.2.6 不提供这个目录。
+# 实测覆盖层把它链到本机 CUDA 工具包。设备编译仍然走 cucc。
+nvvm=""
+for candidate in "${CUDA_NVVM:-}" "$HPCC_PATH/nvvm" /usr/local/cuda/nvvm /usr/local/cuda-12.9/nvvm; do
+  if [[ -n "$candidate" && -d "$candidate/libdevice" ]]; then
+    nvvm="$candidate"
+    break
+  fi
+done
+if [[ -z "$nvvm" ]]; then
+  echo "找不到 nvvm/libdevice。CMake 3.22 需要这个目录。可设置 CUDA_NVVM 指向含 libdevice 的 nvvm 目录。" >&2
+  exit 1
+fi
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-mkdir -p "$PREFIX/bin" "$PREFIX/lib64"
+mkdir -p "$PREFIX/bin" "$PREFIX/lib64" "$PREFIX/targets/x86_64-linux"
+PREFIX="$(cd "$PREFIX" && pwd)"
+nvvm="$(cd "$nvvm" && pwd)"
 cp "$ROOT/nvcc" "$PREFIX/bin/nvcc"
 chmod +x "$PREFIX/bin/nvcc"
 ln -sfn "$HPCC_PATH/tools/cu-bridge/include" "$PREFIX/include"
@@ -32,4 +47,8 @@ done
 ln -sfn libcudart.so "$PREFIX/lib64/libcudart.so.11.0"
 ln -sfn libcudart.so "$PREFIX/lib64/libcudart_static.a"
 ln -sfn libcudadevrt.so "$PREFIX/lib64/libcudadevrt.a"
+ln -sfn "$nvvm" "$PREFIX/nvvm"
+ln -sfn "$PREFIX/include" "$PREFIX/targets/x86_64-linux/include"
+ln -sfn "$PREFIX/lib64" "$PREFIX/targets/x86_64-linux/lib"
+printf '11.6\n' > "$PREFIX/version.txt"
 echo "$PREFIX"

@@ -58,6 +58,9 @@ test64/
 [Bb]in/
 [Oo]bj/
 test/
+# src/test 里的 KktCh2 和 DevKkt 是 HiGHS 库源文件，不是可丢弃的测试目录。
+!src/test/
+!src/test/**
 
 # MSTest test Results
 [Tt]est[Rr]esult*/

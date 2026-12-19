@@ -16,6 +16,7 @@ from cluster_opt.common import (
     write_json,
     write_table,
 )
+from cluster_opt.metrics import capture_inputs, stopping_metrics
 from cluster_opt.solvers import command_record, locate_solver, run_solver
 
 PROJECTION_SEED = 20260315
@@ -279,7 +280,7 @@ def solve_sdpa(binary: Path, dat_path: Path, out_dir: Path, time_limit: int) -> 
     summary_path = out_dir / f"{stem}_summary.txt"
     factor_path = out_dir / f"{stem}_primal_factor.txt"
     if not summary_path.is_file():
-        raise AppError(f"CARDAL 没有写下 {summary_path.name}")
+        raise AppError(f"cluster-partition 没有写下 {summary_path.name}")
     solver_summary = parse_kv_text(summary_path.read_text(encoding="utf-8", errors="replace"))
     values = read_number_lines(factor_path)
     ranks = read_number_lines(out_dir / f"{stem}_rank_list.txt")
@@ -319,7 +320,7 @@ def _evaluate(n: int, edges: list[tuple[int, int, float]], solved: dict) -> dict
     if reported is not None:
         limit = max(limit, min(5e-2, 20.0 * abs(reported)))
     if status != "OPTIMAL":
-        raise AppError(f"cardal 的终止状态是 {status or '未知'}，没有可用的松弛解")
+        raise AppError(f"cluster-partition 的终止状态是 {status or '未知'}，没有可用的松弛解")
     if error > limit:
         raise AppError(f"取整前对角或行和残差是 {error}，超过 {limit}")
     weight_sum = sum(weight for _i, _j, weight in edges)
@@ -359,6 +360,8 @@ def four_point_solver_check(binary: Path, out_dir: Path) -> None:
     solved = solve_sdpa(binary, dat_path, out_dir, 60)
     # 覆盖秩推断：四点模型的阶数是 4。
     result = _evaluate(4, edges, solved)
+    stopping_metrics("partition", solved["summary"])
+    write_json(out_dir / "verification.json", result)
     if abs(result["discrete_cross_weight"]) > 1e-6:
         raise AppError(
             f"四点模型取整后的跨组权重是 {result['discrete_cross_weight']}，已知最优等分的割成本是 0"
@@ -371,10 +374,12 @@ def four_point_solver_check(binary: Path, out_dir: Path) -> None:
 def run(source: Path, out: Path) -> dict:
     source = source.expanduser().resolve()
     out = fresh_output(out, source)
+    inputs = capture_inputs(source, out)
     summary = {
+        "input_sha256": inputs,
         "application": "partition",
-        "solver": "CARDAL",
-        "solver_executable_name": "cardal",
+        "solver": "cluster-partition",
+        "solver_executable_name": "cluster-partition",
         "check": "fail",
         "objective_meaning": (
             "relaxation_objective 是等分半定松弛的跨组权重，不含全局最优保证；"
@@ -386,7 +391,7 @@ def run(source: Path, out: Path) -> dict:
     try:
         algebraic_self_check()
         nodes, edges = load_graph(source)
-        binary = locate_solver("cardal")
+        binary = locate_solver("partition")
         four_point_solver_check(binary, out / "model_check")
         summary["four_point_check"] = "pass"
         solver_dir = out / "solver"
@@ -402,6 +407,7 @@ def run(source: Path, out: Path) -> dict:
         summary.update(command_record(solved["meta"]))
         summary["solver_summary"] = solved["summary"]
         result = _evaluate(len(nodes), edges, solved)
+        summary["solver_stopping_metrics"] = stopping_metrics("partition", solved["summary"])
         originals = [node["original_id"] for node in nodes]
         if len(originals) != len(set(map(str, originals))):
             raise AppError("原始节点编号有重复，不能作为分组输出")
@@ -421,12 +427,15 @@ def run(source: Path, out: Path) -> dict:
                 "node_count": len(nodes),
                 "edge_count": len(edges),
                 "rank": result["rank"],
+                **{key:result[key] for key in ["rank_list","factor_length","expected_factor_length","diagonal_error","row_sum_error","constraint_limit","objective_limit"]},
                 "constraint_error": result["constraint_error"],
                 "relaxation_objective": result["relaxation_objective"],
                 "solver_objective": float(solved["summary"].get("Primal Objective Value", "nan")),
                 "objective_gap": result["objective_gap"],
                 "discrete_cross_weight": result["discrete_cross_weight"],
                 "globally_optimal": False,
+                "factor_columns": result["rank"],
+                "objective_constant": sum(w for i,j,w in edges)/2.,
             }
         )
         write_json(out / "summary.json", summary)

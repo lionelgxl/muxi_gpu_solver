@@ -16,6 +16,7 @@ from cluster_opt.common import (
     write_json,
     write_table,
 )
+from cluster_opt.metrics import capture_inputs, stopping_metrics
 from cluster_opt.solvers import command_record, locate_solver, run_solver
 
 
@@ -223,6 +224,8 @@ def write_qps(path: Path, model: dict) -> None:
 def recover(data: dict, model: dict, values: list[float], solver_summary: dict) -> dict:
     if len(values) != len(model["names"]):
         raise AppError(f"解有 {len(values)} 个数，模型有 {len(model['names'])} 个变量")
+    import math
+    if not all(math.isfinite(x) for x in values): raise AppError("调度解含有非有限数值")
     assignment = {}
     utilization = {}
     for name, role, value in zip(model["names"], model["roles"], values):
@@ -291,12 +294,20 @@ def recover(data: dict, model: dict, values: list[float], solver_summary: dict) 
         }
         for item in loads
     ]
+    task_error = max(abs(sum(assignment[(node["id"], task["id"])] for node in data["nodes"]) - 1.) for task in data["tasks"])
+    bound_error = max([0.] + [max(-assignment[(node["id"], task["id"])], assignment[(node["id"], task["id"])] - (0. if data["allowed"] is not None and (node["id"],task["id"]) not in data["allowed"] else 1.)) for node in data["nodes"] for task in data["tasks"]])
+    capacity_error = max([0.] + [max(-item["load"], item["load"]-item["capacity"]) for item in loads])
+    utilization_error = max([0.] + [max(-item["utilization"],item["utilization"]-1.) for item in loads])
+    balance_error = max(abs(item["capacity"] * item["utilization"] - item["load"]) for item in loads)
     return {
+        "task_sum_error": task_error,
+        "fraction_bound_violation": bound_error,
+        "capacity_violation": capacity_error,
+        "utilization_bound_violation": utilization_error,
+        "load_balance_error": balance_error,
         "allocation": allocation,
         "nodes": node_rows,
-        "constraint_error": tol if not loads else max(
-            abs(item["capacity"] * item["utilization"] - item["load"]) for item in loads
-        ),
+        "constraint_error": max(task_error,bound_error,capacity_error,utilization_error,balance_error),
         "tolerance": tol,
         "qps_objective": qps_objective,
         "application_objective": qps_objective + model["constant_omitted"],
@@ -307,10 +318,12 @@ def recover(data: dict, model: dict, values: list[float], solver_summary: dict) 
 def run(source: Path, out: Path) -> dict:
     source = source.expanduser().resolve()
     out = fresh_output(out, source)
+    inputs = capture_inputs(source, out)
     summary = {
+        "input_sha256": inputs,
         "application": "scheduling",
-        "solver": "PDHCG",
-        "solver_executable_name": "pdhcg",
+        "solver": "cluster-scheduling",
+        "solver_executable_name": "cluster-scheduling",
         "check": "fail",
         "objective_meaning": (
             "连续可拆分调度的凸二次目标。solver 目标省略了常数 λū²；"
@@ -333,7 +346,7 @@ def run(source: Path, out: Path) -> dict:
                 ]
             },
         )
-        binary = locate_solver("pdhcg")
+        binary = locate_solver("scheduling")
         log_path = solver_dir / "solver.log"
         _text, meta = run_solver(
             [
@@ -361,7 +374,8 @@ def run(source: Path, out: Path) -> dict:
         summary["status"] = status
         summary["solver_summary"] = solver_summary
         if status != "OPTIMAL":
-            raise AppError(f"pdhcg 的终止状态是 {status or '未知'}，没有可用的最优解")
+            raise AppError(f"cluster-scheduling 的终止状态是 {status or '未知'}，没有可用的最优解")
+        summary["solver_stopping_metrics"] = stopping_metrics("scheduling", solver_summary)
         values = read_number_lines(solution_path)
         recovered = recover(data, model, values, solver_summary)
         write_table(
@@ -386,6 +400,7 @@ def run(source: Path, out: Path) -> dict:
                 "application_objective": recovered["application_objective"],
                 "objective_gap": recovered["objective_gap"],
                 "constraint_error": recovered["constraint_error"],
+                **{key:recovered[key] for key in ["task_sum_error","fraction_bound_violation","capacity_violation","utilization_bound_violation","load_balance_error"]},
                 "tolerance": recovered["tolerance"],
                 "schedule_kind": "continuous_splittable",
             }

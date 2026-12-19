@@ -1,7 +1,7 @@
 #include "mps_lp.h"
 
 void print_script_usage() {
-  printf("Test Script User Parameters:\n");
+  printf("cluster-bandwidth: Network Bandwidth Allocation Parameters:\n");
   printf("\n");
 
   printf("  -h: print this helper\n");

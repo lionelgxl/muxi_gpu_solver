@@ -1,0 +1,38 @@
+{
+  "version": "canonical-apps-h100-v2",
+  "platforms": [
+    "h100",
+    "muxi"
+  ],
+  "timing_is_acceptance": false,
+  "bandwidth": {
+    "solver_relative_primal_limit": 1e-06,
+    "solver_relative_dual_limit": 1e-08,
+    "solver_relative_gap_limit": 1e-08
+  },
+  "scheduling": {
+    "solver_relative_primal_limit": 1e-06,
+    "solver_relative_dual_limit": 1e-06,
+    "solver_relative_gap_limit": 1e-06
+  },
+  "partition": {
+    "solver_relative_primal_limit": 0.0001,
+    "solver_relative_dual_limit": 0.0001,
+    "solver_relative_gap_limit": 0.0001,
+    "factor_length_exact": true
+  },
+  "application_tolerance": "max(1e-5,min(1e-2,max(10*abs(reported_primal_residual),1e-6*scale)))",
+  "partition_constraint_tolerance": "max(1e-2,min(5e-2,20*abs(reported_primal_residual)))",
+  "partition_objective_consistency_tolerance": "max(1e-2,sum_edge_weights*max(measured_constraint_error,1e-6)); only applied after exact factor length/rank checks",
+  "input_sha256": {
+    "examples/bandwidth/case.json": "8614e09eca7ecef4696e6203a28bd5f549838a1b014fe825ac068fb040270e62",
+    "examples/bandwidth/links.csv": "861b04dd127d27bf3e103220ed31cb16d745242cd6852b11fa489cd6c5c17d06",
+    "examples/scheduling/case.json": "d908b5256ef4d4f8443b15eaabec2fd1f3e8dcfffc06bf553e3d7c33cc708318",
+    "examples/scheduling/costs.csv": "8446a07b9555920ce7dde585143ac8740fb61aec38bacbf51184f43813666ae2",
+    "examples/scheduling/nodes.csv": "ec8330c995bf590fea4293aa5528e16f2868b8327ab0680718732112376f5087",
+    "examples/scheduling/tasks.csv": "0cc846663d4220cd5a4153930a71b3a4fa0661fecf2b772d7f1e306bff055be5",
+    "examples/partition/case.json": "e6f280ff1ef11245cecf612ab1c71711e7bd010676cb7e512b6460dbb437d963",
+    "examples/partition/edges.csv": "cd957852012744defbec2bb5c01845a08d4a2acbcbe63bc6f4c8517cba20b5f5",
+    "examples/partition/nodes.csv": "9a1f6f26769b3fdac751a6476627e39fd6940c3285131ae3f3df930d0f61c733"
+  }
+}

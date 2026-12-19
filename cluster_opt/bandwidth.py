@@ -15,6 +15,7 @@ from cluster_opt.common import (
     write_json,
     write_table,
 )
+from cluster_opt.metrics import capture_inputs, stopping_metrics
 from cluster_opt.solvers import command_record, locate_solver, run_solver
 
 
@@ -216,6 +217,8 @@ def recover(case: dict, edges: list[dict], model: dict, values: list[float], sum
             f"解的变量个数是 {len(values)}，模型写出了 {len(model['names'])} 个。"
             "不能把这个向量按链路编号解释。"
         )
+    import math
+    if not all(math.isfinite(x) for x in values): raise AppError("流量解含有非有限数值")
     throughput = values[0]
     raw = values[1:]
     scale = max([abs(throughput), case.get("published_max_flow") or 0.0] + [edge["capacity"] for edge in edges] + [1.0])
@@ -289,6 +292,7 @@ def recover(case: dict, edges: list[dict], model: dict, values: list[float], sum
         "rows": rows,
         "throughput": throughput,
         "constraint_error": max_balance,
+        "capacity_violation": max([0.] + [max(-v, v-e["capacity"]) for e,v in zip(edges,raw)]),
         "tolerance": tol,
         "published_gap": published_gap,
         "solve_path": solve_path,
@@ -300,10 +304,12 @@ def recover(case: dict, edges: list[dict], model: dict, values: list[float], sum
 def run(source: Path, out: Path) -> dict:
     source = source.expanduser().resolve()
     out = fresh_output(out, source)
+    inputs = capture_inputs(source, out)
     summary = {
+        "input_sha256": inputs,
         "application": "bandwidth",
-        "solver": "cuPDLP-C",
-        "solver_executable_name": "plc",
+        "solver": "cluster-bandwidth",
+        "solver_executable_name": "cluster-bandwidth",
         "check": "fail",
         "objective_meaning": "最大化单源单汇可拆分吞吐量 F。求解器最小化 -F。flow 是消去环流后的有效分配，raw_flow 是校验用的原始解。",
     }
@@ -325,7 +331,7 @@ def run(source: Path, out: Path) -> dict:
                 "dropped_conservation_node": case["sink"],
             },
         )
-        plc = locate_solver("plc")
+        plc = locate_solver("bandwidth")
         summary_path = solver_dir / "summary.json"
         solution_path = solver_dir / "solution.json"
         log_path = solver_dir / "solver.log"
@@ -357,18 +363,22 @@ def run(source: Path, out: Path) -> dict:
         )
         summary.update(command_record(meta))
         if not solution_path.is_file() or not summary_path.is_file():
-            raise AppError("plc 没有同时写下 summary.json 和 solution.json")
+            raise AppError("cluster-bandwidth 没有同时写下 summary.json 和 solution.json")
         solver_summary = json.loads(summary_path.read_text(encoding="utf-8"))
         solution = json.loads(solution_path.read_text(encoding="utf-8"))
         status = str(solver_summary.get("terminationCode", ""))
         summary["status"] = status
         summary["solver_summary"] = {
             key: solver_summary.get(key)
-            for key in ("terminationCode", "dPrimalFeas", "dDualFeas", "dDualityGap", "dPrimalObj", "dDualObj")
+            for key in ("terminationCode", "terminationIterate", "dSolvingTime", "dPrimalFeas", "dDualFeas", "dDualityGap", "dPrimalObj", "dDualObj", "dPrimalObjAverage", "dDualObjAverage", "dDualityGapAverage", "dRelPrimalFeas", "dRelDualFeas", "dRelDualityGap")
             if key in solver_summary
         }
         if status != "OPTIMAL":
-            raise AppError(f"plc 的终止状态是 {status or '未知'}，没有可用的最优解")
+            raise AppError(f"cluster-bandwidth 的终止状态是 {status or '未知'}，没有可用的最优解")
+        summary["solver_stopping_metrics"] = stopping_metrics("bandwidth", solver_summary)
+        selected_suffix = "Average" if "AVERAGE" in str(solver_summary.get("terminationIterate", "")).upper() else ""
+        summary["absolute_duality_gap"] = abs(float(solver_summary["dDualityGap" + selected_suffix]))
+        summary["selected_termination_iterate"] = solver_summary.get("terminationIterate")
         log = log_path.read_text(encoding="utf-8", errors="replace")
         recovered = recover(case, edges, model, solution["col_value"], solver_summary, log)
         write_table(
@@ -385,15 +395,18 @@ def run(source: Path, out: Path) -> dict:
                 "sink": case["sink"],
                 "throughput": recovered["throughput"],
                 "constraint_error": recovered["constraint_error"],
+                "capacity_violation": recovered["capacity_violation"],
+                "application_check": "pass",
+                "gpu_kernel_executed": meta.get("gpu_kernel_executed", False),
                 "tolerance": recovered["tolerance"],
                 "published_max_flow": case.get("published_max_flow"),
                 "published_gap": recovered["published_gap"],
                 "solve_path": recovered["solve_path"],
-                "gpu_kernel_executed": recovered["gpu_kernel_executed"],
+                "gpu_kernel_executed": meta.get("gpu_kernel_executed", False),
                 "zero_capacity_edges": recovered["zero_capacity_edges"],
             }
         )
-        if not recovered["gpu_kernel_executed"]:
+        if not summary["gpu_kernel_executed"]:
             summary["gpu_note"] = "本次没有进入 cuPDLP 主迭代。不能据此认定 GPU 内核已执行。"
         write_json(out / "summary.json", summary)
         print(

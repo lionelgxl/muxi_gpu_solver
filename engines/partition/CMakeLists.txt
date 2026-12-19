@@ -206,6 +206,7 @@ endif()
 
 if(CARDAL_BUILD_CLI AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/cli.c")
     add_executable(cardal src/cli.c)
+    set_target_properties(cardal PROPERTIES OUTPUT_NAME "cluster-partition")
     target_compile_definitions(cardal PRIVATE
         CARDAL_VERSION="${PROJECT_VERSION}"
     )

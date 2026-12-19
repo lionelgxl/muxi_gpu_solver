@@ -20,3 +20,7 @@ __pycache__/
 /delivery/evidence/checker_tests.txt
 /delivery/evidence/delivery_audit.json
 /delivery/packages/内部*
+
+/install/
+/artifacts/
+cluster_opt.json

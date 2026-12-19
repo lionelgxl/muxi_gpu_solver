@@ -1,0 +1,5 @@
+{
+  "bandwidth": "install/h100/bin/cluster-bandwidth",
+  "scheduling": "install/h100/bin/cluster-scheduling",
+  "partition": "install/h100/bin/cluster-partition"
+}

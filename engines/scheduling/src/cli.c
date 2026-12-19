@@ -153,6 +153,7 @@ void save_solver_summary(const pdhcg_result_t *result, const char *output_dir, c
 
 void print_usage(const char *prog_name)
 {
+    fprintf(stderr, "cluster-scheduling: Resource Allocation Engine\n");
     fprintf(stderr, "Usage: %s [OPTIONS] <problem_file> <output_dir>\n\n", prog_name);
 
     fprintf(stderr, "Arguments:\n");

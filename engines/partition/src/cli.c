@@ -196,27 +196,27 @@ static void save_solver_summary(const sdp_result_t *result,
   fprintf(outfile, "Termination Reason: %s\n",
           termination_reason_to_string(result->termination_reason));
 
-  fprintf(outfile, "Runtime (sec): %e\n", result->cumulative_time_sec);
+  fprintf(outfile, "Runtime (sec): %.17g\n", result->cumulative_time_sec);
   if (result->rescaling_time_sec > 0.0)
-    fprintf(outfile, "Rescaling Time (sec): %e\n", result->rescaling_time_sec);
+    fprintf(outfile, "Rescaling Time (sec): %.17g\n", result->rescaling_time_sec);
 
   fprintf(outfile, "Iterations Count: %d\n", result->total_count);
   fprintf(outfile, "Inner Iterations Count: %d\n", result->total_inner_count);
 
-  fprintf(outfile, "Primal Objective Value: %e\n",
+  fprintf(outfile, "Primal Objective Value: %.17g\n",
           result->primal_objective_value);
-  fprintf(outfile, "Dual Objective Value: %e\n", result->dual_objective_value);
+  fprintf(outfile, "Dual Objective Value: %.17g\n", result->dual_objective_value);
 
-  fprintf(outfile, "Absolute Primal Residual: %e\n",
+  fprintf(outfile, "Absolute Primal Residual: %.17g\n",
           result->absolute_primal_residual);
-  fprintf(outfile, "Relative Primal Residual: %e\n",
+  fprintf(outfile, "Relative Primal Residual: %.17g\n",
           result->relative_primal_residual);
-  fprintf(outfile, "Absolute Dual Residual: %e\n",
+  fprintf(outfile, "Absolute Dual Residual: %.17g\n",
           result->absolute_dual_residual);
-  fprintf(outfile, "Relative Dual Residual: %e\n",
+  fprintf(outfile, "Relative Dual Residual: %.17g\n",
           result->relative_dual_residual);
-  fprintf(outfile, "Absolute Objective Gap: %e\n", result->objective_gap);
-  fprintf(outfile, "Relative Objective Gap: %e\n",
+  fprintf(outfile, "Absolute Objective Gap: %.17g\n", result->objective_gap);
+  fprintf(outfile, "Relative Objective Gap: %.17g\n",
           result->relative_objective_gap);
 
   fprintf(outfile, "Rows (Constraints): %d\n", result->num_constraints);
@@ -265,8 +265,8 @@ void print_usage(const char *prog_name) {
       "==============================================================="
       "=================";
   printf("%s\n", rule80);
-  printf("                              CARDAL v%s\n", CARDAL_VERSION);
-  printf("     A Low-Rank ALM Solver for Large-Scale SDPs with Multi-GPU "
+  printf("                              cluster-partition v%s\n", CARDAL_VERSION);
+  printf("     Communication Partition SDP Engine; Low-Rank ALM "
          "Acceleration\n");
   printf("\n");
   printf("                     Hongpei Li (ishongpeili@gmail.com)\n");

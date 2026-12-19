@@ -52,10 +52,12 @@ endif()
 #############################################
 # cuPDLP-C binary using HiGHS as parsers
 #############################################
+set_target_properties(wrapper_lp wrapper_highs PROPERTIES INSTALL_RPATH "$ORIGIN")
 add_executable(plc 
         ${HiGHS_HEADER_FILES}
         mps_highs.c
 )
+set_target_properties(plc PROPERTIES OUTPUT_NAME "cluster-bandwidth")
 target_include_directories(
         plc PRIVATE
         ${HiGHS_INCLUDE_DIR}
@@ -78,13 +80,13 @@ endif ()
 if (${CUDA_LIBRARY-NOTFOUND})
     add_custom_target(
             deploy
-            COMMAND mv "${CMAKE_BINARY_DIR}/bin/plc" "${CMAKE_BINARY_DIR}/bin/plccpu"
+            COMMAND mv "${CMAKE_BINARY_DIR}/bin/cluster-bandwidth" "${CMAKE_BINARY_DIR}/bin/cluster-bandwidthcpu"
             DEPENDS plc plc
     )
 else()
     add_custom_target(
             deploy
-            COMMAND mv "${CMAKE_BINARY_DIR}/bin/plc" "${CMAKE_BINARY_DIR}/bin/plcgpu"
+            COMMAND mv "${CMAKE_BINARY_DIR}/bin/cluster-bandwidth" "${CMAKE_BINARY_DIR}/bin/cluster-bandwidthgpu"
             DEPENDS plc plc
     )
 endif ()

@@ -1,0 +1,40 @@
+{
+  "relaxation_objective": 3.2432554925504675,
+  "groups": [
+    [
+      0,
+      1,
+      2,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  ],
+  "cross_group_communication_weight": 12.0,
+  "rounding_seed": 20261217,
+  "rounding_trials": 128,
+  "rank": 7,
+  "dual_objective": 3.2432554932090385,
+  "dual_convention": "standard dual y is minus the native CARDAL ALM multiplier",
+  "note": "candidate grouping; no global optimality claim for the discrete solution"
+}

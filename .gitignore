@@ -8,3 +8,15 @@ runs/
 examples/partition/cache/
 __pycache__/
 *.pyc
+
+# H100 delivery: environments and internal runtime evidence stay local.
+/.venv*/
+/delivery/evidence/build-*/
+/delivery/evidence/runs/
+/delivery/evidence/gpu_queue/
+/delivery/evidence/execution_sources/
+/delivery/evidence/release_source_snapshot.json
+/delivery/evidence/checker_tests.json
+/delivery/evidence/checker_tests.txt
+/delivery/evidence/delivery_audit.json
+/delivery/packages/内部*

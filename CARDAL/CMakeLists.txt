@@ -25,6 +25,16 @@ endif()
 find_package(CUDAToolkit REQUIRED)
 find_package(ZLIB REQUIRED)
 
+include(CheckCXXSymbolExists)
+set(CMAKE_REQUIRED_INCLUDES ${CUDAToolkit_INCLUDE_DIRS})
+set(CMAKE_REQUIRED_LIBRARIES CUDA::cusparse)
+check_cxx_symbol_exists(cusparseSpMV_preprocess "cusparse.h" CARDAL_HAS_SPMV_PREPROCESS)
+unset(CMAKE_REQUIRED_INCLUDES)
+unset(CMAKE_REQUIRED_LIBRARIES)
+if(CARDAL_HAS_SPMV_PREPROCESS)
+    add_compile_definitions(CARDAL_HAS_SPMV_PREPROCESS=1)
+endif()
+
 set(CUDA_LIBS 
     CUDA::cudart 
     CUDA::cublas 

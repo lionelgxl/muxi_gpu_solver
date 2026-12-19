@@ -1,0 +1,10 @@
+{
+  "file": "项目交付材料_20261219.zip",
+  "bytes": 490171,
+  "sha256": "a32aa932eed9f6496a0334170d8e55f8b43633e2be80a843a8111d287ba869d2",
+  "files": 65,
+  "branch": "delivery/h100-materials-20261219",
+  "h100_passed": 3,
+  "same_case_dual_platform_complete": false,
+  "raw_runtime_evidence_bundled": false
+}

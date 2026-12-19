@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-19",
+  "base_commit": "cccc12469430dd916431bbbc07b50ba9499fe7cc",
+  "clean_clone_h100_build": {
+    "pass": true,
+    "components": [
+      "cuPDLP-C",
+      "PDHCG",
+      "CARDAL",
+      "device_identity_observer"
+    ],
+    "cuda": "12.2.91",
+    "gcc": "11.4",
+    "cmake": "4.5.1",
+    "compute_architecture": "90",
+    "runtime_rerun_in_this_clone": false
+  },
+  "test_watch_gpu": {
+    "run": 8,
+    "passed": 8,
+    "skipped": 0
+  },
+  "test_delivery": {
+    "run": 9,
+    "passed": 4,
+    "skipped": 5,
+    "skip_reason": "Original raw GPU outputs are internally archived, not published"
+  },
+  "previous_h100_runtime": {
+    "date": "2026-12-19",
+    "physical_gpu": 3,
+    "applications_passed": 3,
+    "internal_raw_audit_passed": true
+  },
+  "same_case_dual_platform_complete": false
+}

@@ -1,0 +1,113 @@
+{
+  "application": "qp",
+  "platform": "H100",
+  "case_id": "allocation-12x4-v1",
+  "status": "OPTIMAL",
+  "pass": true,
+  "solver_seconds": 0.1077876,
+  "process_wall_seconds": 11.431813618168235,
+  "timing_note": "Instrumented solve; process wall time also includes profiling finalization. No performance acceptance claim.",
+  "objective": -0.7943547203725025,
+  "metrics": {
+    "absolute_feasibility": {
+      "value": 2.1037000008661266e-07,
+      "limit": 1e-05
+    },
+    "relative_objective_error": {
+      "value": 2.9080360513416044e-15,
+      "limit": 1e-06
+    },
+    "stationarity_inf": {
+      "value": 1.1741765490458356e-08,
+      "limit": 1e-05
+    },
+    "reported_relative_dual_residual": {
+      "value": 1.3283e-09,
+      "limit": 1e-06
+    },
+    "reported_relative_gap": {
+      "value": 3.191695e-09,
+      "limit": 1e-06
+    }
+  },
+  "checks": {
+    "solver_exit_zero": true,
+    "actual_gpu_execution": true,
+    "input_hashes_match": true,
+    "binary_unchanged": true,
+    "finite_solution": true,
+    "absolute_feasibility": true,
+    "relative_objective_error": true,
+    "stationarity_inf": true,
+    "reported_relative_dual_residual": true,
+    "reported_relative_gap": true,
+    "optimal_termination": true,
+    "nonnegative_finite_solver_seconds": true,
+    "fresh_solution": true
+  },
+  "device_name": "NVIDIA H100 80GB HBM3",
+  "physical_gpu_index": 3,
+  "gpu_uuid_sha256": "31ddbf97314ba5f22164d61ee41cc4bb85e41858d2df8b2d60e4c3df446e2a24",
+  "gpu_kernel_count": 17543,
+  "top_kernels": [
+    {
+      "name": "reduce_1Block_kernel",
+      "count": 2736
+    },
+    {
+      "name": "dot_kernel",
+      "count": 2736
+    },
+    {
+      "name": "csrmv_v3_partition_kernel",
+      "count": 1891
+    },
+    {
+      "name": "csrmv_v3_kernel",
+      "count": 1891
+    },
+    {
+      "name": "scalar_sqrt_copy_kernel",
+      "count": 1342
+    },
+    {
+      "name": "element_wise_mul_kernel",
+      "count": 1342
+    },
+    {
+      "name": "primal_bb_update_gradient_kernel",
+      "count": 1192
+    },
+    {
+      "name": "primal_bb_update_direction_kernel_precond",
+      "count": 1192
+    },
+    {
+      "name": "compute_bb_alpha_M_kernel",
+      "count": 1192
+    },
+    {
+      "name": "nrm2_kernel",
+      "count": 660
+    },
+    {
+      "name": "axpy_kernel_val",
+      "count": 365
+    },
+    {
+      "name": "scal_kernel_val",
+      "count": 231
+    }
+  ],
+  "recorded_at_shanghai": "2026-12-19T07:33:54.304007+08:00",
+  "finished_at_shanghai": "2026-12-19T07:34:07.211179+08:00",
+  "input_sha256": {
+    "allocation.json": "4a31aabec1870abfffcd8d8587666fd9203f30ce1bdf007bf3df35d411d22ae9",
+    "allocation.qps": "cdbaf3311fc235aa23758ad020c60d10cb020adcd9fb101ad9a5c17f6d6f93d4"
+  },
+  "binary_sha256": "62c87b17f2ca74e2e672e52d1f5eac9aac08f4bfb8bc286516554938028db508",
+  "execution_snapshot_id": "6dfa12648ed73d542246a701d9381b0b980144454852bbb2b10e29492a0144a6",
+  "raw_evidence_audited_before_publication": true,
+  "raw_record_relative_path": "delivery/evidence/gpu_queue/h100-recheck-20261219/runs/qp-attempt-1/h100-qp-gpu3-74u9ea2s",
+  "evidence_scope": "Published summary; original device/PID mapping and raw profiler traces remain in the internal archive."
+}

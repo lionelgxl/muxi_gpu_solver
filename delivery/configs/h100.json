@@ -1,0 +1,7 @@
+{
+  "platform": "h100",
+  "cuda_home": "/usr/local/cuda",
+  "cuda_architectures": "90",
+  "cmake": "cmake",
+  "validation_status": "pending_execution"
+}

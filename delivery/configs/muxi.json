@@ -1,0 +1,8 @@
+{
+  "platform": "muxi",
+  "maca_home": "/opt/maca",
+  "bridge_home": "/opt/maca/tools/cu-bridge",
+  "cmake": "/opt/maca/tools/cu-bridge/tools/cmake_maca",
+  "validation_status": "unverified_no_local_hardware",
+  "note": "cu-bridge integration candidate; must compile and run on real MetaX hardware before acceptance. No NVIDIA fallback."
+}

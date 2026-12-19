@@ -86,6 +86,16 @@ cmake_dependent_option(PDHCG_BUILD_TESTS "Build the PDHCG test suite" OFF
 find_package(CUDAToolkit REQUIRED)
 find_package(ZLIB REQUIRED)
 
+include(CheckCXXSymbolExists)
+set(CMAKE_REQUIRED_INCLUDES ${CUDAToolkit_INCLUDE_DIRS})
+set(CMAKE_REQUIRED_LIBRARIES CUDA::cusparse)
+check_cxx_symbol_exists(cusparseSpMV_preprocess "cusparse.h" PDHCG_HAS_SPMV_PREPROCESS)
+unset(CMAKE_REQUIRED_INCLUDES)
+unset(CMAKE_REQUIRED_LIBRARIES)
+if(PDHCG_HAS_SPMV_PREPROCESS)
+    add_compile_definitions(PDHCG_HAS_SPMV_PREPROCESS=1)
+endif()
+
 if (PDHCG_BUILD_PYTHON)
     # Dependencies required only for Python bindings
     find_package(pybind11 CONFIG REQUIRED)
@@ -147,6 +157,7 @@ file(GLOB CU_SOURCES
 
 # Exclude cli.c from library builds
 list(REMOVE_ITEM C_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/src/cli.c")
+list(REMOVE_ITEM C_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/src/cusolver_dn_stub.c")
 
 # Set common include directories for the core libraries
 set(CORE_INCLUDE_DIRS

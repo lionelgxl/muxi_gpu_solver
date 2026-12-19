@@ -1,0 +1,130 @@
+{
+  "application": "sdp",
+  "platform": "H100",
+  "case_id": "partition-ring24-v1",
+  "status": "OPTIMAL",
+  "pass": true,
+  "solver_seconds": 0.45631,
+  "process_wall_seconds": 11.278622418642044,
+  "timing_note": "Instrumented solve; process wall time also includes profiling finalization. No performance acceptance claim.",
+  "objective": 3.2432554925504675,
+  "metrics": {
+    "diagonal_error": {
+      "value": 3.405696835656613e-08,
+      "limit": 1e-05
+    },
+    "balance_error": {
+      "value": 1.4883852064291778e-09,
+      "limit": 1e-05
+    },
+    "psd_violation": {
+      "value": 1.551205094019438e-15,
+      "limit": 1e-05
+    },
+    "relative_objective_error": {
+      "value": 3.7934426399061054e-11,
+      "limit": 1e-06
+    },
+    "dual_psd_violation": {
+      "value": 1.4656191880872126e-07,
+      "limit": 1e-05
+    },
+    "relative_certificate_gap": {
+      "value": 8.7967676369413e-11,
+      "limit": 1e-06
+    },
+    "reported_relative_dual_residual": {
+      "value": 0.0,
+      "limit": 1e-06
+    },
+    "reported_relative_gap": {
+      "value": 8.796756e-11,
+      "limit": 1e-06
+    }
+  },
+  "checks": {
+    "solver_exit_zero": true,
+    "actual_gpu_execution": true,
+    "input_hashes_match": true,
+    "binary_unchanged": true,
+    "finite_solution": true,
+    "diagonal_error": true,
+    "balance_error": true,
+    "psd_violation": true,
+    "relative_objective_error": true,
+    "dual_psd_violation": true,
+    "relative_certificate_gap": true,
+    "partition_coverage": true,
+    "balanced_groups": true,
+    "reported_relative_dual_residual": true,
+    "reported_relative_gap": true,
+    "optimal_termination": true,
+    "nonnegative_finite_solver_seconds": true,
+    "fresh_solution": true
+  },
+  "device_name": "NVIDIA H100 80GB HBM3",
+  "physical_gpu_index": 3,
+  "gpu_uuid_sha256": "31ddbf97314ba5f22164d61ee41cc4bb85e41858d2df8b2d60e4c3df446e2a24",
+  "gpu_kernel_count": 33361,
+  "top_kernels": [
+    {
+      "name": "reduce_1Block_kernel",
+      "count": 6614
+    },
+    {
+      "name": "dot_kernel",
+      "count": 6614
+    },
+    {
+      "name": "axpy_kernel_val",
+      "count": 6318
+    },
+    {
+      "name": "nrm2_kernel",
+      "count": 2618
+    },
+    {
+      "name": "copy_kernel",
+      "count": 1708
+    },
+    {
+      "name": "csrmv_v3_partition_kernel",
+      "count": 1658
+    },
+    {
+      "name": "csrmv_v3_kernel",
+      "count": 1658
+    },
+    {
+      "name": "sddmm_ker",
+      "count": 1252
+    },
+    {
+      "name": "load_balancing_kernel",
+      "count": 879
+    },
+    {
+      "name": "scal_kernel_val",
+      "count": 815
+    },
+    {
+      "name": "scatter_sddmm_to_global_kernel",
+      "count": 737
+    },
+    {
+      "name": "add_Ay_to_S_kernel",
+      "count": 618
+    }
+  ],
+  "recorded_at_shanghai": "2026-12-19T07:34:07.632606+08:00",
+  "finished_at_shanghai": "2026-12-19T07:34:20.538097+08:00",
+  "input_sha256": {
+    "partition.json": "1a076e429586eb88b6ad9adc75f23d62e24a15472fe755d475cfa45f74191a67",
+    "partition.dat-s": "ccd7897bcfbefc9d09dc4dcc8f28cd786b58ddf9ebef17adf56e4966769c1232"
+  },
+  "binary_sha256": "8b83fa889f1e6231c606dfc45a8f14c3a3109edb389fcd0cd7efa313582ff259",
+  "execution_snapshot_id": "6dfa12648ed73d542246a701d9381b0b980144454852bbb2b10e29492a0144a6",
+  "raw_evidence_audited_before_publication": true,
+  "raw_record_relative_path": "delivery/evidence/gpu_queue/h100-recheck-20261219/runs/sdp-attempt-1/h100-sdp-gpu3-7xgijosy",
+  "evidence_scope": "Published summary; original device/PID mapping and raw profiler traces remain in the internal archive."
+}

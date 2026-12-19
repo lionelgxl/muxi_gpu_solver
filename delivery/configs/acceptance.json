@@ -1,0 +1,9 @@
+{
+  "version": "application-acceptance-v1",
+  "status": "project execution baseline fixed before GPU runs; external acceptance pending confirmation",
+  "lp": {"absolute_feasibility": 0.00001, "relative_objective_error": 0.000001, "stationarity_inf": 0.00001, "relative_certificate_gap": 0.000001, "reported_relative_dual_residual": 0.000001, "reported_relative_gap": 0.000001},
+  "qp": {"absolute_feasibility": 0.00001, "relative_objective_error": 0.000001, "stationarity_inf": 0.00001, "reported_relative_dual_residual": 0.000001, "reported_relative_gap": 0.000001},
+  "sdp": {"diagonal_error": 0.00001, "balance_error": 0.00001, "psd_violation": 0.00001, "dual_psd_violation": 0.00001, "relative_certificate_gap": 0.000001, "relative_objective_error": 0.000001, "reported_relative_dual_residual": 0.000001, "reported_relative_gap": 0.000001},
+  "common": {"termination": "OPTIMAL", "solver_exit_code": 0, "all_numbers_finite": true, "fresh_output": true, "input_hash_match": true, "actual_device_match": true, "gpu_kernel_evidence_required": true},
+  "timing": "solver-reported solve phase seconds and separate process wall seconds; timing is informational, not an acceptance threshold"
+}

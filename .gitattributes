@@ -1,0 +1,7 @@
+# Preserve the bytes covered by published SHA-256 manifests on every platform.
+delivery/** -text whitespace=cr-at-eol
+# These two existing component files use CRLF in the tested source snapshot.
+cuPDLP-C/CMakeLists.txt -text whitespace=cr-at-eol
+cuPDLP-C/FindCUDAConf.cmake -text whitespace=cr-at-eol
+*.docx binary
+*.zip binary

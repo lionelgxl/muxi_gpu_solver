@@ -103,6 +103,7 @@ static void pdhcg_spmv_prepare(cusparseHandle_t sparse_handle,
 #else
     (void)descr;
     (void)plan;
+#if defined(PDHCG_HAS_SPMV_PREPROCESS)
     CUSPARSE_CHECK(cusparseSpMV_preprocess(sparse_handle,
                                            CUSPARSE_OPERATION_NON_TRANSPOSE,
                                            &HOST_ONE,
@@ -113,6 +114,9 @@ static void pdhcg_spmv_prepare(cusparseHandle_t sparse_handle,
                                            CUDA_R_64F,
                                            CUSPARSE_SPMV_CSR_ALG2,
                                            buffer));
+#else
+    (void)sparse_handle; (void)mat; (void)vec_x; (void)vec_y; (void)buffer;
+#endif
 #endif
 }
 

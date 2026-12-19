@@ -1,0 +1,15 @@
+{
+  "prepared_on": "2026-12-19",
+  "base_commit": "cccc12469430dd916431bbbc07b50ba9499fe7cc",
+  "branch": "delivery/h100-materials-20261219",
+  "h100_applications_passed": [
+    "lp",
+    "qp",
+    "sdp"
+  ],
+  "matched_dual_platform_combinations_passed": 3,
+  "matched_dual_platform_combinations_total": 6,
+  "existing_metax_records": "docs/muxi-experiment/ (different inputs and model versions; not combined into 6/6)",
+  "raw_evidence_policy": "Retained internally; per-file hashes and audited summaries published",
+  "algorithm_research_submission": false
+}

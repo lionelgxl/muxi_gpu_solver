@@ -359,15 +359,15 @@ initialize_solver_state(const compressed_sdp_problem_t *sdp_problem,
       state->matAt, state->vec_dual_sol, &HOST_ZERO, state->vec_dual_prod,
       CUDA_R_64F, CUSPARSE_SPMV_CSR_ALG2, &dual_spmv_buffer_size));
   CUDA_CHECK(cudaMalloc(&state->primal_spmv_buffer, primal_spmv_buffer_size));
-  CUDA_CHECK(cudaMalloc(&state->dual_spmv_buffer, dual_spmv_buffer_size));
-  // cusparseSpMV_preprocess arrived in CUDA 12.4. The MetaX cu-bridge
-  // exposes a CUDA 11.6 surface and does not declare it. SpMV is valid
-  // without this optional preprocess.
-#if CUDART_VERSION >= 12040
+#if defined(CARDAL_HAS_SPMV_PREPROCESS)
   CUSPARSE_CHECK(cusparseSpMV_preprocess(
       state->sparse_handle, CUSPARSE_OPERATION_NON_TRANSPOSE, &HOST_ONE,
       state->matA, state->vec_primal_sol, &HOST_ZERO, state->vec_primal_prod,
       CUDA_R_64F, CUSPARSE_SPMV_CSR_ALG2, state->primal_spmv_buffer));
+#endif
+
+  CUDA_CHECK(cudaMalloc(&state->dual_spmv_buffer, dual_spmv_buffer_size));
+#if defined(CARDAL_HAS_SPMV_PREPROCESS)
   CUSPARSE_CHECK(cusparseSpMV_preprocess(
       state->sparse_handle, CUSPARSE_OPERATION_NON_TRANSPOSE, &HOST_ONE,
       state->matAt, state->vec_dual_sol, &HOST_ZERO, state->vec_dual_prod,

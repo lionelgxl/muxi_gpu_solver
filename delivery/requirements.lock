@@ -1,0 +1,6 @@
+cmake==4.5.1
+lxml==6.2.1
+numpy==2.5.5
+python-docx==1.2.0
+scipy==1.18.1
+typing_extensions==4.16.0

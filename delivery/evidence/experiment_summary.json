@@ -1,0 +1,74 @@
+[
+  {
+    "application": "LP",
+    "platform": "H100",
+    "case_id": "network-layered-26-v1",
+    "solver_status": "OPTIMAL",
+    "solver_seconds": 0.098791,
+    "objective": -73.00000003581437,
+    "application_output": "throughput=73.0000000358 Gbit/s",
+    "metrics_with_thresholds": "{\"absolute_feasibility\": {\"value\": 2.1431292296369975e-09, \"limit\": 1e-05}, \"relative_objective_error\": {\"value\": 4.839779268041713e-10, \"limit\": 1e-06}, \"stationarity_inf\": {\"value\": 9.99727687693198e-15, \"limit\": 1e-05}, \"relative_certificate_gap\": {\"value\": 1.2534959913578275e-10, \"limit\": 1e-06}, \"reported_relative_dual_residual\": {\"value\": 0.0, \"limit\": 1e-06}, \"reported_relative_gap\": {\"value\": 1.2534e-10, \"limit\": 1e-06}}",
+    "conclusion": "PASS",
+    "published_record": "delivery/evidence/published/lp.json"
+  },
+  {
+    "application": "LP",
+    "platform": "MetaX",
+    "case_id": "network-layered-26-v1",
+    "solver_status": "NOT_RUN",
+    "solver_seconds": "",
+    "objective": "",
+    "application_output": "This H100 input has no matched MetaX run",
+    "metrics_with_thresholds": "See delivery/configs/acceptance.json",
+    "conclusion": "PENDING_MATCHED_CASE",
+    "published_record": "docs/muxi-experiment/ contains a DIFFERENT set of input/model versions"
+  },
+  {
+    "application": "QP",
+    "platform": "H100",
+    "case_id": "allocation-12x4-v1",
+    "solver_status": "OPTIMAL",
+    "solver_seconds": 0.1077876,
+    "objective": -0.7943547203725025,
+    "application_output": "node_utilizations=0.4767829684,0.411256397,0.4457748606,0.4909586004",
+    "metrics_with_thresholds": "{\"absolute_feasibility\": {\"value\": 2.1037000008661266e-07, \"limit\": 1e-05}, \"relative_objective_error\": {\"value\": 2.9080360513416044e-15, \"limit\": 1e-06}, \"stationarity_inf\": {\"value\": 1.1741765490458356e-08, \"limit\": 1e-05}, \"reported_relative_dual_residual\": {\"value\": 1.3283e-09, \"limit\": 1e-06}, \"reported_relative_gap\": {\"value\": 3.191695e-09, \"limit\": 1e-06}}",
+    "conclusion": "PASS",
+    "published_record": "delivery/evidence/published/qp.json"
+  },
+  {
+    "application": "QP",
+    "platform": "MetaX",
+    "case_id": "allocation-12x4-v1",
+    "solver_status": "NOT_RUN",
+    "solver_seconds": "",
+    "objective": "",
+    "application_output": "This H100 input has no matched MetaX run",
+    "metrics_with_thresholds": "See delivery/configs/acceptance.json",
+    "conclusion": "PENDING_MATCHED_CASE",
+    "published_record": "docs/muxi-experiment/ contains a DIFFERENT set of input/model versions"
+  },
+  {
+    "application": "SDP",
+    "platform": "H100",
+    "case_id": "partition-ring24-v1",
+    "solver_status": "OPTIMAL",
+    "solver_seconds": 0.45631,
+    "objective": 3.2432554925504675,
+    "application_output": "relaxation=3.24325549255; group_sizes=12+12; cut_weight=12.0",
+    "metrics_with_thresholds": "{\"diagonal_error\": {\"value\": 3.405696835656613e-08, \"limit\": 1e-05}, \"balance_error\": {\"value\": 1.4883852064291778e-09, \"limit\": 1e-05}, \"psd_violation\": {\"value\": 1.551205094019438e-15, \"limit\": 1e-05}, \"relative_objective_error\": {\"value\": 3.7934426399061054e-11, \"limit\": 1e-06}, \"dual_psd_violation\": {\"value\": 1.4656191880872126e-07, \"limit\": 1e-05}, \"relative_certificate_gap\": {\"value\": 8.7967676369413e-11, \"limit\": 1e-06}, \"reported_relative_dual_residual\": {\"value\": 0.0, \"limit\": 1e-06}, \"reported_relative_gap\": {\"value\": 8.796756e-11, \"limit\": 1e-06}}",
+    "conclusion": "PASS",
+    "published_record": "delivery/evidence/published/sdp.json"
+  },
+  {
+    "application": "SDP",
+    "platform": "MetaX",
+    "case_id": "partition-ring24-v1",
+    "solver_status": "NOT_RUN",
+    "solver_seconds": "",
+    "objective": "",
+    "application_output": "This H100 input has no matched MetaX run",
+    "metrics_with_thresholds": "See delivery/configs/acceptance.json",
+    "conclusion": "PENDING_MATCHED_CASE",
+    "published_record": "docs/muxi-experiment/ contains a DIFFERENT set of input/model versions"
+  }
+]

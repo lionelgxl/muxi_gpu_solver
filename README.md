@@ -110,10 +110,15 @@ cuPDLP-C 在日志中打印 `Cuda device 0: ...` 时，设备名对应当前 `CU
 
 ## 沐曦实验记录
 
-沐曦三组的测试方案、测试报告和汇总表在 `docs/muxi-experiment/`。表里的 H100 三行仍是待运行。原始求解日志和解文件在本机 `runs/`，已忽略，不进入仓库。
+沐曦三组的测试方案、测试报告和汇总表在 `docs/muxi-experiment/`。该历史批次表里的 H100 三行仍是待运行；本次新增 `delivery/` 的H100结果使用另一套输入，不能直接补填这三行。原始求解日志和解文件在本机 `runs/`，已忽略，不进入仓库。
 
 ## 历史记录、许可证和引用
 
 `PDHCG/validation/` 与 `cuPDLP-C/validation/` 里的日志和摘要是求解器移植时留下的上游或平台记录，不是这三个应用的运行结果。打包或交付应用时不要把 `runs/` 里的日志、解文件、截图或性能对比算进去。
 
 许可证、版权和第三方声明分别见 `cuPDLP-C/LICENSE`、`PDHCG/LICENSE`、`CARDAL/LICENSE`。数据来源是 Google OR-Tools 的公开示例和 Stanford SNAP 的 email-Eu-core temporal 数据集。
+
+
+## H100交付材料（2026-12-19）
+
+[delivery/README.md](delivery/README.md) 提供9份Word、对应Markdown、输入、配置、构建/运行/校验脚本、H100实验摘要及可下载交付包。H100三项复核通过；与上述沐曦批次的算例不同，同算例双平台尚未完成，详见[范围与对齐说明](delivery/交付范围与双平台对齐说明.md)。原始运行日志、解文件和GPU跟踪内部留存备查。

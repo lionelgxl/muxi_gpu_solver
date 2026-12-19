@@ -1,0 +1,726 @@
+{
+  "throughput_gbit_s": 73.00000003581437,
+  "link_flows": [
+    {
+      "from": 0,
+      "to": 1,
+      "capacity_gbit_s": 19,
+      "flow_gbit_s": 15.79872935219984
+    },
+    {
+      "from": 0,
+      "to": 2,
+      "capacity_gbit_s": 9,
+      "flow_gbit_s": 7.42245504180107
+    },
+    {
+      "from": 0,
+      "to": 3,
+      "capacity_gbit_s": 12,
+      "flow_gbit_s": 10.33074915537654
+    },
+    {
+      "from": 0,
+      "to": 4,
+      "capacity_gbit_s": 13,
+      "flow_gbit_s": 11.22733011197049
+    },
+    {
+      "from": 0,
+      "to": 5,
+      "capacity_gbit_s": 15,
+      "flow_gbit_s": 12.95772882308617
+    },
+    {
+      "from": 0,
+      "to": 6,
+      "capacity_gbit_s": 18,
+      "flow_gbit_s": 15.26300755138025
+    },
+    {
+      "from": 1,
+      "to": 7,
+      "capacity_gbit_s": 8,
+      "flow_gbit_s": 3.14828003772655
+    },
+    {
+      "from": 1,
+      "to": 8,
+      "capacity_gbit_s": 2,
+      "flow_gbit_s": 1.56415973819561
+    },
+    {
+      "from": 1,
+      "to": 9,
+      "capacity_gbit_s": 8,
+      "flow_gbit_s": 3.13926765002014
+    },
+    {
+      "from": 1,
+      "to": 10,
+      "capacity_gbit_s": 5,
+      "flow_gbit_s": 3.22565022441971
+    },
+    {
+      "from": 1,
+      "to": 11,
+      "capacity_gbit_s": 8,
+      "flow_gbit_s": 3.14424132208986
+    },
+    {
+      "from": 1,
+      "to": 12,
+      "capacity_gbit_s": 2,
+      "flow_gbit_s": 1.57713037912221
+    },
+    {
+      "from": 2,
+      "to": 7,
+      "capacity_gbit_s": 6,
+      "flow_gbit_s": 1.17619057404278
+    },
+    {
+      "from": 2,
+      "to": 8,
+      "capacity_gbit_s": 3,
+      "flow_gbit_s": 1.32020151036377
+    },
+    {
+      "from": 2,
+      "to": 9,
+      "capacity_gbit_s": 5,
+      "flow_gbit_s": 1.16717818633636
+    },
+    {
+      "from": 2,
+      "to": 10,
+      "capacity_gbit_s": 4,
+      "flow_gbit_s": 1.25356076073593
+    },
+    {
+      "from": 2,
+      "to": 11,
+      "capacity_gbit_s": 3,
+      "flow_gbit_s": 1.17215185840608
+    },
+    {
+      "from": 2,
+      "to": 12,
+      "capacity_gbit_s": 7,
+      "flow_gbit_s": 1.33317215129038
+    },
+    {
+      "from": 3,
+      "to": 7,
+      "capacity_gbit_s": 8,
+      "flow_gbit_s": 1.66090625963869
+    },
+    {
+      "from": 3,
+      "to": 8,
+      "capacity_gbit_s": 5,
+      "flow_gbit_s": 1.80491719595968
+    },
+    {
+      "from": 3,
+      "to": 9,
+      "capacity_gbit_s": 7,
+      "flow_gbit_s": 1.65189387193228
+    },
+    {
+      "from": 3,
+      "to": 10,
+      "capacity_gbit_s": 6,
+      "flow_gbit_s": 1.73827644633184
+    },
+    {
+      "from": 3,
+      "to": 11,
+      "capacity_gbit_s": 3,
+      "flow_gbit_s": 1.65686754400199
+    },
+    {
+      "from": 3,
+      "to": 12,
+      "capacity_gbit_s": 6,
+      "flow_gbit_s": 1.81788783688629
+    },
+    {
+      "from": 4,
+      "to": 7,
+      "capacity_gbit_s": 6,
+      "flow_gbit_s": 1.81033641907102
+    },
+    {
+      "from": 4,
+      "to": 8,
+      "capacity_gbit_s": 7,
+      "flow_gbit_s": 1.95434735539201
+    },
+    {
+      "from": 4,
+      "to": 9,
+      "capacity_gbit_s": 3,
+      "flow_gbit_s": 1.8013240313646
+    },
+    {
+      "from": 4,
+      "to": 10,
+      "capacity_gbit_s": 7,
+      "flow_gbit_s": 1.88770660576416
+    },
+    {
+      "from": 4,
+      "to": 11,
+      "capacity_gbit_s": 8,
+      "flow_gbit_s": 1.80629770343432
+    },
+    {
+      "from": 4,
+      "to": 12,
+      "capacity_gbit_s": 8,
+      "flow_gbit_s": 1.96731799631862
+    },
+    {
+      "from": 5,
+      "to": 7,
+      "capacity_gbit_s": 5,
+      "flow_gbit_s": 2.28042152205659
+    },
+    {
+      "from": 5,
+      "to": 8,
+      "capacity_gbit_s": 7,
+      "flow_gbit_s": 2.42443245837759
+    },
+    {
+      "from": 5,
+      "to": 9,
+      "capacity_gbit_s": 8,
+      "flow_gbit_s": 2.27140913435017
+    },
+    {
+      "from": 5,
+      "to": 10,
+      "capacity_gbit_s": 2,
+      "flow_gbit_s": 1.42332749307118
+    },
+    {
+      "from": 5,
+      "to": 11,
+      "capacity_gbit_s": 5,
+      "flow_gbit_s": 2.2763828064199
+    },
+    {
+      "from": 5,
+      "to": 12,
+      "capacity_gbit_s": 3,
+      "flow_gbit_s": 2.28175540818497
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "capacity_gbit_s": 7,
+      "flow_gbit_s": 2.48294932563931
+    },
+    {
+      "from": 6,
+      "to": 8,
+      "capacity_gbit_s": 4,
+      "flow_gbit_s": 2.62696026196031
+    },
+    {
+      "from": 6,
+      "to": 9,
+      "capacity_gbit_s": 7,
+      "flow_gbit_s": 2.47393693793289
+    },
+    {
+      "from": 6,
+      "to": 10,
+      "capacity_gbit_s": 6,
+      "flow_gbit_s": 2.56031951233246
+    },
+    {
+      "from": 6,
+      "to": 11,
+      "capacity_gbit_s": 8,
+      "flow_gbit_s": 2.47891061000261
+    },
+    {
+      "from": 6,
+      "to": 12,
+      "capacity_gbit_s": 8,
+      "flow_gbit_s": 2.6399309028869
+    },
+    {
+      "from": 7,
+      "to": 13,
+      "capacity_gbit_s": 4,
+      "flow_gbit_s": 2.12131669108761
+    },
+    {
+      "from": 7,
+      "to": 14,
+      "capacity_gbit_s": 6,
+      "flow_gbit_s": 2.00087746825087
+    },
+    {
+      "from": 7,
+      "to": 15,
+      "capacity_gbit_s": 8,
+      "flow_gbit_s": 2.12007016696849
+    },
+    {
+      "from": 7,
+      "to": 16,
+      "capacity_gbit_s": 4,
+      "flow_gbit_s": 2.12578853187726
+    },
+    {
+      "from": 7,
+      "to": 17,
+      "capacity_gbit_s": 4,
+      "flow_gbit_s": 2.12081485980754
+    },
+    {
+      "from": 7,
+      "to": 18,
+      "capacity_gbit_s": 8,
+      "flow_gbit_s": 2.07021641804004
+    },
+    {
+      "from": 8,
+      "to": 13,
+      "capacity_gbit_s": 5,
+      "flow_gbit_s": 1.97730575476661
+    },
+    {
+      "from": 8,
+      "to": 14,
+      "capacity_gbit_s": 4,
+      "flow_gbit_s": 1.85686653192988
+    },
+    {
+      "from": 8,
+      "to": 15,
+      "capacity_gbit_s": 3,
+      "flow_gbit_s": 1.9760592306475
+    },
+    {
+      "from": 8,
+      "to": 16,
+      "capacity_gbit_s": 4,
+      "flow_gbit_s": 1.98177759555627
+    },
+    {
+      "from": 8,
+      "to": 17,
+      "capacity_gbit_s": 3,
+      "flow_gbit_s": 1.97680392348655
+    },
+    {
+      "from": 8,
+      "to": 18,
+      "capacity_gbit_s": 8,
+      "flow_gbit_s": 1.92620548171905
+    },
+    {
+      "from": 9,
+      "to": 13,
+      "capacity_gbit_s": 7,
+      "flow_gbit_s": 2.13032907879402
+    },
+    {
+      "from": 9,
+      "to": 14,
+      "capacity_gbit_s": 4,
+      "flow_gbit_s": 2.00988985595729
+    },
+    {
+      "from": 9,
+      "to": 15,
+      "capacity_gbit_s": 3,
+      "flow_gbit_s": 2.08061796703455
+    },
+    {
+      "from": 9,
+      "to": 16,
+      "capacity_gbit_s": 3,
+      "flow_gbit_s": 2.07511685474705
+    },
+    {
+      "from": 9,
+      "to": 17,
+      "capacity_gbit_s": 6,
+      "flow_gbit_s": 2.12982724751396
+    },
+    {
+      "from": 9,
+      "to": 18,
+      "capacity_gbit_s": 5,
+      "flow_gbit_s": 2.07922880574646
+    },
+    {
+      "from": 10,
+      "to": 13,
+      "capacity_gbit_s": 3,
+      "flow_gbit_s": 2.0379245290337
+    },
+    {
+      "from": 10,
+      "to": 14,
+      "capacity_gbit_s": 5,
+      "flow_gbit_s": 1.92350728155772
+    },
+    {
+      "from": 10,
+      "to": 15,
+      "capacity_gbit_s": 5,
+      "flow_gbit_s": 2.04269998027534
+    },
+    {
+      "from": 10,
+      "to": 16,
+      "capacity_gbit_s": 5,
+      "flow_gbit_s": 2.04841834518411
+    },
+    {
+      "from": 10,
+      "to": 17,
+      "capacity_gbit_s": 4,
+      "flow_gbit_s": 2.0434446731144
+    },
+    {
+      "from": 10,
+      "to": 18,
+      "capacity_gbit_s": 8,
+      "flow_gbit_s": 1.99284623134689
+    },
+    {
+      "from": 11,
+      "to": 13,
+      "capacity_gbit_s": 4,
+      "flow_gbit_s": 2.1253554067243
+    },
+    {
+      "from": 11,
+      "to": 14,
+      "capacity_gbit_s": 3,
+      "flow_gbit_s": 2.00491618388757
+    },
+    {
+      "from": 11,
+      "to": 15,
+      "capacity_gbit_s": 3,
+      "flow_gbit_s": 2.07564429496483
+    },
+    {
+      "from": 11,
+      "to": 16,
+      "capacity_gbit_s": 4,
+      "flow_gbit_s": 2.12982724751396
+    },
+    {
+      "from": 11,
+      "to": 17,
+      "capacity_gbit_s": 4,
+      "flow_gbit_s": 2.12485357544424
+    },
+    {
+      "from": 11,
+      "to": 18,
+      "capacity_gbit_s": 4,
+      "flow_gbit_s": 2.07425513367674
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "capacity_gbit_s": 3,
+      "flow_gbit_s": 1.96433511384001
+    },
+    {
+      "from": 12,
+      "to": 14,
+      "capacity_gbit_s": 3,
+      "flow_gbit_s": 1.84389589100327
+    },
+    {
+      "from": 12,
+      "to": 15,
+      "capacity_gbit_s": 8,
+      "flow_gbit_s": 1.96308858972089
+    },
+    {
+      "from": 12,
+      "to": 16,
+      "capacity_gbit_s": 6,
+      "flow_gbit_s": 1.96880695462967
+    },
+    {
+      "from": 12,
+      "to": 17,
+      "capacity_gbit_s": 4,
+      "flow_gbit_s": 1.96383328255995
+    },
+    {
+      "from": 12,
+      "to": 18,
+      "capacity_gbit_s": 3,
+      "flow_gbit_s": 1.91323484079245
+    },
+    {
+      "from": 13,
+      "to": 19,
+      "capacity_gbit_s": 4,
+      "flow_gbit_s": 2.86117903031934
+    },
+    {
+      "from": 13,
+      "to": 20,
+      "capacity_gbit_s": 5,
+      "flow_gbit_s": 1.13853066515124
+    },
+    {
+      "from": 13,
+      "to": 21,
+      "capacity_gbit_s": 5,
+      "flow_gbit_s": 2.7285017220019
+    },
+    {
+      "from": 13,
+      "to": 22,
+      "capacity_gbit_s": 6,
+      "flow_gbit_s": 1.13853066515124
+    },
+    {
+      "from": 13,
+      "to": 23,
+      "capacity_gbit_s": 3,
+      "flow_gbit_s": 1.97186399848457
+    },
+    {
+      "from": 13,
+      "to": 24,
+      "capacity_gbit_s": 4,
+      "flow_gbit_s": 2.51796049133905
+    },
+    {
+      "from": 14,
+      "to": 19,
+      "capacity_gbit_s": 5,
+      "flow_gbit_s": 2.98161825315605
+    },
+    {
+      "from": 14,
+      "to": 20,
+      "capacity_gbit_s": 5,
+      "flow_gbit_s": 1.25896988798798
+    },
+    {
+      "from": 14,
+      "to": 21,
+      "capacity_gbit_s": 2,
+      "flow_gbit_s": 1.58040571393613
+    },
+    {
+      "from": 14,
+      "to": 22,
+      "capacity_gbit_s": 5,
+      "flow_gbit_s": 1.25896988798797
+    },
+    {
+      "from": 14,
+      "to": 23,
+      "capacity_gbit_s": 3,
+      "flow_gbit_s": 2.09230322132131
+    },
+    {
+      "from": 14,
+      "to": 24,
+      "capacity_gbit_s": 3,
+      "flow_gbit_s": 2.46768624639825
+    },
+    {
+      "from": 15,
+      "to": 19,
+      "capacity_gbit_s": 6,
+      "flow_gbit_s": 2.86242555443845
+    },
+    {
+      "from": 15,
+      "to": 20,
+      "capacity_gbit_s": 8,
+      "flow_gbit_s": 1.13977718927035
+    },
+    {
+      "from": 15,
+      "to": 21,
+      "capacity_gbit_s": 8,
+      "flow_gbit_s": 2.72974824612101
+    },
+    {
+      "from": 15,
+      "to": 22,
+      "capacity_gbit_s": 4,
+      "flow_gbit_s": 1.13977718927035
+    },
+    {
+      "from": 15,
+      "to": 23,
+      "capacity_gbit_s": 7,
+      "flow_gbit_s": 1.97311052260369
+    },
+    {
+      "from": 15,
+      "to": 24,
+      "capacity_gbit_s": 3,
+      "flow_gbit_s": 2.41334152610882
+    },
+    {
+      "from": 16,
+      "to": 19,
+      "capacity_gbit_s": 7,
+      "flow_gbit_s": 2.85670718952967
+    },
+    {
+      "from": 16,
+      "to": 20,
+      "capacity_gbit_s": 7,
+      "flow_gbit_s": 1.13405882436158
+    },
+    {
+      "from": 16,
+      "to": 21,
+      "capacity_gbit_s": 6,
+      "flow_gbit_s": 2.72402988121225
+    },
+    {
+      "from": 16,
+      "to": 22,
+      "capacity_gbit_s": 8,
+      "flow_gbit_s": 1.13405882436158
+    },
+    {
+      "from": 16,
+      "to": 23,
+      "capacity_gbit_s": 8,
+      "flow_gbit_s": 1.96739215769492
+    },
+    {
+      "from": 16,
+      "to": 24,
+      "capacity_gbit_s": 4,
+      "flow_gbit_s": 2.5134886505494
+    },
+    {
+      "from": 17,
+      "to": 19,
+      "capacity_gbit_s": 5,
+      "flow_gbit_s": 2.8616808615994
+    },
+    {
+      "from": 17,
+      "to": 20,
+      "capacity_gbit_s": 4,
+      "flow_gbit_s": 1.1390324964313
+    },
+    {
+      "from": 17,
+      "to": 21,
+      "capacity_gbit_s": 8,
+      "flow_gbit_s": 2.72900355328196
+    },
+    {
+      "from": 17,
+      "to": 22,
+      "capacity_gbit_s": 5,
+      "flow_gbit_s": 1.1390324964313
+    },
+    {
+      "from": 17,
+      "to": 23,
+      "capacity_gbit_s": 8,
+      "flow_gbit_s": 1.97236582976464
+    },
+    {
+      "from": 17,
+      "to": 24,
+      "capacity_gbit_s": 7,
+      "flow_gbit_s": 2.51846232261912
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "capacity_gbit_s": 3,
+      "flow_gbit_s": 2.57638911235835
+    },
+    {
+      "from": 18,
+      "to": 20,
+      "capacity_gbit_s": 6,
+      "flow_gbit_s": 1.1896309381988
+    },
+    {
+      "from": 18,
+      "to": 21,
+      "capacity_gbit_s": 3,
+      "flow_gbit_s": 2.50831088484801
+    },
+    {
+      "from": 18,
+      "to": 22,
+      "capacity_gbit_s": 2,
+      "flow_gbit_s": 1.1896309381988
+    },
+    {
+      "from": 18,
+      "to": 23,
+      "capacity_gbit_s": 6,
+      "flow_gbit_s": 2.02296427153213
+    },
+    {
+      "from": 18,
+      "to": 24,
+      "capacity_gbit_s": 5,
+      "flow_gbit_s": 2.56906076438662
+    },
+    {
+      "from": 19,
+      "to": 25,
+      "capacity_gbit_s": 17,
+      "flow_gbit_s": 17.00000000000001
+    },
+    {
+      "from": 20,
+      "to": 25,
+      "capacity_gbit_s": 7,
+      "flow_gbit_s": 7.0
+    },
+    {
+      "from": 21,
+      "to": 25,
+      "capacity_gbit_s": 15,
+      "flow_gbit_s": 15.0
+    },
+    {
+      "from": 22,
+      "to": 25,
+      "capacity_gbit_s": 7,
+      "flow_gbit_s": 7.0
+    },
+    {
+      "from": 23,
+      "to": 25,
+      "capacity_gbit_s": 12,
+      "flow_gbit_s": 12.0
+    },
+    {
+      "from": 24,
+      "to": 25,
+      "capacity_gbit_s": 15,
+      "flow_gbit_s": 15.0
+    }
+  ],
+  "dual_objective": -73.00000001738798
+}
